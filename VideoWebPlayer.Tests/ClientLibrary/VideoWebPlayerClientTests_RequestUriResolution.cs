@@ -62,15 +62,10 @@ public sealed class VideoWebPlayerClientTests_RequestUriResolution
 
     /// <summary>
     /// Records the effectively resolved <see cref="HttpRequestMessage.RequestUri"/> of every request and
-    /// answers with a configurable success response (an empty JSON array by default) — no server needed.
+    /// answers with an empty JSON array — no server needed.
     /// </summary>
     private sealed class RequestUriRecordingHandler : HttpMessageHandler
     {
-        private readonly Func<HttpRequestMessage, HttpResponseMessage> _responder;
-
-        public RequestUriRecordingHandler(Func<HttpRequestMessage, HttpResponseMessage>? responder = null)
-            => _responder = responder ?? DefaultResponse;
-
         /// <summary>The resolved request URIs, in the order the requests left the client.</summary>
         public List<Uri> RequestUris { get; } = [];
 
@@ -78,11 +73,11 @@ public sealed class VideoWebPlayerClientTests_RequestUriResolution
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             RequestUris.Add(request.RequestUri!);
-            return Task.FromResult(_responder(request));
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("[]", Encoding.UTF8, "application/json")
+            });
         }
-
-        private static HttpResponseMessage DefaultResponse(HttpRequestMessage request)
-            => new(HttpStatusCode.OK) { Content = new StringContent("[]", Encoding.UTF8, "application/json") };
     }
 
     /// <summary>

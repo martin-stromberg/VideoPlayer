@@ -546,39 +546,6 @@ namespace VideoWebPlayer.Data
         }
 
         /// <summary>
-        /// Stellt sicher, dass ein MediaItem mit gegebener MediaCollectionId und Path existiert.
-        /// Gibt das bestehende Item zur�ck oder legt es neu an.
-        /// Wird ein bestehendes Item gefunden und das CreatedAt-Datum ist unterschiedlich, wird es aktualisiert und Changed auf true gesetzt.
-        /// </summary>
-        /// <param name="item">Das zu suchende bzw. anzulegende MediaItem.</param>
-        /// <param name="cancellationToken">Token zum Abbrechen der Operation.</param>
-        /// <returns>Das bestehende oder neu angelegte MediaItem.</returns>
-        public async Task<MediaItem> EnsureMediaItemExistsAsync(MediaItem item, CancellationToken cancellationToken = default)
-        {
-            var existing = await MediaItems
-                .FirstOrDefaultAsync(i =>
-                    i.MediaCollectionId == item.MediaCollectionId &&
-                    i.Path == item.Path,
-                    cancellationToken);
-
-            if (existing != null)
-            {
-                item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0, DateTimeKind.Utc);
-                if (existing.CreatedAt != item.CreatedAt)
-                {
-                    existing.CreatedAt = item.CreatedAt;
-                    existing.Changed = true;
-                    await SaveChangesAsync(cancellationToken);
-                }
-                return existing;
-            }
-            item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0, DateTimeKind.Utc);
-            MediaItems.Add(item);
-            await SaveChangesAsync(cancellationToken);
-            return item;
-        }
-
-        /// <summary>
         /// Ensures a movie collection exists for the specified source and name.
         /// </summary>
         /// <param name="collection">The collection to ensure.</param>

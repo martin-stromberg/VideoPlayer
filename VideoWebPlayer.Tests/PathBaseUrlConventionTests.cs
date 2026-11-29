@@ -5,16 +5,19 @@ namespace VideoWebPlayer.Tests;
 
 /// <summary>
 /// Convention guard for Issue #389: no path-absolute application URLs in the client library, the Razor
-/// components or the shipped JavaScript/HTML. A URL starting with <c>/</c> resolves against the origin and
-/// drops the PathBase prefix carried by <c>&lt;base href&gt;</c> and <see cref="HttpClient.BaseAddress"/>
-/// when the application runs under a reverse-proxy sub-path (e.g. <c>http://server/videoplayer/</c>) —
-/// endpoints and referenced resources must stay relative (<c>api/...</c>, <c>admin/...</c>).
+/// components or the shipped JavaScript/HTML/CSS. A URL starting with <c>/</c> resolves against the
+/// origin and drops the PathBase prefix carried by <c>&lt;base href&gt;</c> and
+/// <see cref="HttpClient.BaseAddress"/> when the application runs under a reverse-proxy sub-path
+/// (e.g. <c>http://server/videoplayer/</c>) — endpoints and referenced resources must stay relative
+/// (<c>api/...</c>, <c>admin/...</c>).
 /// </summary>
 /// <remarks>
-/// The scan is deliberately literal: it catches quoted URL strings, CSS <c>url()</c> and URL-bearing
-/// attributes. <c>${baseUrl}/...</c>-style template joins cannot be told apart from legitimate
-/// <c>${const}/...</c> joins textually, so that variant is covered by the URI-resolution tests and code
-/// convention instead of this scan.
+/// The scan is deliberately literal: it catches quoted URL strings, CSS <c>url()</c>, URL-bearing
+/// attributes and <c>NavigateTo</c>/<c>fetch</c>/<c>location.*</c>/<c>open</c> calls, and it skips
+/// build output (<c>bin</c>/<c>obj</c> directories) as well as the third-party vendor files in
+/// <see cref="ExcludedFiles"/>. Dynamic template joins (<c>${prefix}/...</c>, interpolated strings)
+/// cannot be told apart from legitimate variable joins textually and remain a documented blind spot
+/// covered by the URI-resolution tests and code review instead of this scan.
 /// </remarks>
 public sealed class PathBaseUrlConventionTests
 {
@@ -24,23 +27,30 @@ public sealed class PathBaseUrlConventionTests
         @"[""']/api/",
         RegexOptions.Compiled);
 
-    /// <summary>Quoted <c>/api/</c> URLs, CSS <c>url('/...</c> and <c>src</c>/<c>href</c>/<c>action</c> attributes resolving against the origin.</summary>
+    /// <summary>Quoted <c>/api/</c> URLs, CSS <c>url(/...</c>, <c>src</c>/<c>href</c>/<c>action</c> attributes and <c>NavigateTo</c> calls resolving against the origin.</summary>
     /// <returns>Matches a path-absolute application URL in Razor markup or inline C#.</returns>
     private static readonly Regex RazorPattern = new(
-        @"[""']/api/|url\(['""]/|(?:src|href|action)=['""]/",
+        @"[""']/api/|url\(\s*['""]?/|(?:src|href|action)\s*=\s*['""]/|NavigateTo\(\s*\$?['""]/",
         RegexOptions.Compiled);
 
-    /// <summary>Quoted <c>/api/</c>/<c>/admin/</c> URLs and <c>fetch</c>/<c>location.assign</c>/<c>xhr.open</c> calls with a leading slash.</summary>
+    /// <summary>Quoted <c>/api/</c>/<c>/admin/</c> URLs and <c>fetch</c>/<c>location.*</c>/<c>window.open</c>/XHR-<c>open</c> calls with a leading slash.</summary>
     /// <returns>Matches a path-absolute application URL in a JavaScript or HTML asset.</returns>
     private static readonly Regex WebAssetPattern = new(
-        @"[""'`]/api/|[""'`]/admin/|fetch\(['""`]/|location\.assign\(['""`]/|xhr\.open\('POST', '/",
+        @"[""'`]/api/|[""'`]/admin/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location\.href\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.open\s*\(\s*['""][A-Za-z]+['""]\s*,\s*['""`]/",
         RegexOptions.Compiled);
 
-    /// <summary>Files excluded from the scan (third-party vendor bundle, not application URL building).</summary>
+    /// <summary>CSS <c>url(/...</c> resolving against the origin (quoted or unquoted).</summary>
+    /// <returns>Matches a path-absolute URL in a stylesheet.</returns>
+    private static readonly Regex CssPattern = new(
+        @"url\(\s*['""]?/",
+        RegexOptions.Compiled);
+
+    /// <summary>Files excluded from the scan (third-party vendor files, not application URL building).</summary>
     /// <returns>The excluded file names.</returns>
     private static readonly HashSet<string> ExcludedFiles = new(StringComparer.OrdinalIgnoreCase)
     {
-        "hls.min.js"
+        "hls.min.js",
+        "bootstrap.min.css"
     };
 
     /// <summary>Every scanned area stays free of path-absolute application URLs.</summary>
@@ -52,8 +62,10 @@ public sealed class PathBaseUrlConventionTests
 
         ScanFiles(violations, Path.Combine(root, "VideoWebPlayer.Client"), "*.cs", ClientPattern);
         ScanFiles(violations, Path.Combine(root, "VideoWebPlayer", "Components"), "*.razor", RazorPattern);
+        ScanFiles(violations, Path.Combine(root, "VideoWebPlayer", "Components"), "*.razor.css", CssPattern);
         ScanFiles(violations, Path.Combine(root, "VideoWebPlayer", "wwwroot"), "*.js", WebAssetPattern);
         ScanFiles(violations, Path.Combine(root, "VideoWebPlayer", "wwwroot"), "*.html", WebAssetPattern);
+        ScanFiles(violations, Path.Combine(root, "VideoWebPlayer", "wwwroot"), "*.css", CssPattern);
 
         Assert.True(violations.Count == 0,
             "Pfad-absolute Anwendungs-URLs gefunden (sie verlieren die PathBase unter einem Reverse-Proxy-Unterpfad):\n" +
@@ -67,11 +79,16 @@ public sealed class PathBaseUrlConventionTests
             if (ExcludedFiles.Contains(Path.GetFileName(file)))
                 continue;
 
+            var relativePath = Path.GetRelativePath(directory, file);
+            if (relativePath.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                    .Any(static segment => segment is "bin" or "obj"))
+                continue;
+
             var lines = File.ReadAllLines(file);
             for (var i = 0; i < lines.Length; i++)
             {
                 if (regex.IsMatch(lines[i]))
-                    violations.Add($"{Path.GetRelativePath(directory, file)}:{i + 1}: {lines[i].Trim()}");
+                    violations.Add($"{relativePath}:{i + 1}: {lines[i].Trim()}");
             }
         }
     }

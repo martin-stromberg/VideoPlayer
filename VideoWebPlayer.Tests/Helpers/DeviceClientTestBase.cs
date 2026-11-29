@@ -1,7 +1,4 @@
 using System.Collections.Concurrent;
-using System.Security.Cryptography;
-using System.Text.Json;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -20,8 +17,6 @@ namespace VideoWebPlayer.Tests.Helpers;
 /// </summary>
 public abstract class DeviceClientTestBase : IAsyncLifetime
 {
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
-
     private readonly string _dbPath;
     private readonly WebApplicationFactory<global::Program> _factory;
 
@@ -119,34 +114,23 @@ public abstract class DeviceClientTestBase : IAsyncLifetime
     }
 
     /// <summary>
-    /// Creates a confirmed user.
+    /// Creates a confirmed user — delegates to <see cref="DevicePairingTestHelpers"/>, shared with the
+    /// PathBase test host (own factory, no shared base).
     /// </summary>
     /// <param name="email">The user's email address, also used as user name.</param>
     /// <param name="isAdmin">Whether the user is an administrator (the bootstrap JWT carries the claim).</param>
     /// <returns>The created user.</returns>
-    protected async Task<ApplicationUser> CreateUserAsync(string email, bool isAdmin = false)
-    {
-        using var scope = Services.CreateScope();
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var user = new ApplicationUser { UserName = email, Email = email, EmailConfirmed = true, IsAdmin = isAdmin };
-        var result = await userManager.CreateAsync(user);
-        Assert.True(result.Succeeded, string.Join(Environment.NewLine, result.Errors.Select(e => e.Description)));
-        return user;
-    }
+    protected Task<ApplicationUser> CreateUserAsync(string email, bool isAdmin = false)
+        => DevicePairingTestHelpers.CreateUserAsync(Services, email, isAdmin);
 
     /// <summary>
-    /// Creates a bootstrap ticket for the given user, as the profile page's QR code carries it.
+    /// Creates a bootstrap ticket for the given user, as the profile page's QR code carries it —
+    /// delegates to <see cref="DevicePairingTestHelpers"/>.
     /// </summary>
     /// <param name="userId">The id of the user the ticket belongs to.</param>
     /// <returns>The ticket secret.</returns>
-    protected async Task<string> CreateBootstrapTicketAsync(string userId)
-    {
-        using var scope = Services.CreateScope();
-        var bootstrap = scope.ServiceProvider.GetRequiredService<IPairingBootstrapService>();
-        var created = await bootstrap.CreateBootstrapTicketAsync(userId, isAdmin: false);
-        Assert.True(created.Success);
-        return created.Ticket;
-    }
+    protected Task<string> CreateBootstrapTicketAsync(string userId)
+        => DevicePairingTestHelpers.CreateBootstrapTicketAsync(Services, userId);
 
     /// <summary>
     /// Runs the full QR bootstrap through <see cref="VideoWebPlayerClient.PairingBootstrapAsync"/>,
@@ -161,31 +145,15 @@ public abstract class DeviceClientTestBase : IAsyncLifetime
 
     /// <summary>
     /// Same as <see cref="PairDeviceAsync(string, string)"/> for a second, independently paired device
-    /// (see <see cref="CreateRecordedClient"/>), for tests that need two devices of two users side by side.
+    /// (see <see cref="CreateRecordedClient"/>), for tests that need two devices of two users side by side —
+    /// delegates to <see cref="DevicePairingTestHelpers"/>.
     /// </summary>
     /// <param name="client">The client to pair, e.g. one from <see cref="CreateRecordedClient"/>.</param>
     /// <param name="ticket">The bootstrap ticket to redeem.</param>
     /// <param name="deviceName">The display name to register the device under.</param>
     /// <returns>The decrypted bootstrap payload.</returns>
-    protected static async Task<PairingBootstrapPayload> PairDeviceAsync(VideoWebPlayerClient client, string ticket, string deviceName)
-    {
-        using var clientKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
-        var response = await client.PairingBootstrapAsync(new PairingBootstrapRequest
-        {
-            Ticket = ticket,
-            ClientPublicKey = Convert.ToBase64String(clientKey.ExportSubjectPublicKeyInfo()),
-            DeviceName = deviceName
-        });
-
-        var json = PairingCryptoHelper.DecryptToken(clientKey, response.ServerPublicKey, response.EncryptedPayload);
-        var payload = JsonSerializer.Deserialize<PairingBootstrapPayload>(json, JsonOptions);
-        Assert.NotNull(payload);
-
-        client.DeviceToken = payload!.DeviceToken;
-        client.DeviceRefreshToken = payload.RefreshToken;
-        client.SetAuthorizationToken(new AuthorizationToken { token = payload.Token, expires = payload.Expires });
-        return payload;
-    }
+    protected static Task<PairingBootstrapPayload> PairDeviceAsync(VideoWebPlayerClient client, string ticket, string deviceName)
+        => DevicePairingTestHelpers.PairDeviceAsync(client, ticket, deviceName);
 
     /// <summary>
     /// Grants the given user per-user access to the automated TV channel (N28) — the row an

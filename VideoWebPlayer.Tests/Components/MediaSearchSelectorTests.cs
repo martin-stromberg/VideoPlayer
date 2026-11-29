@@ -56,7 +56,7 @@ public class MediaSearchSelectorTests
 
         await cut.InvokeAsync(() => input.Input("Breaking"));
 
-        cut.WaitForAssertion(() => Assert.Contains(fakeClient.RequestedUrls, u => u.Contains("/api/items") && u.Contains("search=Breaking")), TimeSpan.FromSeconds(3));
+        cut.WaitForAssertion(() => Assert.Contains(fakeClient.RequestedUrls, u => u.StartsWith("api/items") && !u.StartsWith("/") && u.Contains("search=Breaking")), TimeSpan.FromSeconds(3));
     }
 
     [Fact]

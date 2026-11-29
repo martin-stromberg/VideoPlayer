@@ -86,3 +86,15 @@
 **Lösung:**
 1. Anwendung auf die aktuelle Version aktualisieren, dann Restore erneut ausführen.
 2. Quellen aus dem Alt-Backup werden mit `SourceType = Sftp` und `HiddenInMenu = false` wiederhergestellt — dem bisherigen Verhalten entsprechend.
+
+## Quellen-Übersicht bleibt leer (Betrieb unter Reverse-Proxy-Unterpfad)
+
+**Symptom:** Die Anwendung läuft hinter einem Reverse Proxy unter einem Unterpfad (`PathBase`, z. B. `https://server/videoplayer/` — Routing-Variante B2 in `docs/INSTALL_Server.md`). Beim Öffnen einer Quelle bleibt die Filmliste ohne Fehlermeldung leer; eine Genre-Auswahl oder die Suche endet ggf. in „An unhandled error has occurred". Im Proxy- oder Browser-Log erscheinen `404`-Antworten auf `/api/items` ohne das Unterpfad-Präfix.
+
+**Ursache:** Fehler der Version 1.17.0 (Issue #389): `VideoWebPlayerClient.RequestItemsCoreAsync` baute den `api/items`-Endpunkt als einzigen Client-Endpunkt pfad-absolut (`/api/items` statt `api/items`). `HttpClient` ersetzt bei pfad-absoluten Request-URIs den kompletten Pfad der `BaseAddress` und verliert damit das PathBase-Präfix — der Request landete außerhalb des `location`-Blocks des Proxys. Dieselbe Fehlerklasse betraf dort auch das Hero-Hintergrundbild der Startseite, den Fortschritts-Post des Videoplayers und die Redirects nach dem Backup-Upload.
+
+**Lösung:**
+1. Anwendung auf eine Version mit dem Fix für Issue #389 aktualisieren — dort sind alle Client-Endpunkte und anwendungseigenen URLs relativ, und `SendRequestAsync` entfernt einen führenden Slash zusätzlich zentral im Sendepfad.
+2. Keine Konfigurationsänderung nötig: Die `PathBase`-Einrichtung (Variante B2) war und ist korrekt.
+
+> **Hinweis:** Das stille Leerbleiben der Liste kommt von einem `catch` beim initialen Laden in `MediaSourceDetails.razor`, der die `HttpRequestException` nur per `Console.WriteLine` protokolliert — die Seite zeigt daher keinen Fehler, sondern einfach keine Einträge.

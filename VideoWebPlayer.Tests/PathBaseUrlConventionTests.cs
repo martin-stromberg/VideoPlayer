@@ -12,12 +12,21 @@ namespace VideoWebPlayer.Tests;
 /// (<c>api/...</c>, <c>admin/...</c>).
 /// </summary>
 /// <remarks>
-/// The scan is deliberately literal: it catches quoted URL strings, CSS <c>url()</c>, URL-bearing
-/// attributes and <c>NavigateTo</c>/<c>fetch</c>/<c>location.*</c>/<c>open</c> calls, and it skips
-/// build output (<c>bin</c>/<c>obj</c> directories) as well as the third-party vendor files in
-/// <see cref="ExcludedFiles"/>. Dynamic template joins (<c>${prefix}/...</c>, interpolated strings)
-/// cannot be told apart from legitimate variable joins textually and remain a documented blind spot
-/// covered by the URI-resolution tests and code review instead of this scan.
+/// The scan is deliberately literal: it catches quoted URL strings, CSS <c>url()</c> and
+/// <c>@import</c>, URL-bearing attributes (<c>src</c>/<c>srcset</c>/<c>href</c>/<c>action</c>/
+/// <c>poster</c>/<c>data</c>), JS property assignments (<c>el.src = '...'</c>, <c>el.href = '...'</c>)
+/// and <c>NavigateTo</c>/<c>fetch</c>/<c>location.*</c>/<c>open</c> calls — in <c>.razor</c> files
+/// the markup attributes and the inline <c>&lt;script&gt;</c> JavaScript alike — and it skips build
+/// output (<c>bin</c>/<c>obj</c> directories) as well as the third-party vendor files in
+/// <see cref="ExcludedFiles"/>.
+/// <para>
+/// Documented blind spots, covered by the URI-resolution tests and code review instead of this
+/// scan: a path-absolute URL that reaches its sink through a variable (<c>videoEl.src =
+/// streamUrl</c>, <c>fetch(url)</c>) or a dynamic template join (<c>${prefix}/...</c>, interpolated
+/// strings) cannot be told apart from legitimate variable joins textually; the same applies to a
+/// slash literal assembled across string concatenation and to URL-typed parameters that receive a
+/// path-absolute value at a call site the scan does not see.
+/// </para>
 /// </remarks>
 public sealed class PathBaseUrlConventionTests
 {
@@ -27,22 +36,31 @@ public sealed class PathBaseUrlConventionTests
         @"[""']/api/",
         RegexOptions.Compiled);
 
-    /// <summary>Quoted <c>/api/</c> URLs, CSS <c>url(/...</c>, <c>src</c>/<c>href</c>/<c>action</c> attributes and <c>NavigateTo</c> calls resolving against the origin.</summary>
-    /// <returns>Matches a path-absolute application URL in Razor markup or inline C#.</returns>
+    /// <summary>
+    /// Quoted <c>/api/</c> URLs, CSS <c>url(/...</c>, URL-bearing attributes, <c>NavigateTo</c> calls
+    /// and the JavaScript URL sinks (<c>fetch</c>, <c>location.*</c>, <c>window.open</c>,
+    /// <c>.src</c>/<c>.href</c> assignments) resolving against the origin — the same set in markup and
+    /// in inline <c>&lt;script&gt;</c> blocks.
+    /// </summary>
+    /// <returns>Matches a path-absolute application URL in Razor markup, inline C# or inline JavaScript.</returns>
     private static readonly Regex RazorPattern = new(
-        @"[""']/api/|url\(\s*['""]?/|(?:src|href|action)\s*=\s*['""]/|NavigateTo\(\s*\$?['""]/",
+        @"[""']/api/|url\(\s*['""]?/|(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|NavigateTo\(\s*\$?['""]/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
         RegexOptions.Compiled);
 
-    /// <summary>Quoted <c>/api/</c>/<c>/admin/</c> URLs and <c>fetch</c>/<c>location.*</c>/<c>window.open</c>/XHR-<c>open</c> calls with a leading slash.</summary>
+    /// <summary>
+    /// Quoted <c>/api/</c>/<c>/admin/</c> URLs, URL-bearing attributes, CSS <c>url(/...</c> (inline styles
+    /// in <c>*.html</c>) and <c>fetch</c>/<c>location.*</c>/<c>window.open</c>/XHR-<c>open</c> calls as well
+    /// as <c>.src</c>/<c>.href</c> property assignments with a leading slash.
+    /// </summary>
     /// <returns>Matches a path-absolute application URL in a JavaScript or HTML asset.</returns>
     private static readonly Regex WebAssetPattern = new(
-        @"[""'`]/api/|[""'`]/admin/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location\.href\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.open\s*\(\s*['""][A-Za-z]+['""]\s*,\s*['""`]/",
+        @"[""'`]/api/|[""'`]/admin/|(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|url\(\s*['""]?/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.open\s*\(\s*['""][A-Za-z]+['""]\s*,\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
         RegexOptions.Compiled);
 
-    /// <summary>CSS <c>url(/...</c> resolving against the origin (quoted or unquoted).</summary>
+    /// <summary>CSS <c>url(/...</c> (quoted or unquoted) and <c>@import '/...</c> resolving against the origin.</summary>
     /// <returns>Matches a path-absolute URL in a stylesheet.</returns>
     private static readonly Regex CssPattern = new(
-        @"url\(\s*['""]?/",
+        @"url\(\s*['""]?/|@import\s*['""]/",
         RegexOptions.Compiled);
 
     /// <summary>Files excluded from the scan (third-party vendor files, not application URL building).</summary>

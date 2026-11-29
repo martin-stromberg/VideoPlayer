@@ -1,5 +1,5 @@
 window.continueWatching = {
-  attach: (videoEl, mediaType, mediaId, baseUrl = '', bearerToken = '', playlistId = null) => {
+  attach: (videoEl, mediaType, mediaId, bearerToken = '', playlistId = null) => {
     if (!videoEl) return;
     window.continueWatching.detach(videoEl);
 
@@ -8,7 +8,9 @@ window.continueWatching = {
       const durationSeconds = Number.isFinite(dur) ? Math.max(0, Math.floor(dur || 0)) : 0;
       const headers = { 'Content-Type': 'application/json' };
       if (bearerToken) headers['Authorization'] = `Bearer ${bearerToken}`;
-      return fetch(`${baseUrl}/api/continue-watching/progress`, {
+      // The request URL stays relative so it resolves against the document's <base href>, which
+      // already carries the PathBase. A leading "/" would resolve against the origin and lose it.
+      return fetch('api/continue-watching/progress', {
         method: 'POST',
         headers,
         body: JSON.stringify({

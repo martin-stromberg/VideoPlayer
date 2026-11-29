@@ -275,3 +275,51 @@ jobs:
     steps:
       - name: Back-merge detected
         run: echo "Back-merge PR from main detected. Redundant checks are skipped."
+
+  ci-gate:
+    name: ci gate
+    # Single aggregate status for branch protection on staging. no-pending-backmerge,
+    # static-checks and build-and-test are skipped (if:) for back-merge PRs, and GitHub
+    # counts a skipped job as SUCCESS for required checks: a required check pointed
+    # directly at any of them would let a back-merge PR pass trivially and, worse, would
+    # still report green when a failed detect-backmerge implicitly skips all three
+    # (skip-on-failure masks the failure as a silent success). "Expected" blocking only
+    # occurs when no check run is ever created on a SHA at all (e.g. the workflow never
+    # ran for it) - the gate gives branch protection one stable context that always
+    # reports. This job runs unconditionally (if: always() overrides the default
+    # needs -> success() gating, so it still runs even when its needs were skipped
+    # or failed) and evaluates the real outcome itself - trivially passing for
+    # back-merges, otherwise mirroring all four required checks. os-interface-tests is
+    # deliberately not a dependency: it is best-effort (continue-on-error) and must not
+    # make the merge wait on its up to ~30 minute run. detect-backmerge's own result is
+    # evaluated too: a failed detection job must not slip through as success via empty
+    # is_backmerge/skipped results (deviation from the Softwareschmiede reference, which
+    # does not check it).
+    needs: [detect-backmerge, no-pending-backmerge, static-checks, build-and-test]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate result
+        run: |
+          if [[ "${{ needs.detect-backmerge.outputs.is_backmerge }}" == "true" ]]; then
+            echo "Back-merge - required checks were skipped by design, nothing to gate on."
+            exit 0
+          fi
+          failed=()
+          for job in detect-backmerge no-pending-backmerge static-checks build-and-test; do
+            case "$job" in
+              detect-backmerge) result="${{ needs.detect-backmerge.result }}" ;;
+              no-pending-backmerge) result="${{ needs.no-pending-backmerge.result }}" ;;
+              static-checks) result="${{ needs.static-checks.result }}" ;;
+              build-and-test) result="${{ needs.build-and-test.result }}" ;;
+            esac
+            if [[ "$result" != "success" ]]; then
+              failed+=("$job ($result)")
+            fi
+          done
+          if [[ ${#failed[@]} -gt 0 ]]; then
+            echo "::error::Required checks did not succeed: ${failed[*]}"
+            exit 1
+          fi
+          echo "detect-backmerge, no pending backmerge, static checks and build & test all succeeded."

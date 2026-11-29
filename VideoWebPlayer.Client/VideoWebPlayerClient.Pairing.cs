@@ -101,14 +101,16 @@ namespace VideoWebPlayer.Client
         /// (a request message can only be sent once) while reusing the same body content.
         /// </summary>
         /// <param name="method">The HTTP method to use.</param>
-        /// <param name="endPoint">The relative API endpoint to call.</param>
+        /// <param name="endPoint">The relative API endpoint to call. A leading slash is tolerated and removed,
+        /// so the request always resolves inside the path of the client's <see cref="HttpClient.BaseAddress"/>
+        /// (which carries the PathBase when the app runs under a reverse-proxy sub-path).</param>
         /// <param name="content">The request body, or <see langword="null"/> for a request without one.</param>
         /// <param name="cancellationToken">A token to cancel the request.</param>
         /// <returns>The server's response.</returns>
         private Task<HttpResponseMessage> SendRequestAsync(
             HttpMethod method, string endPoint, HttpContent? content, CancellationToken cancellationToken = default)
         {
-            var request = new HttpRequestMessage(method, endPoint) { Content = content };
+            var request = new HttpRequestMessage(method, endPoint.TrimStart('/')) { Content = content };
             ApplyDeviceTokenHeader(request);
             return httpClient.SendAsync(request, cancellationToken);
         }

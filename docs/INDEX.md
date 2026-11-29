@@ -21,6 +21,8 @@
 | [Automatisierte Programmupdates](./TECH_Auto_Update.md) | Update-Admin-UI, Sicherung und Installation |
 | [Avahi-Integration](./INSTALL_AVAHI.md) | Alternativer mDNS-Weg über den Avahi-Daemon (Standard: eingebautes mDNS-Advertisement des Servers) |
 | [Review-Automatisierung](./REVIEW_AUTOMATION.md) | Zeitgesteuerte Review-Issues für @softwarewerkstatt (Architektur/Sicherheit, NuGet, Compliance) |
+| [Staging-Workflow](./STAGING_WORKFLOW.md) | Zweistufige CI/CD-Pipeline über `staging` mit den aggregierten required Checks `ci gate`/`release gate`, Backmerge und Promotion-PR |
+| [Branch Protection Setup](./BRANCH_PROTECTION_SETUP.md) | Einrichtung der Branch-Protection-Regeln inkl. verbindlicher Umstellungsreihenfolge für `ci gate`/`release gate` |
 | [GitHub Page](./GITHUB_PAGE.md) | Öffentliche Präsentationsseite unter `pages/`: Inhaltspflege, Screenshot-Aufnahme aus der Demoinstallation, Pages-Deployment und Aktivierung |
 
 ## Benutzer- und Admin-Hilfen

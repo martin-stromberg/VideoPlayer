@@ -84,14 +84,14 @@ window.backupUpload = (() => {
   const finishWithStatus = (run, key, message) => {
     localStorage.removeItem(key);
     if (run.containerEl.isConnected)
-      window.location.assign(`/admin/backups?backupStatus=${encodeURIComponent(message)}`);
+      window.location.assign(`admin/backups?backupStatus=${encodeURIComponent(message)}`);
   };
 
   const finishWithError = (run, key, message, keepEntry) => {
     if (!keepEntry)
       localStorage.removeItem(key);
     if (run.containerEl.isConnected)
-      window.location.assign(`/admin/backups?backupError=${encodeURIComponent(message)}`);
+      window.location.assign(`admin/backups?backupError=${encodeURIComponent(message)}`);
   };
 
   const queryServerOffset = async (uploadId, signal) => {

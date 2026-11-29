@@ -8,7 +8,10 @@ window.continueWatching = {
       const durationSeconds = Number.isFinite(dur) ? Math.max(0, Math.floor(dur || 0)) : 0;
       const headers = { 'Content-Type': 'application/json' };
       if (bearerToken) headers['Authorization'] = `Bearer ${bearerToken}`;
-      return fetch(`${baseUrl}/api/continue-watching/progress`, {
+      // baseUrl is either empty — the request then stays relative and resolves against the document's
+      // <base href>, which already carries the PathBase — or a caller-provided prefix that must end
+      // with a trailing slash. A hard "/" here would resolve against the origin and lose the PathBase.
+      return fetch(`${baseUrl}api/continue-watching/progress`, {
         method: 'POST',
         headers,
         body: JSON.stringify({

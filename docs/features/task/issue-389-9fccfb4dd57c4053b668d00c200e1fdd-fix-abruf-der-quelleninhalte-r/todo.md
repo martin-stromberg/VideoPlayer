@@ -23,5 +23,6 @@ Branch: `task/issue-389-9fccfb4dd57c4053b668d00c200e1fdd-fix-abruf-der-quellenin
 | [x] | 12 | Dokumentation erstellen (Unteragent) | `docs/help/` |
 | [x] | 12b | README aktualisieren (Unteragent) | nicht nötig — reiner Bugfix: keine neue Funktion, keine neue Konfiguration (`PathBase` unverändert), keine neuen Einrichtungs- oder Testschritte; die geänderten Hilfeseiten (`geraete/client-bibliothek.md`, `medienquellen/troubleshooting.md`) sind über die bereits verlinkten Indexseiten erreichbar; Badges/Schnellstart/Lizenz unverändert |
 | [x] | 12c | Release Notes aktualisieren (Unteragent) | `docs/RELEASE_NOTES.md` |
-| [ ] | – | Feature-Verzeichnis löschen | – |
-| [ ] | – | Commit durchführen | – |
+| [x] | 13 | Nacharbeiten abschließen (offene Punkte aus `continue.md`) | `continue-done.md` |
+| [x] | – | Feature-Verzeichnis löschen | – |
+| [x] | – | Commit durchführen | – |

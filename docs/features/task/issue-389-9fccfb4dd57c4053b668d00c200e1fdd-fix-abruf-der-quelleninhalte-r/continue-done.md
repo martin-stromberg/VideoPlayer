@@ -12,13 +12,16 @@ Keine. (`review.md`: Vollständig umgesetzt.)
 
 ## Code-Review-Befunde
 
-- [ ] `PathBaseUrlConventionTests.cs` — falsch-positive Fläche: Die Attribut-Alternative
+- [x] `PathBaseUrlConventionTests.cs` — falsch-positive Fläche: Die Attribut-Alternative
   `(?:src|srcset|href|action|poster|data)\s*=\s*['"]/` in `RazorPattern` (Z. 47) und
   `WebAssetPattern` (Z. 57) hat keine linke Wortgrenze; `variable = "/x"` (z. B.
   `metadata = "/pfad"`, `location = '/x'` als lokale Variable) wird fälschlich als
   Verstoß gemeldet. Empfehlung des Reviews: Lookbehind `(?<![\w-])` vor die Alternation
   setzen und die Restfläche im `<remarks>`-Block dokumentieren.
   (Quelle: `review-code.md`, Befund 1 — niedrige Schwere)
+  → Erledigt in Commit `66a7bef`: Lookbehind gesetzt, Restfläche in `<remarks>`
+  dokumentiert, Regressionstheorien + Mutationsprobe (siehe aktualisiertes
+  `review-code.md`).
 
 ## Usability-Befunde
 

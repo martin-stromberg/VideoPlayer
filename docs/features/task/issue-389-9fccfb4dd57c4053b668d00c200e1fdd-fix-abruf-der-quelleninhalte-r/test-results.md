@@ -25,6 +25,17 @@ Ausgeführt (Branch `task/issue-389-9fccfb4dd57c4053b668d00c200e1fdd-fix-abruf-d
 
 Keine — die zwei Volllauf-Ausfälle sind oben genannte Flaker und gingen bei der Pflicht-Einzelwiederholung (2× je Test) durch. Sie sind hier nicht als Fehler geführt, aber benannt.
 
+## Nachlauf-Teillauf (Commit `66a7bef`, Konventionstest-Fix)
+
+Nach der Nachbesserung am `PathBaseUrlConventionTests` (linke Wortgrenze in den
+Attribut-Mustern) wurde kein erneuter Volllauf ausgeführt — der Vollaufstrag-Lauf
+oben bleibt der Beleg für die Gesamtsuite; der Delta-Commit ändert ausschließlich
+Testcode. Ausgeführt und grün:
+
+- `PathBaseUrlConventionTests` (15 Tests, inkl. der drei neuen Theorien) + `VideoWebPlayerClientTests_RequestUriResolution` (3) + `MediaSearchSelectorTests` (7) → **25/25 bestanden** (Debug, `--filter "FullyQualifiedName~PathBaseUrlConventionTests|FullyQualifiedName~RequestUriResolution|FullyQualifiedName~MediaSearchSelectorTests"`)
+- `VideoWebPlayerClientTests_PathBase` (`[OsInterface]`, Proxy-Simulation) → **1/1 bestanden** (~5 s)
+- Mutationsprobe (außerhalb der Suite): temporäre Probe-Dateien mit echten Verstößen und Fehlalarm-Kandidaten in den Scan-Verzeichnissen → Scan meldete exakt die echten Verstöße, keine Fehlalarme; Probe-Dateien entfernt, Scan gegen Bestand grün. Belegt in `review-code.md`.
+
 ## E2E-Abdeckung
 
 | Szenario | Test / Testklasse | Ergebnis |

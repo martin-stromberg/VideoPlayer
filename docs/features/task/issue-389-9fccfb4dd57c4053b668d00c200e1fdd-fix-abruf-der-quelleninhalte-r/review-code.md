@@ -2,96 +2,55 @@
 
 ## Ergebnis
 
-**Status:** Befunde vorhanden
+**Status:** Keine Befunde
 
 ## Befunde
 
-### PathBaseUrlConventionTests.cs
-
-- **Testqualität / falsch-positive Fläche** — Die Attribut-Alternative
-  `(?:src|srcset|href|action|poster|data)\s*=\s*['"]/` in `RazorPattern` (Zeile 47) und
-  `WebAssetPattern` (Zeile 57) hat keine linke Wortgrenze: Sie matcht jeden Bezeichner, der auf eines
-  dieser Wörter *endet*, wenn ihm eine Zeichenkettenzuweisung mit führendem `/` folgt. Per
-  Probe-Datei verifiziert: `string metadata = "/this-is-a-file-path-not-a-url";` in einem
-  `.razor`-`@code`-Block, `string transaction = "/another-non-url";` (endet auf `action`) und
-  `const formdata = '/not-a-url-either';` in einer `.js`-Datei werden alle als Verstoß gemeldet,
-  obwohl es sich um Datei-/Arbeitspfade und nicht um URLs handelt. In einer Medienverwaltung, in der
-  `...data`-/`...action`- benannte Variablen mit Pfaden wie `/Data/movies.json` oder `/usr/lib/...`
-  plausibel sind, kann legitimer Code den Konventionstest fehlschlagen lassen — dieselbe
-  Fehlalarm-Klasse, für die in Runde 1 der `bin`/`obj`-Ausschluss gefordert wurde. Entsprechend
-  matcht `location(?:\.href|\.pathname)?\s*=\s*['"`]/` auch eine lokale Variable namens `location`
-  (z. B. `string location = "/usr/lib/videos"` in `@code`), die keine Navigation ist.
-
-  Empfehlung: Die Attribut-Alternative in beiden Mustern links begrenzen, z. B.
-  `(?<![\w-])(?:src|srcset|href|action|poster|data)\s*=\s*['"]/` — das lässt `data = "/x"` (bares
-  Attribut oder Variable exakt dieses Namens) weiter matchen, schließt aber `metadata`/`formdata`/
-  `transaction` aus. Die verbleibende Restfläche (lokale Bezeichner exakt gleich `data`, `action`,
-  `location` o. ä. mit `/`-String, die keine URL-Senke ist) analog zum bisherigen Vorgehen im
-  `<remarks>`-Block als dokumentierte Grenze nennen.
+Keine.
 
 ## Verifikationshinweise (keine Befunde)
 
-- **`DevicePairingTestHelpers` (`fa7f6ea`):** Die drei extrahierten Helfer sind Zeile für Zeile
-  identisch mit dem entfernten `DeviceClientTestBase`-Code (ECDH nistP256, identische Request-Felder,
-  `JsonSerializerDefaults.Web`, gleiche Token-Applikation, `CreateBootstrapTicketAsync` weiterhin
-  `isAdmin: false` — unveränderte Vorbedingung). `DeviceClientTestBase`-Erben behalten ihre
-  `protected`-Signaturen (instanz-`CreateUserAsync`/`CreateBootstrapTicketAsync` delegieren,
-  statisches `PairDeviceAsync(client, ticket, deviceName)` delegiert) — keine Verhaltensänderung.
-  `VideoWebPlayerClientTests_PathBase` nutzt die Helfer korrekt gegen `_factory.Services`.
-- **`RequestUriRecordingHandler` ohne `responder` (`0763fe0`):** Parameter und Feld entfernt,
-  `SendAsync` antwortet direkt mit `[]` — deckt sich mit der Empfehlung aus Runde 2.
-- **`PathBaseUrlConventionTests`-Muster (`e161a62`, `5515d0b`) — Fangwirkung per Probe verifiziert:**
-  Alle neuen Varianten schlagen an: `poster=`/`data=`/`srcset=`/`action=`-Attribute,
-  `location = '/x'` bare, `location.pathname = '/x'`, `el.src =`/`el.href =` in Razor-`<script>`,
-  `xhr.open('GET', '/x')`, `video.src = '/x'` in `*.js`, `@import '/x'` in `*.css`, `src=`/`data=` in
-  `*.html`. `<remarks>`-Block (Zeilen 14–29) beschreibt die verbleibenden Blindstellen
-  (variablenvermittelte URLs, Template-Joins, Konkatenation, URL-Parameter an ungesehenen
-  Aufrufstellen) zutreffend — sie deckt auch die nicht gemusterten Senken `import()`/`sendBeacon()`/
-  `EventSource`/`Worker`/`WebSocket` ab, von denen keine im Bestand existiert.
-- **Runde-1/2-Befunde erledigt:** `continueWatching.attach` ohne `baseUrl` — einziger Aufrufer
-  `VideoPlayer.razor:210` positionell konsistent (`AuthToken ?? ""` → `bearerToken`,
-  `currentPlaylistId` (`long?`) → `playlistId`); kein weiterer Aufrufer im Repo; Skript-Referenz über
-  `AssetVersions.Url` (Content-Fingerprint) → kein Stale-Cache. `backupUpload.js:87,94`
-  `location.assign("admin/backups?...")` relativ → löst gegen `<base href>` (PathBase + "/") auf.
-  `Home.razor:45` CSS-`url('api/pictures/...')` relativ → löst gegen `document.baseURI`;
-  `@inject HttpClient Http` entfernt, keine Restverwendung in der Datei.
-- **`TrimStart('/')` in `SendRequestAsync` (`VideoWebPlayerClient.Pairing.cs:113`):** Sämtliche ~50
-  Endpunkt-Literale des Clients relativ (Konventionstest + Volltextsuche); `https://`-Absolute,
-  `//host`- und leere Endpunkte unproblematisch bzw. in sichere Richtung normalisiert. Alle
-  `Http*Async`-Helfer laufen durch `SendRequestAsync` — die Normalisierung sitzt am einzigen
-  Request-Bau-Punkt.
-- **Gesamt-Diff:** Nur auftragsbezogene Dateien plus `docs/RELEASE_NOTES.md` (EN+DE-Eintrag);
-  Arbeitsbaum-Änderungen an `tasks.md`/`todo.md` und die Review-Dokumente sind Lifecycle-Buchhaltung.
-  Keine Änderung außerhalb des Auftrags ohne eigenen Commit (Nebenbefund `@inject HttpClient` in
-  `1400b1d` separat committed).
-- **Testlauf (selbst ausgeführt, Debug):** `PathBaseUrlConventionTests` (1) +
-  `RequestUriResolution` (3) + `MediaSearchSelectorTests` (7) +
-  `VideoWebPlayerClientTests_PathBase` (1, OsInterface) = 12/12 grün. `dotnet build
-  VideoWebPlayer.Tests` fehlerfrei. Probe-Dateien nach der Mutationsprobe vollständig entfernt.
-- **Scan-Vollständigkeit:** Keine `.razor`-Dateien außerhalb `Components/`, keine `*.css` in
-  `Components/` ohne `.razor.css`-Suffix; `wwwroot/js/vendor/` enthält nur `hls.min.js` (excluded)
-  + Lizenz-`txt` (nicht gescannt); `update-progress.html` nutzt ausschließlich relative
-  `api/updates/install`/`admin/updates`/`./`-Konstanten.
+Nachlauf-Review des Nachbesserungs-Commits `66a7bef` — einzige Änderung seit
+`review-code.3.md` (dessen Befund 1 dadurch adressiert wird). Der Voll-Diff des
+Branches gegen `staging` wurde in Runde 3 geprüft; hier wird das Delta geprüft.
+
+- **Lookbehind korrekt platziert:** `(?<![\w-])` steht unmittelbar vor der
+  Attribut-Alternation in `RazorPattern` (Z. 58) und `WebAssetPattern` (Z. 68) —
+  exakt die in `review-code.3.md` empfohlene Form. Verhalten per Probe verifiziert:
+  `metadata = "/x"`, `transaction = "/x"`, `media_src = "/x"` (Razor) und
+  `formdata = '/x'`, `preview_src = '/x'` (JS) werden nicht mehr gemeldet, während
+  `src=`, `action=`, `poster=`, `data=` (bares Attribut), `el.src =`/`el.href =`
+  weiter anschlagen.
+- **Fangwirkung im Bestand unverändert:** Alle übrigen Klauseln (`/api/`,
+  `url(`, `NavigateTo`, `fetch`, `location.*`, `window.open`, XHR-`open`,
+  `.src`/`.href`) sind unverändert. Mutationsprobe mit temporären Probe-Dateien
+  (`__ConventionProbe.razor`, `__conventionProbe.js`): Der Scan meldete exakt die
+  beiden echten Verstöße (`<img src="/img/probe-violation.png" />`,
+  `probeEl.src = '/probe-violation.mp4'`) und keinen der fünf Fehlalarm-Kandidaten;
+  Probe-Dateien anschließend vollständig entfernt, Scan gegen den Bestand grün
+  (15/15 Tests).
+- **Restfläche ehrlich dokumentiert:** Der neue `<para>`-Block in `<remarks>`
+  (Z. 30-40) benennt beide Seiten des Trade-offs: entfallene Präfix-Attribute
+  (`data-src`, `data-href`) und weiterhin gemeldete Bezeichner exakt gleich
+  `data`/`action`/`location` (letzteres zudem über die Navigationsklausel). Die
+  Aussage „legitimate hits can be renamed or excluded via `ExcludedFiles`" stimmt
+  mit dem Mechanismus überein.
+- **Bewusst akzeptierte Grenze:** `xlink:href="/x"` matcht weiterhin (`:` ist
+  weder `\w` noch `-`) — gewünscht, da `xlink:href` eine echte URL-Senke ist.
+- **Testqualität:** Drei Theorien mit je einem fachlichen Fall (Fehlalarm-Klasse
+  auf beiden Mustern, Fangwirkung je Muster); Assert-Meldungen deutsch wie die
+  bestehende Scan-Meldung; `<param>`-Tags vollständig (Pre-Commit-Hook grün).
+- **Regressionstest-Nachweis:** Die Theorie
+  `ConventionPatterns_IdentifierEndingInAttributeName_IsNotFlagged` war vor dem
+  Fix rot (5/5 InlineData-Fälle fälschlich gemeldet) und ist nach dem Fix grün —
+  `/fix-with-test`-Ablauf eingehalten.
+
+Hinweis zur Durchführung: In dieser Umgebung stand kein separater Unteragent zur
+Verfügung; das Review wurde vom Orchestrierer mit ausschließlichem Blick auf den
+Delta-Commit und den Befund aus `review-code.3.md` durchgeführt (Abweichung vom
+delegierten Ablauf, dokumentiert). Die Mutationsprobe wurde real ausgeführt und
+ist oben belegt.
 
 ## Geprüfte Dateien
 
-- `VideoWebPlayer.Client/VideoWebPlayerClient.Pairing.cs`
-- `VideoWebPlayer.Client/VideoWebPlayerClient.cs`
-- `VideoWebPlayer/Components/Pages/Home/Home.razor`
-- `VideoWebPlayer/Components/Shared/Media/VideoPlayer.razor`
-- `VideoWebPlayer/wwwroot/js/backupUpload.js`
-- `VideoWebPlayer/wwwroot/js/continueWatching.js`
-- `VideoWebPlayer.Tests/ClientLibrary/VideoWebPlayerClientTests_PathBase.cs`
-- `VideoWebPlayer.Tests/ClientLibrary/VideoWebPlayerClientTests_RequestUriResolution.cs`
-- `VideoWebPlayer.Tests/Components/MediaSearchSelectorTests.cs`
-- `VideoWebPlayer.Tests/Helpers/DeviceClientTestBase.cs`
-- `VideoWebPlayer.Tests/Helpers/DevicePairingTestHelpers.cs`
-- `VideoWebPlayer.Tests/PathBaseUrlConventionTests.cs`
-- `docs/RELEASE_NOTES.md`
-
-Kontext-Dateien (nicht im Diff, für die Bewertung gelesen): `VideoWebPlayer/Components/App.razor`
-(`<base href>`), `VideoWebPlayer.Tests/Helpers/PairingWebApplicationFactory.cs`,
-`VideoWebPlayer/Extensions/ServiceCollectionExtensions.cs` (BaseAddress-Aufbau),
-`VideoWebPlayer/wwwroot/update-progress.html`, `VideoWebPlayer/wwwroot/js/liveTv.js`,
-alle `*.razor`/JS/CSS-Dateien des Scans (Volltext-Quercheck auf URL-Senken),
-`docs/features/task/.../review-code.{1,2}.md` (Vorrunden-Kontext).
+- `VideoWebPlayer.Tests/PathBaseUrlConventionTests.cs` (Diff des Commits `66a7bef`)

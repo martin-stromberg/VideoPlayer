@@ -27,6 +27,17 @@ namespace VideoWebPlayer.Tests;
 /// slash literal assembled across string concatenation and to URL-typed parameters that receive a
 /// path-absolute value at a call site the scan does not see.
 /// </para>
+/// <para>
+/// Residual surface accepted for precision: the attribute alternation carries a left word boundary
+/// (<c>(?&lt;![\w-])</c>) so identifiers merely <em>ending</em> in an attribute name
+/// (<c>metadata = "/x"</c>, <c>transaction = '/x'</c>, <c>formdata</c>) are not flagged — the
+/// trade-off is that prefixed attribute spellings like <c>data-src="/x"</c> or <c>data-href</c>
+/// escape the attribute clause as well. Local variables named <em>exactly</em> <c>data</c>,
+/// <c>action</c>, <c>location</c> etc. holding a <c>/</c>-string are still reported (and a bare
+/// <c>location = "/x"</c> matches the navigation clause regardless); such names are treated as
+/// violations to keep the scan simple — legitimate hits can be renamed or excluded via
+/// <see cref="ExcludedFiles"/>.
+/// </para>
 /// </remarks>
 public sealed class PathBaseUrlConventionTests
 {
@@ -44,7 +55,7 @@ public sealed class PathBaseUrlConventionTests
     /// </summary>
     /// <returns>Matches a path-absolute application URL in Razor markup, inline C# or inline JavaScript.</returns>
     private static readonly Regex RazorPattern = new(
-        @"[""']/api/|url\(\s*['""]?/|(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|NavigateTo\(\s*\$?['""]/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
+        @"[""']/api/|url\(\s*['""]?/|(?<![\w-])(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|NavigateTo\(\s*\$?['""]/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
         RegexOptions.Compiled);
 
     /// <summary>
@@ -54,7 +65,7 @@ public sealed class PathBaseUrlConventionTests
     /// </summary>
     /// <returns>Matches a path-absolute application URL in a JavaScript or HTML asset.</returns>
     private static readonly Regex WebAssetPattern = new(
-        @"[""'`]/api/|[""'`]/admin/|(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|url\(\s*['""]?/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.open\s*\(\s*['""][A-Za-z]+['""]\s*,\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
+        @"[""'`]/api/|[""'`]/admin/|(?<![\w-])(?:src|srcset|href|action|poster|data)\s*=\s*['""]/|url\(\s*['""]?/|fetch\(\s*['""`]/|location\.(?:assign|replace)\s*\(\s*['""`]/|location(?:\.href|\.pathname)?\s*=\s*['""`]/|window\.open\s*\(\s*['""`]/|\.open\s*\(\s*['""][A-Za-z]+['""]\s*,\s*['""`]/|\.(?:src|href)\s*=\s*['""`]/",
         RegexOptions.Compiled);
 
     /// <summary>CSS <c>url(/...</c> (quoted or unquoted) and <c>@import '/...</c> resolving against the origin.</summary>
@@ -70,6 +81,49 @@ public sealed class PathBaseUrlConventionTests
         "hls.min.js",
         "bootstrap.min.css"
     };
+
+    /// <summary>
+    /// Identifiers that merely <em>end</em> in an attribute name (<c>metadata</c>, <c>transaction</c>,
+    /// <c>formdata</c>, <c>preview_src</c>) are no URL sinks — assigning a path-like string to them
+    /// must not be flagged (left word boundary on the attribute alternation).
+    /// </summary>
+    /// <param name="line">A source line containing a string assignment to a non-sink identifier.</param>
+    [Theory]
+    [InlineData(@"        string metadata = ""/this-is-a-file-path-not-a-url"";")]
+    [InlineData(@"        string transaction = ""/another-non-url"";")]
+    [InlineData(@"        string media_src = ""/mnt/archive"";")]
+    [InlineData(@"    const formdata = '/not-a-url-either';")]
+    [InlineData(@"    let preview_src = '/tmp/preview.png';")]
+    public void ConventionPatterns_IdentifierEndingInAttributeName_IsNotFlagged(string line)
+    {
+        Assert.False(RazorPattern.IsMatch(line), $"RazorPattern meldet fälschlich: {line}");
+        Assert.False(WebAssetPattern.IsMatch(line), $"WebAssetPattern meldet fälschlich: {line}");
+    }
+
+    /// <summary>Real URL sinks keep being caught: bare attributes and property assignments.</summary>
+    /// <param name="line">A source line containing a path-absolute URL at a real sink.</param>
+    [Theory]
+    [InlineData(@"    <img src=""/img/hero.png"" />")]
+    [InlineData(@"    <form action=""/account/save"">")]
+    [InlineData(@"    <video poster=""/p.png""></video>")]
+    [InlineData(@"    data = ""/x"";")]
+    [InlineData(@"    el.href = ""/x"";")]
+    public void RazorPattern_UrlSink_IsFlagged(string line)
+    {
+        Assert.True(RazorPattern.IsMatch(line), $"RazorPattern übersehen: {line}");
+    }
+
+    /// <summary>Real URL sinks keep being caught in JavaScript/HTML assets.</summary>
+    /// <param name="line">A source line containing a path-absolute URL at a real sink.</param>
+    [Theory]
+    [InlineData(@"    el.src = '/video.mp4';")]
+    [InlineData(@"    fetch('/api/items');")]
+    [InlineData(@"    xhr.open('GET', '/api/x');")]
+    [InlineData(@"    <a href=""/start"">")]
+    public void WebAssetPattern_UrlSink_IsFlagged(string line)
+    {
+        Assert.True(WebAssetPattern.IsMatch(line), $"WebAssetPattern übersehen: {line}");
+    }
 
     /// <summary>Every scanned area stays free of path-absolute application URLs.</summary>
     [Fact]

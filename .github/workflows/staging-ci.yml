@@ -316,3 +316,58 @@ jobs:
             --title "$tag" \
             --prerelease \
             --generate-notes
+
+  release-gate:
+    name: release gate
+    # Single aggregate status for branch protection on main. The automated staging -> main
+    # promotion PR (staging-to-main-promotion.yml) has "staging" itself as its head ref, so
+    # a status posted here for this push's SHA is the same SHA the promotion PR carries -
+    # this is how "required on main" reaches a check that only ever runs on a push to
+    # staging. version runs on every non-back-merge push (if:
+    # needs.detect-backmerge.outputs.is_backmerge != 'true') and determines
+    # changed; only prerelease is additionally skipped for pushes with no
+    # release-worthy commits (its if: adds &&
+    # needs.version.outputs.changed == 'true'), and GitHub
+    # counts a skipped job as SUCCESS for required checks: a required check pointed
+    # directly at prerelease would let the promotion PR merge with no release built -
+    # and would mask a prerelease skipped on failure just the same. This job runs
+    # unconditionally (if: always()) and distinguishes the cases itself: back-merge or
+    # no version change both pass trivially (nothing to release does not mean the
+    # promotion is unsafe to merge); a detect-backmerge, static-checks, build-and-test,
+    # version or prerelease failure fails the gate.
+    # version.result is evaluated before version.outputs.changed - on a failed or
+    # indirectly skipped version job the changed output stays empty and would otherwise
+    # misread the failure as "nothing to release" (deviation from the Softwareschmiede
+    # reference, which does not check the detect-backmerge/version results).
+    needs: [detect-backmerge, static-checks, build-and-test, version, prerelease]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate result
+        run: |
+          if [[ "${{ needs.detect-backmerge.outputs.is_backmerge }}" == "true" ]]; then
+            echo "Back-merge - nothing to gate on."
+            exit 0
+          fi
+          if [[ "${{ needs.detect-backmerge.result }}" != "success" ]]; then
+            echo "::error::detect-backmerge did not succeed."
+            exit 1
+          fi
+          if [[ "${{ needs.static-checks.result }}" != "success" || "${{ needs.build-and-test.result }}" != "success" ]]; then
+            echo "::error::static checks or build & test did not succeed."
+            exit 1
+          fi
+          if [[ "${{ needs.version.result }}" != "success" ]]; then
+            echo "::error::version did not succeed."
+            exit 1
+          fi
+          if [[ "${{ needs.version.outputs.changed }}" != "true" ]]; then
+            echo "No release-worthy changes in this push - nothing to gate on."
+            exit 0
+          fi
+          if [[ "${{ needs.prerelease.result }}" != "success" ]]; then
+            echo "::error::prerelease did not succeed."
+            exit 1
+          fi
+          echo "Pre-release succeeded."

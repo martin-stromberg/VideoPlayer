@@ -48,10 +48,17 @@ git push origin staging
 ✅ **Require status checks to pass before merging**
 - Require branches to be up to date before merging: ✅ (critical)
 - **Required status checks**:
-  - `static checks` (from pr-staging-ci.yml)
-  - `build & test` (from pr-staging-ci.yml)
-  - `no pending backmerge` (from pr-staging-ci.yml) — schlaegt fehl, solange ein
-    Backmerge-PR `main` → `staging` offen ist; der Backmerge geht immer zuerst
+  - `ci gate` (Job `ci-gate` in `pr-staging-ci.yml`) — **einziger** required Check;
+    er aggregiert `detect-backmerge`, `no pending backmerge`, `static checks` und
+    `build & test` und laeuft mit `if: always()`, meldet also auf jedem Lauf ein
+    Ergebnis — auch wenn einzelne Vorgaenger uebersprungen wurden oder fehlschlugen
+    (dann schlaegt das Gate fehl); bei einem Backmerge-PR `main` → `staging` passt
+    er trivial. Die Einzeljobs werden **nicht** mehr required eingetragen — ein
+    uebersprungener Job meldet `skipped`, was GitHub fuer required Checks als
+    Erfolg wertet: bei einem `detect-backmerge`-Fehlschlag wuerden alle drei
+    implizit ueberspringen und der Merge ginge trotz Fehlschlag still durch.
+    („Expected" ohne Meldung entsteht nur, wenn auf einem SHA gar kein
+    Check-Run erzeugt wird, z. B. weil der Workflow dort nie lief.)
 
 #### Additional Settings
 
@@ -86,8 +93,16 @@ Click **Create** or **Save changes** to apply the staging branch protection.
 ✅ **Require status checks to pass before merging**
 - Require branches to be up to date before merging: ✅ (critical)
 - **Required status checks**:
-  - `Build Release` (from main-release.yml)
-  - `Final Tests` (from main-release.yml)
+  - `verify-source` (Job `verify-source` in `verify-pr-source.yml`) — laeuft im PR
+    gegen `main` und erzwingt, dass der Kopf-Branch `staging` ist
+  - `release gate` (Job `release-gate` in `staging-ci.yml`) — laeuft auf jedem
+    `push` nach `staging`; da der Promotion-PR (`staging-to-main-promotion.yml`)
+    `staging` als Kopf-Branch hat, ist sein Head-SHA identisch mit dem Push-SHA
+    und der Check erscheint auf dem Promotion-PR. Er aggregiert
+    `detect-backmerge`, `static checks`, `build & test`, `version` und
+    `prerelease` (`if: always()`): Backmerge-Push oder keine Versionserhoehung
+    → trivial erfolgreich; sonst nur erfolgreich, wenn die Pre-Release-Pipeline
+    komplett gruen war.
 
 #### Additional Settings
 
@@ -108,21 +123,55 @@ Click **Create** or **Save changes** to apply the staging branch protection.
 
 Click **Create** or **Save changes** to apply the main branch protection.
 
+## Umstellungsreihenfolge fuer die Gate-Checks (verbindlich)
+
+Die required Checks `ci gate` und `release gate` duerfen **nicht** sofort nach dem Merge
+der Gate-Jobs eingetragen werden — ein required Check, der fuer einen SHA nie meldet,
+bleibt auf „Expected" und blockiert den Merge. Verbindliche Reihenfolge:
+
+1. **PR mit den Gate-Jobs nach `staging` mergen.** Erst ab dann existiert der Job
+   `ci-gate` auf den Branches neuer PRs und `release-gate` im Push-Workflow.
+2. **`ci gate` auf `staging` eintragen** — als Ersatz fuer die drei bisher required
+   Einzelchecks `no pending backmerge`, `static checks`, `build & test`. Vorher pruefen,
+   dass **keine aelteren offenen PRs gegen `staging`** existieren, deren letzter Lauf auf
+   ihrem aktuellen Head-SHA `ci gate` noch nicht meldete (`gh pr list --base staging
+   --state open`) — fuer diese bliebe der Kontext „Expected". Der Feature-Branch muss den
+   Job dafuer nicht selbst enthalten: der `pull_request`-Workflow laeuft auf dem
+   Merge-Commit aus Base + Head, sodass jeder neue Lauf (Push bzw. Merge von `staging`
+   in den Feature-Branch) `ci gate` meldet — nur ein alter Head-SHA ohne neuen Lauf
+   meldet nichts. Solche PRs muessen zuerst gemergt, geschlossen oder per Merge von
+   `staging` in den Feature-Branch aktualisiert werden.
+3. **`release gate` auf `main` eintragen** — zusaetzlich zu `verify-source` (das required
+   bleibt). Vorher muss der Job `release-gate` **einmal auf dem Head-SHA des aktuell
+   offenen Promotion-PRs** gelaufen sein: der naechste `push` auf `staging` verschiebt
+   den Head des Promotion-PRs (dessen Kopf-Branch `staging` ist) auf den neuen SHA, auf
+   dem `release-gate` dann meldet. Auf dem alten Head-SHA eines bereits offenen
+   Promotion-PRs fehlt der Kontext und bliebe „Expected" — uebergangsweise kann ein
+   solcher PR geschlossen werden (der Promotion-Workflow erzeugt beim naechsten Push
+   automatisch einen neuen).
+4. **Uebergangszeit:** Bis zur Umstellung bleiben die bisherigen Einzelchecks required;
+   die Gates laufen zusaetzlich und spiegeln dieselben Ergebnisse — kein Konflikt, nur
+   doppelte Sichtbarkeit.
+
 ## Step 4: Verify Workflow Status Checks
 
 After setting up branch protection, verify that the workflow status checks are available:
 
 1. Create a test PR to staging
 2. Check the PR checks section
-3. Ensure all required status checks appear:
-   - static checks
-   - build & test
-   - no pending backmerge
+3. Ensure the required status check appears:
+   - `ci gate`
+4. Check the open promotion PR (`staging` → `main`) and ensure its required checks appear:
+   - `verify-source`
+   - `release gate` (gemeldet vom `staging-ci.yml`-Lauf auf dem Push-SHA des
+     Promotion-Heads — erscheint erst, nachdem der Job auf diesem SHA gelaufen ist)
 
 If any checks are missing:
 1. Check that the workflow files are properly configured
-2. Ensure workflows have run at least once
-3. Verify workflow names match the required status checks
+2. Ensure workflows have run at least once (fuer `release gate`: auf dem Head-SHA des
+   Promotion-PRs — siehe „Umstellungsreihenfolge")
+3. Verify job `name:` values match the required status checks exactly (`ci gate`,
+   `release gate` — der sichtbare Kontext kommt aus `name:`, nicht aus der Job-ID)
 
 ## Step 5: Test the Protection Rules
 
@@ -282,7 +331,27 @@ curl -X PUT \
   -d '{
     "required_status_checks": {
       "strict": true,
-      "contexts": ["Build", "Unit Tests", "Integration Tests", "Security Scan", "Code Quality", "Lint Check"]
+      "contexts": ["ci gate"]
+    },
+    "enforce_admins": true,
+    "required_pull_request_reviews": {
+      "dismiss_stale_reviews": true,
+      "require_code_owner_reviews": false
+    },
+    "restrictions": null,
+    "allow_force_pushes": false,
+    "allow_deletions": false
+  }'
+
+# Set main branch protection via API
+curl -X PUT \
+  -H "Authorization: token $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github.v3+json" \
+  https://api.github.com/repos/OWNER/REPO/branches/main/protection \
+  -d '{
+    "required_status_checks": {
+      "strict": true,
+      "contexts": ["verify-source", "release gate"]
     },
     "enforce_admins": true,
     "required_pull_request_reviews": {
@@ -294,6 +363,10 @@ curl -X PUT \
     "allow_deletions": false
   }'
 ```
+
+Hinweis: Die Eintragung der Kontexte erst nach Einhaltung der oben dokumentierten
+„Umstellungsreihenfolge" vornehmen — `ci gate`/`release gate` melden sonst auf
+bestehenden PRs als „Expected" ohne je zu laufen.
 
 ## Summary
 

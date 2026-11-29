@@ -39,8 +39,9 @@ This project implements a two-stage CI/CD process with a dedicated `staging` bra
 - ✅ Code quality checks (formatting, static analysis)
 - ✅ Lint checks (compiler warnings as errors)
 - ✅ Kein offener Back-Merge-PR `main` → `staging` (`no pending backmerge`; entfaellt bei Back-Merge-PRs selbst)
+- ✅ Aggregierter Check `ci gate` (Job `ci-gate`) — wertet die Ergebnisse von `detect-backmerge`, `no pending backmerge`, `static checks` und `build & test` aus und ist der einzige required Check auf `staging`
 
-**Blocking**: All checks must pass before PR can be merged — except the best-effort `os-interface tests` job, whose failures stay visible (job result, annotations, `test-results-os-interface-pr` artifact) without blocking. Reruns are limited to exactly one `gh run rerun --job <job-id>` for the `os-interface tests` job — never `gh run rerun --failed` and never a rerun of the blocking lane. Conventions: `docs/help/stabilitaet/os-interface-tests.md`
+**Blocking**: Only the aggregate `ci gate` check is required for the merge (see "Required Status Checks" below). It runs with `if: always()` and reports success only when all four gated jobs succeeded — a skipped or failed `detect-backmerge`, `no pending backmerge`, `static checks` or `build & test` fails the gate, while a back-merge PR passes it trivially. The best-effort `os-interface tests` job stays outside the gate: its failures remain visible (job result, annotations, `test-results-os-interface-pr` artifact) without blocking. Reruns are limited to exactly one `gh run rerun --job <job-id>` for the `os-interface tests` job — never `gh run rerun --failed` and never a rerun of the blocking lane. Conventions: `docs/help/stabilitaet/os-interface-tests.md`
 
 ### Stage 2: Staging Validation
 
@@ -56,6 +57,7 @@ This project implements a two-stage CI/CD process with a dedicated `staging` bra
 - ✅ Code quality gates
 - ✅ Version bumping (semantisch, Conventional Commits)
 - ✅ Pre-release artifact creation
+- ✅ Aggregierter Check `release gate` (Job `release-gate`) — wertet die Ergebnisse von `detect-backmerge`, `static checks`, `build & test`, `version` und `prerelease` aus; er meldet auf den Push-SHA und erscheint dadurch auf dem Promotion-PR `staging` → `main`, wo er required ist (siehe "Required Status Checks")
 - ✅ Automated PR creation to main (Workflow `staging-to-main-promotion.yml`)
 
 **Artifacts created**:
@@ -126,6 +128,42 @@ git push origin feature/your-feature-name
 - Review the automated PR
 - Merge to trigger final release
 
+## Required Status Checks
+
+![Ablaufdiagramm der drei PR-Phasen (PR → staging, PR → main, PR Backmerge) mit ihren Checks; required sind ci gate, verify-source und release gate](images/pr-pipeline-checks.svg)
+
+Drei Status-Checks sind in der Branch Protection als *required* hinterlegt — alle anderen Checks laufen zwar, blockieren aber keinen Merge:
+
+- **`staging`:** nur `ci gate` (Job `ci-gate` in `pr-staging-ci.yml`).
+- **`main`:** `verify-source` (`.github/workflows/verify-pr-source.yml` — prueft, dass der Kopf-Branch des PR `staging` ist) sowie `release gate` (Job `release-gate` in `staging-ci.yml`).
+
+`release gate` laeuft nicht im PR gegen `main` selbst — der automatisch erzeugte Promotion-PR (`staging-to-main-promotion.yml`) hat `staging` als Kopf-Branch, also denselben Commit-SHA, fuer den `staging-ci.yml` beim vorausgegangenen Push auf `staging` bereits gelaufen ist. GitHub ordnet Status-Checks dem SHA zu, nicht dem ausloesenden Workflow-Lauf, daher erscheint `release gate` trotzdem auf dem Promotion-PR.
+
+`no pending backmerge`, `static checks` und `build & test` sind bewusst **nicht** einzeln required: alle drei Jobs haengen an `detect-backmerge` und werden fuer einen Backmerge-PR (`main` → `staging`) per `if:` uebersprungen. Ein uebersprungener Job meldet dabei `skipped`, was GitHub fuer required Checks als **Erfolg** wertet — als direkt required Checks kaemen sie auf einem Backmerge-PR zwar durch, aber bei einem `detect-backmerge`-Fehlschlag wuerden alle drei implizit uebersprungen und dennoch „gruen" melden: ein stiller Erfolg, der den Fehlschlag maskiert. Umgekehrt blockiert ein required Check mit „Expected", wenn auf einem SHA gar kein Check-Run entsteht (der Workflow nie lief) — beides spricht fuer genau einen stabilen Aggregat-Kontext.
+
+`ci gate` loest das, indem er `if: always()` setzt — das hebt das implizite `success()`-Gate von `needs:` auf, der Job laeuft also immer, unabhaengig davon, ob seine Vorgaenger erfolgreich waren, fehlschlugen oder uebersprungen wurden:
+
+| Fall | `detect-backmerge` | `no pending backmerge` / `static checks` / `build & test` | `ci gate` | Ergebnis |
+|---|---|---|---|---|
+| Feature-PR, alle gruen | `success` | `success` | laeuft | prueft Ergebnisse → alle `success` → **passt** |
+| Feature-PR, ein Job schlaegt fehl | `success` | `failure`/`skipped` | laeuft | `result != 'success'` → **exit 1** |
+| `detect-backmerge`-Fehlschlag | `failure` | `skipped` | laeuft | `result != 'success'` → **exit 1** |
+| Backmerge-PR | `success` (`is_backmerge=true`) | `skipped` | laeuft | Backmerge-Shortcut → **passt trivial** |
+
+`os-interface tests` ist bewusst **nicht** Teil der `needs:` von `ci gate` — der Job ist best-effort (`continue-on-error: true`) und darf den Merge nicht zusaetzlich auf seine bis zu ~30-minuetige Laufzeit warten lassen.
+
+`release gate` (in `staging-ci.yml`) folgt demselben Prinzip, muss aber zusaetzliche Faelle unterscheiden, die `ci gate` nicht kennt: `version` laeuft auf jedem Push, der kein Backmerge ist (`if: needs.detect-backmerge.outputs.is_backmerge != 'true'`), und ermittelt dabei `changed`; nur `prerelease` wird zusaetzlich uebersprungen, wenn semantic-release fuer die neuen Commits keine Versionserhoehung ermittelt (`version.outputs.changed != 'true'`, z. B. bei reinen `docs:`/`chore:`-Commits). Ein fehlendes Pre-Release ist in diesem Fall kein Fehler. Die `result`-Werte werden **vor** `version.outputs.changed` ausgewertet — ein `version`-Fehlschlag oder ein indirekt uebersprungener `version`-Job (leerer `changed`-Output) wird sonst als „nichts zu releasen" fehlinterpretiert:
+
+| Fall | `static checks` / `build & test` | `version` | `prerelease` | `release gate` |
+|---|---|---|---|---|
+| Backmerge-Push | `skipped` | `skipped` | `skipped` | **passt trivial** (`is_backmerge=true`) |
+| Push ohne release-relevante Commits | `success` | `success`, `changed=false` | `skipped` | **passt** (nichts zu gaten) |
+| Push mit release-relevanten Commits, Pre-Release gelingt | `success` | `success`, `changed=true` | `success` | **passt** |
+| `detect-backmerge`-Fehlschlag | `skipped` | `skipped` | `skipped` | **exit 1** |
+| `static checks`/`build & test` schlaegt fehl | `failure` | `skipped` (`changed` leer) | `skipped` | **exit 1** |
+| `version` schlaegt fehl | `success` | `failure` (`changed` leer) | `skipped` | **exit 1** |
+| `prerelease` schlaegt fehl | `success` | `success`, `changed=true` | `failure` | **exit 1** |
+
 ## Branch Protection Rules
 
 ### Required Branch Protection Settings
@@ -133,23 +171,20 @@ git push origin feature/your-feature-name
 #### Staging Branch
 - ✅ Require pull request before merging
 - ✅ Require status checks to pass before merging
-  - Build
-  - Unit Tests
-  - Integration Tests
-  - Security Scan
-  - Code Quality
-  - Lint Check
+  - `ci gate` (einziger required Check — aggregiert `detect-backmerge`, `no pending backmerge`, `static checks`, `build & test`; siehe "Required Status Checks")
 - ✅ Require branches to be up to date before merging
 - ❌ Do not allow bypassing the above settings
 
 #### Main Branch
 - ✅ Require pull request before merging
 - ✅ Require status checks to pass before merging
-  - Build Release
-  - Final Tests
+  - `verify-source` (Kopf-Branch muss `staging` sein)
+  - `release gate` (Job `release-gate` aus `staging-ci.yml`, gemeldet auf dem Push-SHA = Head-SHA des Promotion-PRs)
 - ✅ Require branches to be up to date before merging
 - ✅ Restrict who can push to main (maintainers only)
 - ❌ Do not allow bypassing the above settings
+
+Die verbindliche Reihenfolge fuer die Umstellung der required Checks (Zeitpunkt, Vorbedingungen) steht in `BRANCH_PROTECTION_SETUP.md` — ein verfruehter Eintrag blockiert aeltere PRs bzw. den offenen Promotion-PR mit „Expected".
 
 ## Quality Gates
 
@@ -197,7 +232,12 @@ zu veroeffentlichen:
 Ein reiner Back-Merge (Tree identisch zu `main`, oder `main` als direkter Merge-Parent von `HEAD`) wird in
 `staging-ci.yml` und `pr-staging-ci.yml` jeweils im Job `detect-backmerge` erkannt; Tests, Quality-Gates und
 Prerelease werden dann uebersprungen, und `staging-to-main-promotion.yml` erstellt keinen Promotion-PR.
-Uebersprungene Jobs gelten fuer die Branch-Protection als erfolgreich.
+Uebersprungene Jobs melden dabei `skipped`, was GitHub bei required Checks still als **Erfolg** wertet —
+ein wegen eines Vorgaenger-Fehlschlags uebersprungener Pflichtjob wuerde als direkt required Check also
+durchgehen. Genau deshalb uebernehmen die Aggregat-Jobs `ci gate` und `release gate` die Bewertung: sie
+laufen mit `if: always()` und werten `is_backmerge` selbst aus — im Backmerge-Fall passieren sie trivial,
+in jedem anderen Fall schlaegt ein uebersprungener oder fehlgeschlagener Pflichtjob das Gate fehl
+(`result != 'success'` → `exit 1`).
 
 `sync-staging-with-main.yml` ("Backmerge Main to Staging") erstellt bei **jedem** Push auf `main` automatisch
 einen PR von `main` nach `staging` (Label `automated-backmerge`) — unabhaengig davon, ob der zeitgleich

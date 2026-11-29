@@ -563,7 +563,7 @@ namespace VideoWebPlayer.Data
 
             if (existing != null)
             {
-                item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0);
+                item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0, DateTimeKind.Utc);
                 if (existing.CreatedAt != item.CreatedAt)
                 {
                     existing.CreatedAt = item.CreatedAt;
@@ -572,7 +572,7 @@ namespace VideoWebPlayer.Data
                 }
                 return existing;
             }
-            item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0);
+            item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0, DateTimeKind.Utc);
             MediaItems.Add(item);
             await SaveChangesAsync(cancellationToken);
             return item;

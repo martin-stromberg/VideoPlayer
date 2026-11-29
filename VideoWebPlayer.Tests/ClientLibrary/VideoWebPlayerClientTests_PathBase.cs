@@ -1,16 +1,10 @@
-using System.Security.Cryptography;
-using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using VideoWebPlayer.Client;
-using VideoWebPlayer.Client.Models;
-using VideoWebPlayer.Data;
-using VideoWebPlayer.Services;
 using VideoWebPlayer.Tests.Helpers;
 using VideoWebPlayer.Tests.Infrastructure.Testing;
 using Xunit;
@@ -29,8 +23,6 @@ namespace VideoWebPlayer.Tests.ClientLibrary;
 public sealed class VideoWebPlayerClientTests_PathBase : IAsyncLifetime
 {
     private const string PathBase = "/videoplayer";
-
-    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     private readonly string _dbPath = PairingWebApplicationFactory.CreateTempDbPath("vwp-pathbase");
     private readonly WebApplicationFactory<global::Program> _factory;
@@ -85,40 +77,16 @@ public sealed class VideoWebPlayerClientTests_PathBase : IAsyncLifetime
 
     /// <summary>
     /// Pairs the client as a device through the library itself (QR bootstrap), so the following calls
-    /// carry a real session — mirrors <see cref="DeviceClientTestBase.PairDeviceAsync(string, string)"/>.
+    /// carry a real session — same steps as <see cref="DeviceClientTestBase.PairDeviceAsync(string, string)"/>,
+    /// shared via <see cref="DevicePairingTestHelpers"/>.
     /// </summary>
     /// <returns>A task that completes once the client holds a device session and bearer token.</returns>
     private async Task PairDeviceAsync()
     {
-        string ticket;
-        using (var scope = _factory.Services.CreateScope())
-        {
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-            var email = $"pathbase-{Guid.NewGuid():N}@test.com";
-            var user = new ApplicationUser { UserName = email, Email = email, EmailConfirmed = true };
-            var result = await userManager.CreateAsync(user);
-            Assert.True(result.Succeeded, string.Join(Environment.NewLine, result.Errors.Select(e => e.Description)));
-
-            var bootstrap = scope.ServiceProvider.GetRequiredService<IPairingBootstrapService>();
-            var created = await bootstrap.CreateBootstrapTicketAsync(user.Id, isAdmin: false);
-            Assert.True(created.Success);
-            ticket = created.Ticket;
-        }
-
-        using var clientKey = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);
-        var response = await _client.PairingBootstrapAsync(new PairingBootstrapRequest
-        {
-            Ticket = ticket,
-            ClientPublicKey = Convert.ToBase64String(clientKey.ExportSubjectPublicKeyInfo()),
-            DeviceName = "PathBase-Testgerät"
-        });
-
-        var json = PairingCryptoHelper.DecryptToken(clientKey, response.ServerPublicKey, response.EncryptedPayload);
-        var payload = JsonSerializer.Deserialize<PairingBootstrapPayload>(json, JsonOptions);
-        Assert.NotNull(payload);
-        _client.DeviceToken = payload!.DeviceToken;
-        _client.DeviceRefreshToken = payload.RefreshToken;
-        _client.SetAuthorizationToken(new AuthorizationToken { token = payload.Token, expires = payload.Expires });
+        var email = $"pathbase-{Guid.NewGuid():N}@test.com";
+        var user = await DevicePairingTestHelpers.CreateUserAsync(_factory.Services, email);
+        var ticket = await DevicePairingTestHelpers.CreateBootstrapTicketAsync(_factory.Services, user.Id);
+        await DevicePairingTestHelpers.PairDeviceAsync(_client, ticket, "PathBase-Testgerät");
     }
 }
 

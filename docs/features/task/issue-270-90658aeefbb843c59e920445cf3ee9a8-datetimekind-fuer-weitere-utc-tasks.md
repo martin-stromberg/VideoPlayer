@@ -14,7 +14,7 @@
 | 10 | Datenmodell | `ProgramSlotConfiguration` vereinfachen: privates `UtcOnRead`-Feld und die drei `HasConversion`-Aufrufe entfernen (Konvention versorgt die Spalten) | Erledigt | `ProgramSlotTests_DateTimeKind` (3 Tests, unverändert grün) |
 | 11 | Logik | `PlaylistBackfillCoordinator.GetSafetySweepDueAtAsync`: `SpecifyKind`-Lese-Workaround entfernen (`new DateTimeOffset(last)`) | Erledigt | `PlaylistBackfillCoordinatorTests` (grün) |
 | 12 | Logik | `ProgramGuideService.ToEntry`: `SpecifyKind`-Kapselung bei `StartUtc`/`EndUtc` entfernen | Erledigt | `ProgramGuideServiceTests*` (grün) |
-| 13 | Logik | `EnsureMediaItemExistsAsync`: `DateTimeKind.Utc` in beiden Minuten-Rundungen ergänzen (eigener Commit `cc858bd`) | Erledigt | Deterministische Lane grün (2578/2578) |
+| 13 | Logik | `EnsureMediaItemExistsAsync`: `DateTimeKind.Utc` in beiden Minuten-Rundungen ergänzt (Commit `cc858bd`); im Code-Review als toter Code befunden und anschließend entfernt — der Kind-Fix entfällt damit wieder | Erledigt | Kein Aufrufer repositoryweit (grep über alle `*.cs`/`*.razor`/`*.cshtml`); Debug-Build fehlerfrei nach Entfernung |
 | 14 | Tests | Testklasse `DateTimeKindUtcTests` anlegen; `ReadWatchedEntry_AfterSaveAndReload_ExposesUtcKind` (nicht-nullable Spalte, echtes SQLite) | Erledigt | Test selbst |
 | 15 | Tests | `ReadNullableUtcColumn_AfterSaveAndReload_ExposesUtcKind` (`Setup.PlaylistBackfillLastSweepAt` bzw. `MediaItem.DurationProbedAt`) | Erledigt | Test selbst (beide Spalten geprüft) |
 | 16 | Tests | `ReadUtcColumns_KindAwareApis_TreatValuesAsUtc` (sabotage-diskriminierend: `DateTimeOffset.Offset == Zero`, `ToUniversalTime()`-Identität) | Erledigt | Test selbst — rot unter Konventions-Sabotage |

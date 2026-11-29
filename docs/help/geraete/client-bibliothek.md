@@ -50,6 +50,17 @@ Auf dem selbsttätigen Weg bleibt diese Ursache erhalten: Der Aufruf scheitert w
 
 Die Weboberfläche verwendet dieselbe Bibliothek über `InternalVideoWebPlayerClient`, dort allerdings ohne Geräte-Token: Sie holt sich die Sitzung des angemeldeten Anwenders selbst. Das geschieht seit dieser Fassung für alle HTTP-Verben, nicht nur für `GET` und `POST` — also auch beim Umbenennen, Umsortieren, Löschen, beim Sortiermodus, bei Abrufen mit Abbruchmarke und bei der Wiedergabesteuerung.
 
+## Endpunkt-URLs und Basisadresse
+
+Alle Endpunkt-Strings der Bibliothek sind relativ zur `BaseAddress` des zugrunde liegenden `HttpClient` (z. B. `api/items`, `api/pairing/exchange`) — nie pfad-absolut mit führendem Slash. Das ist die Voraussetzung dafür, dass Aufrufe im Unterpfad-Betrieb funktionieren: Enthält die `BaseAddress` einen Pfadanteil (bei der Weboberfläche die konfigurierte `PathBase` eines Reverse-Proxy-Deployments, siehe [INSTALL_Server.md](../../INSTALL_Server.md), Variante B2), löst `HttpClient` eine relative Request-URI innerhalb dieses Pfads auf (`{Basis}/api/...`). Eine pfad-absolute URI (`/api/...`) würde den Basispfad dagegen komplett ersetzen und der Request läge außerhalb des Proxy-`location`-Präfixes.
+
+Absicherung an zwei Stellen:
+
+- `SendRequestAsync` (`VideoWebPlayerClient.Pairing.cs`) — die gemeinsame Stelle, durch die jeder Request der Bibliothek läuft — entfernt einen führenden Slash aus dem `endPoint`-Parameter (`TrimStart('/')`), bevor die `HttpRequestMessage` gebaut wird. Der dokumentierte Vertrag („relative API endpoint") wird damit tolerant erzwungen statt nur erwartet; ein versehentlich pfad-absoluter Endpunkt kann die PathBase nicht mehr verlieren. Die Normalisierung gilt auch für `InternalVideoWebPlayerClient` (serverseitige Ableitung für die Weboberfläche).
+- Der Quelltext-Konventionstest `PathBaseUrlConventionTests` scannt `VideoWebPlayer.Client/**/*.cs`, `VideoWebPlayer/Components/**/*.razor(.css)` und `VideoWebPlayer/wwwroot/**/*.{js,html,css}` auf pfad-absolute Anwendungs-URL-Muster (literale `'/api/'`-/`'/admin/'`-Strings, CSS-`url(/...)`, URL-Attribute wie `src`/`href`, `NavigateTo`-/`fetch`-/`location`-Aufrufe) und schlägt bei einem Verstoß fehl — zusammen mit `VideoWebPlayerClientTests_RequestUriResolution` (deterministischer URI-Auflösungsnachweis) und `VideoWebPlayerClientTests_PathBase` (Integrationstest mit Proxy-Simulation).
+
+Dieselbe Regel gilt für anwendungseigene URLs in Razor-Markup und JavaScript: Bild-, Stream- und Admin-URLs werden relativ geschrieben (`api/pictures/...`, `admin/backups?...`), sodass sie browserseitig gegen `<base href>` aufgelöst werden, das die PathBase bereits enthält.
+
 ## Siehe auch
 
 - [API](api.md)

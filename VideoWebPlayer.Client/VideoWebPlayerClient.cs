@@ -691,11 +691,11 @@ namespace VideoWebPlayer.Client
             => new(JsonSerializer.Serialize(value), System.Text.Encoding.UTF8, "application/json");
 
         #region Media Entries
-        // Shared URL-builder/HTTP-call for the "/api/items" endpoint, used by both RequestSourceItems
+        // Shared URL-builder/HTTP-call for the "api/items" endpoint, used by both RequestSourceItems
         // (media-source browsing, with genre filter) and RequestItemsAsync (cross-source name search).
         private Task<List<MediaEntryDto>> RequestItemsCoreAsync(long? mediaSourceId, int page, int size, string? search, long genreId, CancellationToken cancellationToken, bool includeIndividualMediaTypes = false)
         {
-            var url = $"/api/items?page={page}&size={size}";
+            var url = $"api/items?page={page}&size={size}";
             if (mediaSourceId.HasValue)
                 url += $"&mediaSourceId={mediaSourceId}";
             if (!string.IsNullOrWhiteSpace(search))

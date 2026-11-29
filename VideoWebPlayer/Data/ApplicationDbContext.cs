@@ -760,6 +760,28 @@ namespace VideoWebPlayer.Data
             return result;
         }
         /// <summary>
+        /// Registriert die zentrale UTC-Konvention: Alle persistierten DateTime- und
+        /// DateTime?-Spalten materialisieren mit Kind=Utc (SQLite speichert DateTime
+        /// kindlos als TEXT, die Schreibseite der Konverter bleibt Identitaet).
+        /// </summary>
+        /// <remarks>
+        /// Spalten ohne UTC-Semantik werden per Opt-out ausgenommen:
+        /// HasConversion((ValueConverter?)null) in den IEntityTypeConfiguration-Klassen
+        /// (Genre.StartDate/EndDate, ReleaseDate/PremieredAt/EndedAt der
+        /// MediaBaseEntry-Erben Movie, TVShow, TVShowSeason, TVShowEpisode und
+        /// MovieCollection sowie RecentEntry.PublishedAt).
+        /// Pflegehinweis: Jede neue DateTime-Spalte wird durch diese Konvention
+        /// automatisch UTC materialisiert - eine neue Spalte ohne UTC-Semantik
+        /// braucht ein explizites Opt-out in ihrer Konfigurationsklasse.
+        /// </remarks>
+        /// <param name="configurationBuilder">Builder fuer die Modell-Konventionen.</param>
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+            configurationBuilder.Properties<DateTime?>().HaveConversion<UtcNullableDateTimeConverter>();
+        }
+
+        /// <summary>
         /// Configures model relationships and constraints.
         /// </summary>
         /// <param name="modelBuilder">The model builder.</param>

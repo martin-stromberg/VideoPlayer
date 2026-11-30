@@ -1,0 +1,80 @@
+  Wiederherzustellende Projekte werden ermittelt...
+  Alle Projekte sind für die Wiederherstellung auf dem neuesten Stand.
+  VideoWebPlayer.Client -> D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Client\bin\Debug\net10.0\VideoWebPlayer.Client.dll
+  VideoWebPlayer -> D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer\bin\Debug\net10.0\VideoWebPlayer.dll
+  VideoWebPlayer.Tests -> D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\bin\Debug\net10.0\VideoWebPlayer.Tests.dll
+Testlauf für "D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\bin\Debug\net10.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v10.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+[xUnit.net 00:00:40.68]     VideoWebPlayer.Tests.UnlockedSourceE2ETests.Regular_User_Can_Open_Unlock_Source_And_Only_Unlocked_Entries_Are_Shown [FAIL]
+  Fehler VideoWebPlayer.Tests.UnlockedSourceE2ETests.Regular_User_Can_Open_Unlock_Source_And_Only_Unlocked_Entries_Are_Shown [33 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:65208/_framework/d"···, "[response] 404 http://127.0.0.1:65208/_framework/d"···, "[response] 404 http://127.0.0.1:65208/_framework/d"···, "[response] 404 http://127.0.0.1:65208/_framework/d"···, "[response] 404 http://127.0.0.1:65208/_framework/d"···, ···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.UnlockedSourceE2ETests.Regular_User_Can_Open_Unlock_Source_And_Only_Unlocked_Entries_Are_Shown() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\UnlockedSourceE2ETests.cs:line 154
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:55.29]     VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [SKIP]
+  Übersprungen VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [1 ms]
+[xUnit.net 00:01:36.57]     VideoWebPlayer.Tests.MediaSourceSwitchE2ETests.User_Can_Switch_Source_From_Menu_And_Sees_Only_Selected_Source_Titles [FAIL]
+  Fehler VideoWebPlayer.Tests.MediaSourceSwitchE2ETests.User_Can_Switch_Source_From_Menu_And_Sees_Only_Selected_Source_Titles [33 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:49389/_framework/d"···, "[response] 404 http://127.0.0.1:49389/_framework/d"···, "[response] 404 http://127.0.0.1:49389/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.MediaSourceSwitchE2ETests.User_Can_Switch_Source_From_Menu_And_Sees_Only_Selected_Source_Titles() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\MediaSourceSwitchE2ETests.cs:line 140
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:04.46]     VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport [FAIL]
+  Fehler VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport [10 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:50025/_framework/d"···, "[response] 404 http://127.0.0.1:50025/_framework/d"···, "[response] 404 http://127.0.0.1:50025/_framework/d"···, "[response] 404 http://127.0.0.1:50025/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\UpdatesPageE2ETests.cs:line 366
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:20.97]     VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [SKIP]
+  Übersprungen VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [1 ms]
+[xUnit.net 00:02:36.20]     VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_TogglesMdnsAdvertisement_AndSettingPersists [FAIL]
+  Fehler VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_TogglesMdnsAdvertisement_AndSettingPersists [11 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:50460/_framework/d"···, "[response] 404 http://127.0.0.1:50460/_framework/d"···, "[response] 404 http://127.0.0.1:50460/_framework/d"···, "[response] 404 http://127.0.0.1:50460/_framework/d"···, "[response] 404 http://127.0.0.1:50460/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_TogglesMdnsAdvertisement_AndSettingPersists() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\ProgramSettingsE2ETests.cs:line 142
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:44.58]     VideoWebPlayer.Tests.ProgramSettingsE2ETests.NonAdmin_GetsNotAuthorized_OnProgramSettings [FAIL]
+  Fehler VideoWebPlayer.Tests.ProgramSettingsE2ETests.NonAdmin_GetsNotAuthorized_OnProgramSettings [8 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:50645/_framework/d"···, "[response] 404 http://127.0.0.1:50645/_framework/d"···, "[response] 404 http://127.0.0.1:50645/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.ProgramSettingsE2ETests.NonAdmin_GetsNotAuthorized_OnProgramSettings() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\ProgramSettingsE2ETests.cs:line 205
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:56.31]     VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume [FAIL]
+  Fehler VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume [51 s]
+  Fehlermeldung:
+   System.TimeoutException : The operation has timed out.
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.TvSenderOnAirE2ETests.CapturePlaylistUrlAsync() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\TvSenderOnAirE2ETests.cs:line 49
+   at VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\TvSenderOnAirE2ETests.cs:line 119
+--- End of stack trace from previous location ---
+[xUnit.net 00:02:56.87]     VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_SavesDiscoveryPublicBaseUrl_AndSettingPersists [FAIL]
+  Fehler VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_SavesDiscoveryPublicBaseUrl_AndSettingPersists [12 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:50770/_framework/d"···, "[response] 404 http://127.0.0.1:50770/_framework/d"···, "[response] 404 http://127.0.0.1:50770/_framework/d"···, "[response] 404 http://127.0.0.1:50770/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_SavesDiscoveryPublicBaseUrl_AndSettingPersists() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\ProgramSettingsE2ETests.cs:line 170
+--- End of stack trace from previous location ---
+[xUnit.net 00:03:06.75]     VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_EntersInvalidDiscoveryPublicBaseUrl_ValidationBlocksSave [FAIL]
+  Fehler VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_EntersInvalidDiscoveryPublicBaseUrl_ValidationBlocksSave [9 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:50949/_framework/d"···, "[response] 404 http://127.0.0.1:50949/_framework/d"···, "[response] 404 http://127.0.0.1:50949/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.ProgramSettingsE2ETests.Admin_EntersInvalidDiscoveryPublicBaseUrl_ValidationBlocksSave() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\ProgramSettingsE2ETests.cs:line 190
+--- End of stack trace from previous location ---
+
+Fehler!      : Fehler:     8, erfolgreich:  2994, übersprungen:     2, gesamt:  3004, Dauer: 7 m 43 s - VideoWebPlayer.Tests.dll (net10.0)
+
+Anlagen:
+  D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\TestResults\da4ff28c-97c3-4214-a825-aa079cd9ab6a\coverage.cobertura.xml

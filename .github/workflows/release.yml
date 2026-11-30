@@ -72,6 +72,24 @@ jobs:
             exit 1
           fi
 
+      - name: Restore workflow tooling from trigger commit
+        # The tag checkout above detached HEAD onto the tagged commit. Tag trees before
+        # v1.12.1-rc.1 do not contain .github/actions, so the local composite action
+        # ./.github/actions/build-and-package used below could not be resolved from the
+        # workspace. Fixed rule: the tooling always comes from the triggering commit
+        # (github.sha - any ref that runs this workflow version necessarily contains it),
+        # while the source being built stays the tag's. `git checkout <sha> -- <path>`
+        # only touches the working tree/index and does not move HEAD, so the commit
+        # verification above stays valid. Fails fast if the invariant is violated.
+        if: steps.version.outputs.released == 'true' && steps.version.outputs.release_action == 'upload-existing'
+        run: |
+          set -euo pipefail
+          git checkout "${{ github.sha }}" -- .github/actions
+          if [ ! -f .github/actions/build-and-package/action.yml ]; then
+            echo "::error::.github/actions/build-and-package/action.yml missing after restoring tooling from ${{ github.sha }}."
+            exit 1
+          fi
+
       - name: Restore solution
         if: steps.version.outputs.released == 'true' && steps.version.outputs.release_action == 'create'
         run: dotnet restore VideoPlayer.sln

@@ -226,7 +226,11 @@ zu veroeffentlichen:
 - `scripts/resolve-release-version.mjs` prueft vor der Veroeffentlichung, ob fuer die Zielversion bereits ein
   GitHub-Release existiert: vollstaendig vorhanden → nichts tun; vorhanden aber Assets fehlen → nur die
   fehlenden Assets nachladen (kein neuer Tag); nicht vorhanden → neu erstellen. Das deckt sowohl automatische
-  als auch manuell gepushte Tags einheitlich ab (Asset-Repair-Mechanismus).
+  als auch manuell gepushte Tags einheitlich ab (Asset-Repair-Mechanismus). Im Reparaturpfad wird HEAD auf den
+  getaggten Commit detachiert; weil Tag-Trees vor `v1.12.1-rc.1` das Verzeichnis `.github/actions` nicht
+  enthalten, stellt der Schritt "Restore workflow tooling from trigger commit" es anschliessend aus dem
+  ausloesenden Commit wieder her — der Werkzeugstand ist damit immer der des Triggers, die Bauquelle immer
+  die des Tags.
 
 ### Back-Merge main → staging
 Ein reiner Back-Merge (Tree identisch zu `main`, oder `main` als direkter Merge-Parent von `HEAD`) wird in

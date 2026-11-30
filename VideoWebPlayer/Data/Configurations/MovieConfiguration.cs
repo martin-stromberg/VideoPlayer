@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace VideoWebPlayer.Data.Configurations
 {
@@ -17,6 +18,11 @@ namespace VideoWebPlayer.Data.Configurations
                 .HasOne(m => m.MovieCollection)
                 .WithMany(mc => mc.Movies)
                 .HasForeignKey(m => m.MovieCollectionId);
+
+            // NFO-Datumsfelder ohne UTC-Semantik: Opt-out aus der zentralen UTC-Konvention.
+            builder.Property(m => m.ReleaseDate).HasConversion((ValueConverter?)null);
+            builder.Property(m => m.PremieredAt).HasConversion((ValueConverter?)null);
+            builder.Property(m => m.EndedAt).HasConversion((ValueConverter?)null);
         }
     }
 }

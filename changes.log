@@ -1,0 +1,8 @@
+# Änderungsprotokoll
+
+## 2026-11-29 — Release-Asset-Reparatur für Tags ohne .github/actions
+
+- Reparaturläufe des Release-Workflows (`release_action=upload-existing`) stellen nach dem Checkout des getaggten Commits das Workflow-Tooling (`.github/actions`) aus dem auslösenden Commit wieder her: Tag-Trees vor `v1.12.1-rc.1` enthalten das Verzeichnis nicht, sodass die lokale Composite Action `build-and-package` bisher nicht aufgelöst werden konnte und der Lauf abbrach.
+- Feste Regel: Werkzeugstand immer vom Trigger-Commit, Bauquelle immer vom Tag-Commit; der neue Schritt „Restore workflow tooling from trigger commit" ist fail-fast (Existenzprüfung auf `build-and-package/action.yml`).
+- `commitSha` in `release-metadata.json` wird nun aus `git rev-parse HEAD` ermittelt und nennt im Reparaturpfad den tatsächlich gebauten Tag-Commit statt des auslösenden Commits; im regulären Erstellpfad (`release_action=create`) und in `staging-ci.yml` verhaltensgleich.
+- Betroffen sind Reparaturläufe für Releases vor `v1.12.1-rc.1` (stabile Tags `v1.0.0`–`v1.12.0`, verifiziert an `v1.12.0`); der Erstellpfad und die übrigen Workflows bleiben unverändert.

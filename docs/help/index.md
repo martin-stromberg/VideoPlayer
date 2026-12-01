@@ -30,5 +30,6 @@
 - [API: Saisonale Startseitenlisten](../api/seasonal-genres.md) — Authentifizierter Endpunkt, Medienantwort und Saisonablauf
 
 - [Aktuelle Projektstruktur](projektstruktur.md) — Verbleibende Solution-Projekte und Hinweise zur Webanwendung
+- [Persistenz](persistenz/index.md) — Zentrale UTC-Konvention der `DateTime`-Materialisierung: UTC-Spalten mit `DateTimeKind.Utc`, 18 Nicht-UTC-Datumsfelder per Opt-out, Pflegeregel für neue Spalten
 - [Stabilität](stabilitaet/index.md) — Test-Lane-Trennung (`OsInterface`/`Flaky`), Einmal-Retry, Flake-Statistik mit Quarantäne-/Re-Entry-Regel und Cleanup-Konvention
 - [Staging-Workflow und Merge-Gates](../STAGING_WORKFLOW.md) — Zweistufige CI/CD-Pipeline über den `staging`-Branch mit den aggregierten required Checks `ci gate` (PRs nach `staging`) und `release gate` (Promotion-PR nach `main`), Backmerge-Behandlung und Falltabellen; die verbindliche Umstellungsreihenfolge der Branch Protection steht in [BRANCH_PROTECTION_SETUP.md](../BRANCH_PROTECTION_SETUP.md)

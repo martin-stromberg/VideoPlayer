@@ -141,8 +141,8 @@ public sealed class ProgramGuideService : IProgramGuideService
             IsFiller = slot.RuleType == ProgramRuleType.Filler,
             IsClipFill = slot.IsClipFill,
             ProgramRuleId = slot.ProgramRuleId,
-            StartUtc = new DateTimeOffset(DateTime.SpecifyKind(slot.Start, DateTimeKind.Utc)),
-            EndUtc = new DateTimeOffset(DateTime.SpecifyKind(slot.End, DateTimeKind.Utc)),
+            StartUtc = new DateTimeOffset(slot.Start),
+            EndUtc = new DateTimeOffset(slot.End),
             DurationSeconds = (slot.End - slot.Start).TotalSeconds,
             Title = UnknownTitle
         };

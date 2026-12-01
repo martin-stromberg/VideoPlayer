@@ -546,39 +546,6 @@ namespace VideoWebPlayer.Data
         }
 
         /// <summary>
-        /// Stellt sicher, dass ein MediaItem mit gegebener MediaCollectionId und Path existiert.
-        /// Gibt das bestehende Item zur�ck oder legt es neu an.
-        /// Wird ein bestehendes Item gefunden und das CreatedAt-Datum ist unterschiedlich, wird es aktualisiert und Changed auf true gesetzt.
-        /// </summary>
-        /// <param name="item">Das zu suchende bzw. anzulegende MediaItem.</param>
-        /// <param name="cancellationToken">Token zum Abbrechen der Operation.</param>
-        /// <returns>Das bestehende oder neu angelegte MediaItem.</returns>
-        public async Task<MediaItem> EnsureMediaItemExistsAsync(MediaItem item, CancellationToken cancellationToken = default)
-        {
-            var existing = await MediaItems
-                .FirstOrDefaultAsync(i =>
-                    i.MediaCollectionId == item.MediaCollectionId &&
-                    i.Path == item.Path,
-                    cancellationToken);
-
-            if (existing != null)
-            {
-                item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0);
-                if (existing.CreatedAt != item.CreatedAt)
-                {
-                    existing.CreatedAt = item.CreatedAt;
-                    existing.Changed = true;
-                    await SaveChangesAsync(cancellationToken);
-                }
-                return existing;
-            }
-            item.CreatedAt = new DateTime(item.CreatedAt.Year, item.CreatedAt.Month, item.CreatedAt.Day, item.CreatedAt.Hour, item.CreatedAt.Minute, 0, 0);
-            MediaItems.Add(item);
-            await SaveChangesAsync(cancellationToken);
-            return item;
-        }
-
-        /// <summary>
         /// Ensures a movie collection exists for the specified source and name.
         /// </summary>
         /// <param name="collection">The collection to ensure.</param>
@@ -759,6 +726,28 @@ namespace VideoWebPlayer.Data
 
             return result;
         }
+        /// <summary>
+        /// Registriert die zentrale UTC-Konvention: Alle persistierten DateTime- und
+        /// DateTime?-Spalten materialisieren mit Kind=Utc (SQLite speichert DateTime
+        /// kindlos als TEXT, die Schreibseite der Konverter bleibt Identitaet).
+        /// </summary>
+        /// <remarks>
+        /// Spalten ohne UTC-Semantik werden per Opt-out ausgenommen:
+        /// HasConversion((ValueConverter?)null) in den IEntityTypeConfiguration-Klassen
+        /// (Genre.StartDate/EndDate, ReleaseDate/PremieredAt/EndedAt der
+        /// MediaBaseEntry-Erben Movie, TVShow, TVShowSeason, TVShowEpisode und
+        /// MovieCollection sowie RecentEntry.PublishedAt).
+        /// Pflegehinweis: Jede neue DateTime-Spalte wird durch diese Konvention
+        /// automatisch UTC materialisiert - eine neue Spalte ohne UTC-Semantik
+        /// braucht ein explizites Opt-out in ihrer Konfigurationsklasse.
+        /// </remarks>
+        /// <param name="configurationBuilder">Builder fuer die Modell-Konventionen.</param>
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+            configurationBuilder.Properties<DateTime?>().HaveConversion<UtcNullableDateTimeConverter>();
+        }
+
         /// <summary>
         /// Configures model relationships and constraints.
         /// </summary>

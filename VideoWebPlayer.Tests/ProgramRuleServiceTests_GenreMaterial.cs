@@ -230,12 +230,16 @@ public sealed class ProgramRuleServiceTests_GenreMaterial
         var ct = TestContext.Current.CancellationToken;
         using var fixture = await PairingTestDb.CreateAsync("rule-options-season", ct);
         var (service, adminId, _, _) = await SetupAsync(fixture, ct);
-        await AddGenreAsync(fixture, "Weihnachten", ct, start: new DateTime(2025, 12, 1), end: new DateTime(2025, 12, 26));
+        // Fenster liegt garantiert in der Zukunft (heute+30..+60) — ein festes Datum wie
+        // 01.12.–26.12. wäre jährlich wiederkehrend und im Dezember selbst in Season.
+        var start = DateTime.UtcNow.Date.AddDays(30);
+        var end = start.AddDays(30);
+        await AddGenreAsync(fixture, "Weihnachten", ct, start: start, end: end);
         await AddGenreAsync(fixture, "Immer", ct);
 
         var options = await service.GetGenreMaterialOptionsAsync(adminId, null, ct);
 
-        Assert.Equal(["Immer", "Weihnachten (01.12.–26.12.)"], options.Select(o => o.Name).ToArray());
+        Assert.Equal(["Immer", $"Weihnachten ({start:dd.MM.}–{end:dd.MM.})"], options.Select(o => o.Name).ToArray());
     }
 
     [Fact]

@@ -1,0 +1,13 @@
+Testlauf für "D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\bin\Debug\net10.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v10.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+[xUnit.net 00:00:11.95]     VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport [FAIL]
+  Fehler VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport [10 s]
+  Fehlermeldung:
+   Assert.Empty() Failure: Collection was not empty
+Collection: ["[response] 404 http://127.0.0.1:61430/_framework/d"···, "[response] 404 http://127.0.0.1:61430/_framework/d"···, "[response] 404 http://127.0.0.1:61430/_framework/d"···, "[response] 404 http://127.0.0.1:61430/_framework/d"···]
+  Stapelverfolgung:
+     at VideoWebPlayer.Tests.UpdatesPageE2ETests.Updates_Page_Remains_Usable_On_Mobile_Viewport() in D:\Repositories\softwareschmiede\497c3e50-93ae-4bc9-bce6-09e3b706aa47\VideoWebPlayer.Tests\UpdatesPageE2ETests.cs:line 366
+--- End of stack trace from previous location ---
+
+Fehler!      : Fehler:     1, erfolgreich:     0, übersprungen:     0, gesamt:     1, Dauer: 10 s - VideoWebPlayer.Tests.dll (net10.0)
+EXITCODE=1

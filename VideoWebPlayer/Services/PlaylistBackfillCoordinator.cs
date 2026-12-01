@@ -186,7 +186,7 @@ public sealed class PlaylistBackfillCoordinator
         if (setup.PlaylistBackfillLastSweepAt is not { } last)
             return DateTimeOffset.MinValue;
 
-        var lastSweep = new DateTimeOffset(DateTime.SpecifyKind(last, DateTimeKind.Utc));
+        var lastSweep = new DateTimeOffset(last);
 
         // A stored time that lies in the future can only come from a system clock that was set ahead and back
         // again. Trusting it would suspend the safety net for as long as the clock had been off, so it counts

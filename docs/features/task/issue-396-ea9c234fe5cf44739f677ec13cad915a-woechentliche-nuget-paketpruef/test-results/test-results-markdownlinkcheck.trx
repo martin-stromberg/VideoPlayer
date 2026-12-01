@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6d53d0ef-9080-4a27-85aa-e862d361427f" name="Martin@DESKTOP-CM8OBSG 2026-12-01 04:11:30" runUser="DESKTOP-CM8OBSG\Martin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T04:11:30.4426088+01:00" queuing="2026-12-01T04:11:30.4426096+01:00" start="2026-12-01T04:11:28.1288732+01:00" finish="2026-12-01T04:11:30.4480478+01:00" />
+  <TestSettings name="default" id="0c6eef19-f27c-4054-bcb6-ff97ed003ca4">
+    <Deployment runDeploymentRoot="Martin_DESKTOP-CM8OBSG_2026-12-01_04_11_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4c8e6f39-b8e4-4c1a-b4fd-227041735d74" testId="81fa71a4-d398-ed81-59d7-3ef1251efda6" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.ExistingRelativeLinkPasses" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0104977" startTime="2026-12-01T04:11:30.3581298+01:00" endTime="2026-12-01T04:11:30.3686776+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c8e6f39-b8e4-4c1a-b4fd-227041735d74" />
+    <UnitTestResult executionId="161a8abb-9328-4863-a93b-0459f982f923" testId="473b078a-5eee-b279-18d6-23de0e26c6d0" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.NodeModulesIsIgnored" computerName="DESKTOP-CM8OBSG" duration="00:00:00.1251639" startTime="2026-12-01T04:11:30.1683420+01:00" endTime="2026-12-01T04:11:30.2994555+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="161a8abb-9328-4863-a93b-0459f982f923" />
+    <UnitTestResult executionId="760e7735-1ce2-4747-abfd-24ef3bd9ceba" testId="e7911715-2a4e-76d9-29bf-8ed19b1fb743" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.MissingFileFailsWithLine" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0240807" startTime="2026-12-01T04:11:30.3033215+01:00" endTime="2026-12-01T04:11:30.3274829+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="760e7735-1ce2-4747-abfd-24ef3bd9ceba" />
+    <UnitTestResult executionId="ab0512e5-96a7-43c6-a0af-034c01114cf8" testId="d573082a-7965-dc68-6162-87d4e9012131" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.CasingMismatchFailsEvenOnWindows" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0095513" startTime="2026-12-01T04:11:30.3362844+01:00" endTime="2026-12-01T04:11:30.3458758+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab0512e5-96a7-43c6-a0af-034c01114cf8" />
+    <UnitTestResult executionId="f03f05c2-e4f4-4ebf-9827-5299c639c24a" testId="d77f7970-a2d8-0bac-8d0d-070ca50a2856" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.ExternalLinksAreSkipped" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0081926" startTime="2026-12-01T04:11:30.3278373+01:00" endTime="2026-12-01T04:11:30.3360608+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f03f05c2-e4f4-4ebf-9827-5299c639c24a" />
+    <UnitTestResult executionId="de73bc94-e469-4a38-afc7-527b5b652be1" testId="6b17ee1f-2584-add3-a212-791c44b902db" testName="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.FragmentIsChecked" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0113998" startTime="2026-12-01T04:11:30.3463463+01:00" endTime="2026-12-01T04:11:30.3577891+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de73bc94-e469-4a38-afc7-527b5b652be1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.ExternalLinksAreSkipped" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="d77f7970-a2d8-0bac-8d0d-070ca50a2856">
+      <Execution id="f03f05c2-e4f4-4ebf-9827-5299c639c24a" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="ExternalLinksAreSkipped" />
+    </UnitTest>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.FragmentIsChecked" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="6b17ee1f-2584-add3-a212-791c44b902db">
+      <Execution id="de73bc94-e469-4a38-afc7-527b5b652be1" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="FragmentIsChecked" />
+    </UnitTest>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.CasingMismatchFailsEvenOnWindows" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="d573082a-7965-dc68-6162-87d4e9012131">
+      <Execution id="ab0512e5-96a7-43c6-a0af-034c01114cf8" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="CasingMismatchFailsEvenOnWindows" />
+    </UnitTest>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.ExistingRelativeLinkPasses" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="81fa71a4-d398-ed81-59d7-3ef1251efda6">
+      <Execution id="4c8e6f39-b8e4-4c1a-b4fd-227041735d74" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="ExistingRelativeLinkPasses" />
+    </UnitTest>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.NodeModulesIsIgnored" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="473b078a-5eee-b279-18d6-23de0e26c6d0">
+      <Execution id="161a8abb-9328-4863-a93b-0459f982f923" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="NodeModulesIsIgnored" />
+    </UnitTest>
+    <UnitTest name="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests.MissingFileFailsWithLine" storage="d:\repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\markdownlinkcheck.tests\bin\release\net10.0\markdownlinkcheck.tests.dll" id="e7911715-2a4e-76d9-29bf-8ed19b1fb743">
+      <Execution id="760e7735-1ce2-4747-abfd-24ef3bd9ceba" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\ea9c234f-e5cf-4473-9f67-7ec13cad915a\tools\MarkdownLinkCheck.Tests\bin\Release\net10.0\MarkdownLinkCheck.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="MarkdownLinkCheck.Tests.MarkdownLinkCheckerTests" name="MissingFileFailsWithLine" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="81fa71a4-d398-ed81-59d7-3ef1251efda6" executionId="4c8e6f39-b8e4-4c1a-b4fd-227041735d74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="473b078a-5eee-b279-18d6-23de0e26c6d0" executionId="161a8abb-9328-4863-a93b-0459f982f923" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7911715-2a4e-76d9-29bf-8ed19b1fb743" executionId="760e7735-1ce2-4747-abfd-24ef3bd9ceba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d573082a-7965-dc68-6162-87d4e9012131" executionId="ab0512e5-96a7-43c6-a0af-034c01114cf8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d77f7970-a2d8-0bac-8d0d-070ca50a2856" executionId="f03f05c2-e4f4-4ebf-9827-5299c639c24a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b17ee1f-2584-add3-a212-791c44b902db" executionId="de73bc94-e469-4a38-afc7-527b5b652be1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)&#xD;
+[xUnit.net 00:00:00.66]   Discovering: MarkdownLinkCheck.Tests&#xD;
+[xUnit.net 00:00:00.81]   Discovered:  MarkdownLinkCheck.Tests&#xD;
+[xUnit.net 00:00:00.95]   Starting:    MarkdownLinkCheck.Tests&#xD;
+[xUnit.net 00:00:01.20]   Finished:    MarkdownLinkCheck.Tests (ID = '4bd10593a7e56796e1190607007dc84e970bcf26c468f38c97b05468b755fc54')&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Warning" timestamp="2026-12-01T04:11:28.9217344+01:00">
+        <Text>Datensammlung: datacollector mit dem Anzeigenamen "XPlat Code Coverage" wurde nicht gefunden.</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Warning" timestamp="2026-12-01T04:11:28.9219284+01:00">
+        <Text>Datensammlung: Datensammler "XPlat Code Coverage" wurde nicht gefunden</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

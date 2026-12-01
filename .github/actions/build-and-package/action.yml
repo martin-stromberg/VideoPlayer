@@ -51,7 +51,10 @@ runs:
       # update.json (a separate release asset describing available updates). Without this
       # file, VideoWebPlayer can never determine its own installed version once deployed via
       # msTools.Updater. Schema matches FinanceManager's/Schnittstellenzentrale's existing
-      # build-and-package equivalent step.
+      # build-and-package equivalent step. commitSha records the commit that was actually
+      # built (git rev-parse HEAD): identical to GITHUB_SHA everywhere except release.yml's
+      # asset-repair path, where HEAD is detached onto the tag commit while GITHUB_SHA still
+      # names the triggering commit.
       shell: bash
       env:
         RELEASE_VERSION: ${{ inputs.release-version }}
@@ -61,7 +64,7 @@ runs:
           jq -n \
             --arg version "$RELEASE_VERSION" \
             --arg publishedAt "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
-            --arg commitSha "$GITHUB_SHA" \
+            --arg commitSha "$(git rev-parse HEAD)" \
             --arg repository "$GITHUB_REPOSITORY" \
             --arg runtimeIdentifier "$rid" \
             '{

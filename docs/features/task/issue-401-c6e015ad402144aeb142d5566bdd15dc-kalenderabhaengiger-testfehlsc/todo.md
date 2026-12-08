@@ -12,12 +12,22 @@ Branch: `task/issue-401-c6e015ad402144aeb142d5566bdd15dc-kalenderabhaengiger-tes
 | [x] | 5 | Umsetzungsplanung (Unteragent) | plan.md |
 | [x] | 5a | Offene Punkte prüfen | plan.md |
 | [x] | 5b | Plan gegen Anforderung prüfen (Unteragent) | plan-check.md |
-| [ ] | 5c | Planungscommit | – |
-| [ ] | 6 | Implementierung (Unteragent) | Codeänderungen |
-| [ ] | 7 | Plan-Review (Unteragent) | review.md |
-| [ ] | 8 | Usability-Review — entfällt: keine UI-Änderung | – |
-| [ ] | 9 | Code-Review (Unteragent) | review-code.md |
-| [ ] | 9b | Lizenzprüfung (keine neuen Abhängigkeiten erwartet) | license-check.md |
-| [ ] | 10 | Tests ausführen (Unteragent) | test-results.md |
-| [ ] | 12 | Dokumentation — voraussichtlich entfällt: reine Teständerung | – |
+| [x] | 5c | Planungscommit | – |
+| [x] | 6 | Implementierung (Unteragent) | Codeänderungen |
+| [x] | 7 | Plan-Review (Unteragent) | review.md |
+| [x] | 8 | Usability-Review — entfällt: keine UI-Änderung | – |
+| [x] | 9 | Code-Review (Unteragent) | review-code.md |
+| [x] | 9b | Lizenzprüfung (keine neuen Abhängigkeiten erwartet) | license-check.md |
+| [x] | 10 | Tests ausführen (Unteragent) | test-results.md |
+| [x] | 12 | Dokumentation — voraussichtlich entfällt: reine Teständerung | – |
 | [ ] | – | Commit + PR gegen staging | – |
+
+## Abschlussentscheidungen des Orchestrierers
+
+- Schritt 12/12b/12c (Dokumentation, README, Release Notes): entfallen — reine
+  Teständerung ohne jede Verhaltensänderung der Anwendung; keine neuen
+  Benutzerfunktionen, keine geänderten Abläufe.
+- Feature-Verzeichnis verbleibt im Repo (Repo-Praxis, Prüfspur) statt gelöscht zu werden.
+- E2E-Ausfälle in dieser Umgebung: dokumentierter Umgebungsbefund in test-results.md,
+  nicht Teil dieses Issues (Produktivcode identisch zu staging, blockierende CI-Lane
+  filtert Category!=E2E).

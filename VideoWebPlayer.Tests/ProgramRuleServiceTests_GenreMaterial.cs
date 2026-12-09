@@ -243,6 +243,39 @@ public sealed class ProgramRuleServiceTests_GenreMaterial
     }
 
     [Fact]
+    public async Task GetGenreMaterialOptions_InSeasonGenre_ListedWithoutWindowLabel()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var fixture = await PairingTestDb.CreateAsync("rule-options-in-season", ct);
+        var (service, adminId, _, _) = await SetupAsync(fixture, ct);
+        // Fenster relativ um heute (gestern..morgen): garantiert in-season an jedem Kalendertag,
+        // auch bei einem UTC-Mitternachtswechsel während des Laufs.
+        var start = DateTime.UtcNow.Date.AddDays(-1);
+        var end = DateTime.UtcNow.Date.AddDays(1);
+        await AddGenreAsync(fixture, "Weihnachten", ct, start: start, end: end);
+        await AddGenreAsync(fixture, "Immer", ct);
+
+        var options = await service.GetGenreMaterialOptionsAsync(adminId, null, ct);
+
+        Assert.Equal(["Immer", "Weihnachten"], options.Select(o => o.Name).ToArray());
+    }
+
+    [Theory]
+    [InlineData(0)]   // now exakt auf der Startgrenze
+    [InlineData(1)]   // now exakt auf der Endgrenze
+    public void BuildOptions_GenreOnWindowBoundary_ListedWithoutWindowLabel(int nowOffsetDays)
+    {
+        var start = new DateTime(2026, 6, 10);
+        var end = new DateTime(2026, 6, 11);
+        var genre = new Genre { Name = "Saison", MediaSourceId = 1, StartDate = start, EndDate = end };
+        var now = (nowOffsetDays == 0 ? start : end).AddHours(12);
+
+        var options = GenreCanonicalResolver.BuildOptions(new[] { genre }, now, includeOutOfSeason: true);
+
+        Assert.Equal("Saison", Assert.Single(options).Name);
+    }
+
+    [Fact]
     public async Task GetGenreMaterialOptions_RequiresAdmin()
     {
         var ct = TestContext.Current.CancellationToken;

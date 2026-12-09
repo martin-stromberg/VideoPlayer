@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 2026-12-09 — Migration der Testprojekte auf xunit.v3 4.x (VSTest-Weg)
+
+- Beide Testprojekte (`VideoWebPlayer.Tests`, `tools/MarkdownLinkCheck.Tests`) sind versionsgleich von `xunit.v3` 3.2.2 auf die xunit.v3-4.x-Linie umgestellt: `xunit.v3.mtp-off` 4.0.4 und `xunit.runner.visualstudio` 4.0.2, `Microsoft.NET.Test.Sdk` bleibt unverändert bei 18.12.0.
+- Plattform-Entscheidung: konservativer VSTest-Weg über das Paket `xunit.v3.mtp-off` (Deaktivierung der Microsoft.Testing.Platform); die bestehenden CI-Aufrufe (`--filter`, `--logger trx`, Coverage-Sammlung), die Auswerteskripte und der Flaky-Retry funktionieren unverändert weiter. Workflows, Skripte und Produktivcode wurden nicht angepasst.
+- Für die Anwendung und ihre Bedienung ändert sich nichts; Testentdeckung, Kategorie-/Trait-Filterung, TRX-Erzeugung, Coverage und alle CI-Lanes wurden nach der Migration vollständig verifiziert. Die deterministischen Lanes blieben ohne Fehlschlag; einzelne bekannte lastabhängige Browser-E2E-Flakes wurden vorschriftsmäßig wiederholt und bestanden danach, die Warnungs-Baseline blieb unverändert.
+
 ## 2026-11-29 — Release-Asset-Reparatur für Tags ohne .github/actions
 
 - Reparaturläufe des Release-Workflows (`release_action=upload-existing`) stellen nach dem Checkout des getaggten Commits das Workflow-Tooling (`.github/actions`) aus dem auslösenden Commit wieder her: Tag-Trees vor `v1.12.1-rc.1` enthalten das Verzeichnis nicht, sodass die lokale Composite Action `build-and-package` bisher nicht aufgelöst werden konnte und der Lauf abbrach.

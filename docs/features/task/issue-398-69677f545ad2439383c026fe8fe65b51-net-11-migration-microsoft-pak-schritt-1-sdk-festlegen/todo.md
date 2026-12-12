@@ -7,11 +7,11 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 | [x] | 1 | Branch-Name ermitteln | – |
 | [x] | 2 | Verzeichnisstruktur vorbereiten | `docs/features/{branchname}/` |
 | [x] | – | Einstiegspunkt ermitteln | – |
-| [ ] | 3 | Anforderung übersetzen (Unteragent) | `requirement.md` |
-| [ ] | 4 | Bestandsaufnahme (Unteragent) | `inventory.md`, `inventory/` |
-| [ ] | 5 | Umsetzungsplanung (Unteragent) | `plan.md` |
-| [ ] | 5a | Offene Punkte prüfen und ggf. Planung wiederholen | `plan.md` (aktualisiert) |
-| [ ] | 5b | Plan gegen Anforderung und Testbedarf prüfen (Unteragent) | `plan-check.md` |
+| [x] | 3 | Anforderung übersetzen (Unteragent) | `requirement.md` |
+| [x] | 4 | Bestandsaufnahme (Unteragent) | `inventory.md`, `inventory/` |
+| [x] | 5 | Umsetzungsplanung (Unteragent) | `plan.md` |
+| [x] | 5a | Offene Punkte prüfen und ggf. Planung wiederholen | `plan.md` (aktualisiert) |
+| [x] | 5b | Plan gegen Anforderung und Testbedarf prüfen (Unteragent) | `plan-check.md` |
 | [ ] | 5c | Planungscommit | – |
 | [ ] | 6 | Implementierung (Unteragent) | Codeänderungen |
 | [ ] | 7 | Plan-Review (Unteragent, bedingt) | `review.md` |

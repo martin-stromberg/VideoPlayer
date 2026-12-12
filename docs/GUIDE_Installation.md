@@ -3,18 +3,19 @@
 > **Dokumenttyp**: Allgemeine Dokumentation  
 > **Zielgruppe**: Entwickler, Administratoren  
 > **Version**: 2.0
-> **Letzte Aktualisierung**: 2026-10-04
+> **Letzte Aktualisierung**: 2026-12-13
 
 Diese Anleitung beschreibt die Einrichtung des Web-Repositorys unter Linux und Windows.
 
 ## Voraussetzungen
 
-- .NET 10 SDK.
+- .NET 11 SDK (11.0.101 oder neuer; festgelegt über `global.json` im Repository-Wurzelverzeichnis).
+- .NET- und ASP.NET-Core-Laufzeit 10.0 – übergangsweise, solange die Projekte auf `net10.0` zielen (Tests, Hook-Werkzeuge, `dotnet run`); ein bereits installiertes .NET-10-SDK bringt sie mit und stört dank `global.json` nicht.
 - Git.
 - Zugriff auf NuGet.org.
 - Lokale Paketquelle `lib/packages/` aus `NuGet.config` — darüber werden `msTools.Backup` und `msTools.Updater` als `PackageReference` bezogen (keine separaten DLLs nötig).
 - Schreibrechte im Arbeitsverzeichnis für SQLite-Datenbank, Logs, Backups, Updates und generierte Bilddateien.
-- Optional: Visual Studio 2022 oder neuer mit ASP.NET-/Web-Workload.
+- Optional: eine Visual-Studio-Version mit Unterstützung für das .NET-11-SDK, mit ASP.NET-/Web-Workload.
 
 ## Linux: Web installieren
 

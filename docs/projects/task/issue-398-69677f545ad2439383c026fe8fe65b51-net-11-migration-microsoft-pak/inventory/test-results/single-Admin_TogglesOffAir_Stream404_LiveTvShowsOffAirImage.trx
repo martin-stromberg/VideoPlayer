@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="63b017e4-2329-413f-a2aa-888cc22ef03b" name="Martin@DESKTOP-CM8OBSG 2026-12-12 20:45:24" runUser="DESKTOP-CM8OBSG\Martin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-12T20:45:24.2345669+01:00" queuing="2026-12-12T20:45:24.2345670+01:00" start="2026-12-12T20:45:13.9387051+01:00" finish="2026-12-12T20:45:24.2372071+01:00" />
+  <TestSettings name="default" id="9d7b80f0-e8a2-469b-9ff9-d90216a30bad">
+    <Deployment runDeploymentRoot="Martin_DESKTOP-CM8OBSG_2026-12-12_20_45_24" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6f7b38a6-1c78-4e88-be38-b8df84e39cc1" testId="812016a8-567d-45ec-4f42-d027e26b7591" testName="VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage" computerName="DESKTOP-CM8OBSG" duration="00:00:08.7976956" startTime="2026-12-12T20:45:15.3274737+01:00" endTime="2026-12-12T20:45:24.1317499+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f7b38a6-1c78-4e88-be38-b8df84e39cc1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\release\net10.0\videowebplayer.tests.dll" id="812016a8-567d-45ec-4f42-d027e26b7591">
+      <Execution id="6f7b38a6-1c78-4e88-be38-b8df84e39cc1" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Release\net10.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.TvSenderOnAirE2ETests" name="Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="812016a8-567d-45ec-4f42-d027e26b7591" executionId="6f7b38a6-1c78-4e88-be38-b8df84e39cc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:00.98]   Discovered:  VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.11]   Starting:    VideoWebPlayer.Tests&#xD;
+TempDirectoryCleanup: 'C:\Users\Martin\AppData\Local\Temp\vwp-playlists-e2e-6e906c82-f644-4f8e-86b8-410e2c32bc68.db' konnte nach 5 Versuchen nicht geloescht werden: The process cannot access the file 'C:\Users\Martin\AppData\Local\Temp\vwp-playlists-e2e-6e906c82-f644-4f8e-86b8-410e2c32bc68.db' because it is being used by another process.&#xD;
+[xUnit.net 00:00:09.97]   Finished:    VideoWebPlayer.Tests (ID = '84d85b0a8b0580cf9d1dbd549e85c7eeb7d27057f6ea9bf7a6c0839adc488129')&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

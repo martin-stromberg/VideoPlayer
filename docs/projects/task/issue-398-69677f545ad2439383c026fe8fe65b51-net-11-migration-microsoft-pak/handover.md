@@ -213,19 +213,43 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   eine Nebenwirkung der SDK-11-Umstellung selbst, die laut Definition of Done (volle Debug-Testsuite muss
   grün sein) ohnehin zum ursprünglichen Schrittauftrag gehört (Abweichung 1 aus `acceptance-schritt-1.md`).
   Siehe auch die Korrektur dieser Unterscheidung in `docs/RELEASE_NOTES.md`.
-- **Firewall-Dialog bei lokalem Start (Commit `8e0dbfc`, eigener Commit außerhalb des Auftrags):**
+- **`launchSettings.json` auf `127.0.0.1` umgestellt (Commit `8e0dbfc`, eigener Commit außerhalb des
+  Auftrags; Begründung in dieser Fassung korrigiert, siehe Code-Review-Runde 4):**
   `VideoWebPlayer/Properties/launchSettings.json` band Kestrel (`http`-Profil) und IIS Express per Hostname
-  `localhost` (`http://localhost:5039` bzw. `http://localhost:57331`). Ein Hostname-Listener wird von
-  Windows nicht eindeutig als reiner Loopback-Socket erkannt, deshalb löste `dotnet run` den
-  Firewall-Freigabe-Dialog aus. Beide `applicationUrl`-Einträge auf `http://127.0.0.1:5039` bzw.
-  `http://127.0.0.1:57331` umgestellt, analog zu den bereits vorhandenen E2E-Tests, die schon explizit an
-  `127.0.0.1:0` binden (z. B. `VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:48`) und deshalb nie einen
-  Dialog auslösen. Vorbestehendes, nicht durch die .NET-11-Migration verursachtes Problem. Verifiziert per
-  manuellem `dotnet run --project VideoWebPlayer --launch-profile http`: Log zeigt
-  `Now listening on: http://127.0.0.1:5039`, keine Bindungsfehler; Prozess danach sauber beendet, Port 5039
-  wieder frei. Ein optischer Nachweis, dass kein Firewall-Dialog erscheint, ist in dieser Sitzung (kein
-  interaktiver Desktop) nicht möglich — die Begründung über die Loopback-Erkennung und der Vergleich mit den
-  bestehenden Tests sind der verfügbare Beleg.
+  `localhost` (`http://localhost:5039` bzw. `http://localhost:57331`). Beide `applicationUrl`-Einträge auf
+  `http://127.0.0.1:5039` bzw. `http://127.0.0.1:57331` umgestellt, analog zu den bereits vorhandenen
+  E2E-Tests, die schon explizit an `127.0.0.1:0` binden (z. B.
+  `VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:48`).
+
+  **Richtigstellung (Code-Review-Runde 4):** Entgegen der ursprünglichen Annahme ist das **kein
+  nachgewiesener Fix** des beim Anwender beobachteten Firewall-Freigabe-Dialogs. Kestrel bindet bei
+  `localhost` bereits explizit nur an `127.0.0.1`/`[::1]` (reiner Loopback), nicht an einen uneindeutigen
+  Hostnamen — ein solcher Listener löst laut eigener Prüfung der Code-Review keinen Firewall-Dialog aus.
+  Die vermutete tatsächliche Ursache liegt woanders: Die Anwendung öffnet im `Development`-Modus
+  unabhängig von `applicationUrl` ohnehin Sockets auf allen Schnittstellen — `UdpClient(5001)`
+  (UDP-Broadcast-Fallback) und den mDNS-Advertiser auf UDP 5353 (`Mdns:Enabled=true`, siehe
+  `docs/RELEASE_NOTES.md`) — und genau solche Nicht-Loopback-Sockets lösen den Dialog typischerweise aus.
+  Daran ändert `8e0dbfc` nichts. Die vorhandenen E2E-Tests lösen ebenfalls aus einem anderen Grund keinen
+  Dialog aus: Ihre `Testing`-Umgebung schaltet den UDP-Discovery-/mDNS-Listener ganz ab
+  (`Program.cs:51`, `appsettings.Testing.json`), nicht weil sie `127.0.0.1` statt `localhost` verwenden.
+
+  Der Commit bleibt auf Anwenderentscheidung bestehen, weil er selbst unschädlich ist (eigens per
+  `iisexpress.exe`-Testlauf auf dieser Maschine geprüft: `http.sys` nimmt `localhost`, `127.0.0.1` und
+  `[::1]` gleichermaßen von der URL-ACL-Pflicht aus — kein Risiko für das IIS-Express-Profil) und
+  konsistent mit den bestehenden Tests ist — er gilt aber nur noch als **harmlose Hygiene-Änderung**, nicht
+  als behobene Ursache des Dialogs. Das eigentliche mDNS-/UDP-Discovery-Verhalten im `Development`-Modus
+  bleibt auf ausdrückliche Anwenderentscheidung unverändert und liegt außerhalb dieses Auftrags.
+
+  Mein eigener `dotnet run`-Verifikationslauf (`Now listening on: http://127.0.0.1:5039`, keine
+  Bindungsfehler) belegt nur, dass die Anwendung mit der geänderten Konfiguration weiterhin startet — NICHT,
+  dass kein Firewall-Dialog mehr erscheint (ein optischer Nachweis ist ohne interaktiven Desktop ohnehin
+  nicht möglich).
+
+  **Hinweis zur Entwicklungsmaschine (keine Repository-Änderung nötig):** Auf dieser Maschine existieren
+  bereits ältere Windows-Firewall-„Block"-Regeln für `VideoWebPlayer`/`videowebplayer.exe` (TCP+UDP, Profil
+  „Privat"), vermutlich noch vom alten `net10.0`-Build-Pfad. Dadurch kann auf dieser konkreten Maschine für
+  diesen Repo-Klon ohnehin kein Freigabe-Dialog mehr erscheinen, unabhängig vom obigen Fix — das ist reine
+  Maschinenkonfiguration des Anwenders, nicht Teil des Repositories.
 
 **Tests**
 

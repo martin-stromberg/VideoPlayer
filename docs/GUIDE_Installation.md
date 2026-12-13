@@ -51,7 +51,7 @@ Erreichbarkeit prüfen:
 curl http://localhost:5039/api/health
 ```
 
-Wenn ein anderes Launch-Profil oder `Host:Port` verwendet wird, die URL entsprechend anpassen. Die Projekt-Launch-Profile enthalten `http://localhost:57331` und `http://localhost:5039`; die Discovery-Antwort leitet die Adresse ohne Konfiguration aus der LAN-Adresse des Hosts und dem konfigurierten Port ab (Details im Abschnitt „Netzwerk-Erkennung").
+Wenn ein anderes Launch-Profil oder `Host:Port` verwendet wird, die URL entsprechend anpassen. Die Projekt-Launch-Profile enthalten `http://127.0.0.1:57331` und `http://127.0.0.1:5039`; die Discovery-Antwort leitet die Adresse ohne Konfiguration aus der LAN-Adresse des Hosts und dem konfigurierten Port ab (Details im Abschnitt „Netzwerk-Erkennung").
 
 ## Windows: Web installieren
 

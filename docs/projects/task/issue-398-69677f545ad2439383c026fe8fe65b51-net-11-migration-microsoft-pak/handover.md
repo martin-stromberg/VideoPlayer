@@ -6,7 +6,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
+| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | aktiv | 2026-12-13 |
 
 ## Übergabestand je Schritt
 
@@ -18,7 +18,9 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Nachbesserungsplan). Nachbesserungs-Commits (dieser Lauf): `cca14fa` (Bearbeiter aktiv), `ddb804f`
   (Commit 1: Paketanhebung 10.0.16), `3cc7bcb` (Commit 2: Hot-Reload-Abschaltung im Debug-Build), `2cd6f88`
   (Commit 3: Release Notes + Installationsleitfaden).
-- **Bearbeiter / Übernehmer:** Claude / – (Schritt fertig, kein Übernehmer nötig)
+- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 läuft: Code-Review-Runde 2 hat 6 Befunde
+  in Dokumentation/Handover gefunden, siehe `review.md` und `review-code.md` im Feature-Ordner; kein Code
+  betroffen)
 
 **Nachbesserung 2026-12-13 (Debug-Hot-Reload und Sicherheits-Patch-Anhebung, `plan.md` vierte Fassung)**
 

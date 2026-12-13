@@ -10,6 +10,18 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <Copyright>Copyright (c) Martin Stromberg</Copyright>
     <Authors>Martin Stromberg</Authors>
+    <!--
+      Schaltet die Hot-Reload-Browser-Tools-Assets des .NET-11-SDK im Debug-Build ab (Issue #398):
+      Ohne dotnet watch fordert die Seite sonst "hot-reload-settings.json" an und bekommt 404.
+      Design-Time-Ausnahme: dotnet watch 11.0.101 liest diese Eigenschaft aus seiner
+      Design-Time-Auswertung und bricht dort mit einem SDK-Fehler ab, wenn sie false ist.
+      Das SDK erzeugt in Design-Time-Builds ohnehin keine Browser-Tools-Assets, die Ausnahme
+      aendert daher keine Build-Ausgabe. Opt-in bei Bedarf ueber die gleichnamige
+      Umgebungsvariable oder bei dotnet watch ueber die lang geschriebene Option "property"
+      (nicht die Kurzform, die dort fuer "project" steht). Genauer Befehl siehe
+      docs/GUIDE_Installation.md.
+    -->
+    <EnableHotReloadInRuntimeConfigDevFile Condition="'$(EnableHotReloadInRuntimeConfigDevFile)' == '' and '$(Configuration)' == 'Debug' and '$(DesignTimeBuild)' != 'true'">false</EnableHotReloadInRuntimeConfigDevFile>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="VideoWebPlayer.Tests" />

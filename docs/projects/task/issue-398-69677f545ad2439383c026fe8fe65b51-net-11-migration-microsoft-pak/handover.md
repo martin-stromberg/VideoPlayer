@@ -18,16 +18,22 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Nachbesserungsplan). Nachbesserungs-Commits (dieser Lauf): `cca14fa` (Bearbeiter aktiv), `ddb804f`
   (Commit 1: Paketanhebung 10.0.16), `3cc7bcb` (Commit 2: Hot-Reload-Abschaltung im Debug-Build), `2cd6f88`
   (Commit 3: Release Notes + Installationsleitfaden), `fdcc968` (Handover-Abschluss der Nachbesserung,
-  Iteration 2), `08999b3` (Review-Befunde aus Code-Review-Runde 2 in Doku/Handover behoben, Iteration 2),
+  Iteration 2), `08999b3` (Review-Befunde aus der Code-Review, archiviert als `review-code.2.md`, in
+  Doku/Handover behoben, Iteration 2),
   `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3), `454ffac` (Review-Befunde aus
-  Code-Review-Runde 3, archiviert als `review-code.3.md`, in Doku/Handover behoben, Iteration 3), `8e0dbfc`
-  (Firewall-Dialog bei lokalem Start behoben, außerhalb des Auftrags, eigener Commit, siehe „Außerhalb des
-  Auftrags" — Befund 3 aus Code-Review-Runde 4 noch zu klären, siehe dort), `a3306b9` (Handover-Ergänzung zum
-  Firewall-Commit).
-- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 abgeschlossen; Plan-Review-Runde 3 fast
-  grün, Code-Review-Runde 4 hat Befunde zur Laufzeit-Zuordnung, zur Rundennummerierung und insbesondere zur
-  Begründung/Wirkung von `8e0dbfc` gefunden — siehe „Achtung". Entscheidung des Anwenders zu `8e0dbfc`
-  ausstehend.)
+  der Code-Review, archiviert als `review-code.3.md`, in Doku/Handover behoben, Iteration 3), `8e0dbfc`
+  (`launchSettings.json` auf `127.0.0.1` umgestellt, außerhalb des Auftrags, eigener Commit, siehe
+  „Außerhalb des Auftrags"), `a3306b9` (Handover-Ergänzung zum vorigen Commit), `ec6d081` (Laufzeit-Zuordnung
+  und Rundennummerierung im Handover korrigiert), `0452b57` (Begründung zu `8e0dbfc` richtiggestellt,
+  `docs/GUIDE_Installation.md` korrigiert).
+- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 inhaltlich abgeschlossen. Plan-Review,
+  archiviert als `review.3.md`, hatte nur noch den Bearbeiter-Status offen. Eine Code-Review, archiviert als
+  `review-code.md` im Feature-Ordner, hatte 4 Doku-Befunde zu Laufzeit-Zuordnung, Rundennummerierung und zur
+  Begründung von `8e0dbfc` gefunden — alle vier per Commit `ec6d081`/`0452b57` behoben und durch eine
+  schlanke Abschlussverifikation eines unabhängigen Prüfers bestätigt (bis auf die Rundennummerierung, die
+  hier erneut vereinheitlicht wurde, und diesen Kopfbereich, der hier nachgezogen wird). Die
+  Anwenderentscheidung zu `8e0dbfc` ist gefallen: Die Änderung bleibt bestehen, siehe „Außerhalb des
+  Auftrags".)
 
 **Nachbesserung 2026-12-13 (Debug-Hot-Reload und Sicherheits-Patch-Anhebung, `plan.md` vierte Fassung)**
 
@@ -214,17 +220,18 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   grün sein) ohnehin zum ursprünglichen Schrittauftrag gehört (Abweichung 1 aus `acceptance-schritt-1.md`).
   Siehe auch die Korrektur dieser Unterscheidung in `docs/RELEASE_NOTES.md`.
 - **`launchSettings.json` auf `127.0.0.1` umgestellt (Commit `8e0dbfc`, eigener Commit außerhalb des
-  Auftrags; Begründung in dieser Fassung korrigiert, siehe Code-Review-Runde 4):**
+  Auftrags; Begründung in dieser Fassung korrigiert, siehe Richtigstellung unten):**
   `VideoWebPlayer/Properties/launchSettings.json` band Kestrel (`http`-Profil) und IIS Express per Hostname
   `localhost` (`http://localhost:5039` bzw. `http://localhost:57331`). Beide `applicationUrl`-Einträge auf
   `http://127.0.0.1:5039` bzw. `http://127.0.0.1:57331` umgestellt, analog zu den bereits vorhandenen
   E2E-Tests, die schon explizit an `127.0.0.1:0` binden (z. B.
   `VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:48`).
 
-  **Richtigstellung (Code-Review-Runde 4):** Entgegen der ursprünglichen Annahme ist das **kein
+  **Richtigstellung (nachträgliche Code-Review):** Entgegen der ursprünglichen Annahme ist das **kein
   nachgewiesener Fix** des beim Anwender beobachteten Firewall-Freigabe-Dialogs. Kestrel bindet bei
   `localhost` bereits explizit nur an `127.0.0.1`/`[::1]` (reiner Loopback), nicht an einen uneindeutigen
-  Hostnamen — ein solcher Listener löst laut eigener Prüfung der Code-Review keinen Firewall-Dialog aus.
+  Hostnamen — ein solcher Listener löst laut der Code-Review (gestützt auf Microsoft-Dokumentation und den
+  Anwendungscode, nicht auf einen eigenen Testlauf) keinen Firewall-Dialog aus.
   Die vermutete tatsächliche Ursache liegt woanders: Die Anwendung öffnet im `Development`-Modus
   unabhängig von `applicationUrl` ohnehin Sockets auf allen Schnittstellen — `UdpClient(5001)`
   (UDP-Broadcast-Fallback) und den mDNS-Advertiser auf UDP 5353 (`Mdns:Enabled=true`, siehe
@@ -233,8 +240,9 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   Dialog aus: Ihre `Testing`-Umgebung schaltet den UDP-Discovery-/mDNS-Listener ganz ab
   (`Program.cs:51`, `appsettings.Testing.json`), nicht weil sie `127.0.0.1` statt `localhost` verwenden.
 
-  Der Commit bleibt auf Anwenderentscheidung bestehen, weil er selbst unschädlich ist (eigens per
-  `iisexpress.exe`-Testlauf auf dieser Maschine geprüft: `http.sys` nimmt `localhost`, `127.0.0.1` und
+  Der Commit bleibt auf Anwenderentscheidung bestehen, weil er selbst unschädlich ist (vom Prüfer der
+  Code-Review-Runde eigens per `iisexpress.exe`-Testlauf auf dieser Maschine geprüft: `http.sys` nimmt
+  `localhost`, `127.0.0.1` und
   `[::1]` gleichermaßen von der URL-ACL-Pflicht aus — kein Risiko für das IIS-Express-Profil) und
   konsistent mit den bestehenden Tests ist — er gilt aber nur noch als **harmlose Hygiene-Änderung**, nicht
   als behobene Ursache des Dialogs. Das eigentliche mDNS-/UDP-Discovery-Verhalten im `Development`-Modus
@@ -246,10 +254,14 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   nicht möglich).
 
   **Hinweis zur Entwicklungsmaschine (keine Repository-Änderung nötig):** Auf dieser Maschine existieren
-  bereits ältere Windows-Firewall-„Block"-Regeln für `VideoWebPlayer`/`videowebplayer.exe` (TCP+UDP, Profil
-  „Privat"), vermutlich noch vom alten `net10.0`-Build-Pfad. Dadurch kann auf dieser konkreten Maschine für
-  diesen Repo-Klon ohnehin kein Freigabe-Dialog mehr erscheinen, unabhängig vom obigen Fix — das ist reine
-  Maschinenkonfiguration des Anwenders, nicht Teil des Repositories.
+  bereits ältere, aktive Windows-Firewall-„Block"-Regeln für `VideoWebPlayer`/`videowebplayer.exe`
+  (TCP+UDP, Profil „Privat") für den aktuellen Pfad `…\bin\debug\net10.0\videowebplayer.exe` — das
+  Zielframework ist weiterhin `net10.0`, der Pfad ist also nicht „alt", nur die Regeln selbst sind es
+  vermutlich (z. B. aus einer früheren Sitzung mit „Block" statt „Allow" beantwortet). Dadurch kann auf
+  dieser konkreten Maschine im Profil „Privat" für diesen Repo-Klon kein Freigabe-Dialog mehr erscheinen —
+  unabhängig von `8e0dbfc`, das ja ohnehin keinen Dialog-Fix darstellt. In einem öffentlichen Netzwerkprofil
+  könnte der Dialog weiterhin erscheinen. Das ist reine Maschinenkonfiguration des Anwenders, nicht Teil des
+  Repositories.
 
 **Tests**
 
@@ -353,8 +365,8 @@ Ergebnisse):
     0 Treffer; ein isolierter `dotnet build … -p:EnableHotReloadInRuntimeConfigDevFile=true`-Lauf lieferte
     dabei durchgehend 45 Treffer. Die Manifest-/Schlüsseldatei-Probe wurde damals trotzdem als „nicht
     prüfbar“ eingestuft, weil die Logausgabe insgesamt uneindeutig war; vermutet wurde zunächst ein
-    paralleler Build eines anderen Repositorys (`msTools.Web.Blazor.slnx`). Die Code-Review-Runde 2 hat
-    danach parallele Builds im selben Arbeitsverzeichnis (`VideoWebPlayer.Tests/bin` und
+    paralleler Build eines anderen Repositorys (`msTools.Web.Blazor.slnx`). Die Code-Review, archiviert als
+    `review-code.2.md`, hat danach parallele Builds im selben Arbeitsverzeichnis (`VideoWebPlayer.Tests/bin` und
     `MvcTestingAppManifest.json` wurden parallel neu geschrieben) als wahrscheinlichere Ursache beobachtet
     und belegt (AGENTS.md §3). **Nachbesserungsrunde 2 (2026-12-13), zweiter unabhängiger Nachweis, exklusiv
     ohne jeden Fremdprozess im Repository (AGENTS.md §3 eingehalten):** Eigener, kurzlebiger

@@ -46,7 +46,7 @@
 <body>
   <div class="card">
     <h1>Migration auf .NET 11 (Microsoft-Stacks 11.0.x)</h1>
-    <div class="meta">Branch <code>task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak</code> · Stand 12.12.2026 21:53</div>
+    <div class="meta">Branch <code>task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak</code> · Stand 13.12.2026 21:43</div>
     <p class="overview">Die gesamte Solution (Webanwendung, Client-Bibliothek, Testprojekt und drei Hilfswerkzeuge) wird von .NET 10 auf
 .NET 11 umgestellt. Dazu gehören die Festlegung der Build-Umgebung auf das .NET-11-SDK lokal und in der CI, der
 Wechsel des Zielframeworks, die einheitliche Anhebung der Microsoft-Pakete und der abhängigen Bibliotheken auf die
@@ -56,13 +56,13 @@ gezielt verifiziert. Fachliches Verhalten, Berechtigungen und Datenmodell bleibe
 Changes nichts anderes erzwingen.</p>
     
     <div class="progress-wrap">
-      <div class="progress-label"><span>Fortschritt</span><span>0/6 Schritte abgeschlossen (0%)</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <div class="progress-label"><span>Fortschritt</span><span>1/6 Schritte abgeschlossen (17%)</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:17%"></div></div>
     </div>
-    <div class="badges"><div class="badge"><span class="dot" style="background:#2e7d32"></span>Fertig: 0</div><div class="badge"><span class="dot" style="background:#1565c0"></span>In Arbeit: 1</div><div class="badge"><span class="dot" style="background:#616161"></span>Offen: 5</div><div class="badge"><span class="dot" style="background:#c62828"></span>Blockiert: 0</div></div>
+    <div class="badges"><div class="badge"><span class="dot" style="background:#2e7d32"></span>Fertig: 1</div><div class="badge"><span class="dot" style="background:#1565c0"></span>In Arbeit: 0</div><div class="badge"><span class="dot" style="background:#616161"></span>Offen: 5</div><div class="badge"><span class="dot" style="background:#c62828"></span>Blockiert: 0</div></div>
     <table>
       <thead><tr><th>#</th><th>Titel</th><th>Abhängigkeiten</th><th>Status</th></tr></thead>
-      <tbody><tr><td class="num">1</td><td>Build-Umgebung auf das .NET-11-SDK festlegen</td><td class="deps">Keine</td><td><span class="pill" style="background:#1565c0">In Arbeit</span></td></tr><tr><td class="num">2</td><td>Zielframework und Microsoft-Pakete auf .NET 11 umstellen</td><td class="deps">1</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">3</td><td>Logging auf der 11er-Linie absichern</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">4</td><td>Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">5</td><td>Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">6</td><td>Auslieferung und Auto-Update unter .NET 11 verifizieren</td><td class="deps">2, 3, 4, 5</td><td><span class="pill" style="background:#616161">Offen</span></td></tr></tbody>
+      <tbody><tr><td class="num">1</td><td>Build-Umgebung auf das .NET-11-SDK festlegen</td><td class="deps">Keine</td><td><span class="pill" style="background:#2e7d32">Fertig</span></td></tr><tr><td class="num">2</td><td>Zielframework und Microsoft-Pakete auf .NET 11 umstellen</td><td class="deps">1</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">3</td><td>Logging auf der 11er-Linie absichern</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">4</td><td>Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">5</td><td>Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen</td><td class="deps">2</td><td><span class="pill" style="background:#616161">Offen</span></td></tr><tr><td class="num">6</td><td>Auslieferung und Auto-Update unter .NET 11 verifizieren</td><td class="deps">2, 3, 4, 5</td><td><span class="pill" style="background:#616161">Offen</span></td></tr></tbody>
     </table>
     <div class="footer">Automatisch generiert aus steps.md — kein manuell zu pflegendes Dokument.</div>
   </div>

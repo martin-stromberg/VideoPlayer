@@ -11,6 +11,7 @@ Diese Anleitung beschreibt die Einrichtung des Web-Repositorys unter Linux und W
 
 - .NET 11 SDK (11.0.101 oder neuer; festgelegt über `global.json` im Repository-Wurzelverzeichnis).
 - .NET- und ASP.NET-Core-Laufzeit 10.0 – übergangsweise, solange die Projekte auf `net10.0` zielen (Tests, Hook-Werkzeuge, `dotnet run`); ein bereits installiertes .NET-10-SDK bringt sie mit und stört dank `global.json` nicht.
+- Debug-Hot-Reload: `dotnet watch --project VideoWebPlayer` startet ohne Weiteres und wendet C#-/Razor-Änderungen an, aber ohne die Hot-Reload-Browser-Tools (z. B. automatisches Neuladen der Seite, Issue #398). Wer sie braucht, schaltet sie ausdrücklich ein: `dotnet watch --project VideoWebPlayer --property:EnableHotReloadInRuntimeConfigDevFile=true`, alternativ die gleichnamige Umgebungsvariable vor dem Aufruf. Achtung: `-p:` funktioniert bei `dotnet watch` nicht dafür, dort ist das die veraltete Kurzform von `--project`.
 - Git.
 - Zugriff auf NuGet.org.
 - Lokale Paketquelle `lib/packages/` aus `NuGet.config` — darüber werden `msTools.Backup` und `msTools.Updater` als `PackageReference` bezogen (keine separaten DLLs nötig).

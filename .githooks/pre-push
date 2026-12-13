@@ -53,7 +53,7 @@ if [ "$run_coverage" = true ]; then
   fi
 
   if ! command -v dotnet >/dev/null 2>&1; then
-    echo "Coverage analysis failed: dotnet was not found. Install the .NET 10 SDK or set SKIP_COVERAGE_HOOK=1 for this push." >&2
+    echo "Coverage analysis failed: dotnet was not found. Install the .NET 11 SDK (see global.json) or set SKIP_COVERAGE_HOOK=1 for this push." >&2
     exit 1
   fi
 

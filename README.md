@@ -53,7 +53,7 @@ VideoWebPlayer ist eine selbst gehostete ASP.NET-Core-/Blazor-Anwendung für die
 
 ## Schnellstart
 
-Vorausgesetzt werden das .NET 10 SDK, Git und Zugriff auf die im Repository konfigurierte lokale Paketquelle unter `lib/`.
+Vorausgesetzt werden das .NET 11 SDK (11.0.101 oder neuer, festgelegt über `global.json`), übergangsweise zusätzlich die .NET- und ASP.NET-Core-Laufzeit 10.0 (oder ein vorhandenes .NET-10-SDK, das sie mitbringt), weil Tests, Hook-Werkzeuge und Anwendung noch auf `net10.0` zielen, Git und Zugriff auf die im Repository konfigurierte lokale Paketquelle unter `lib/`.
 
 ```bash
 git clone https://github.com/martin-stromberg/VideoPlayer.git VideoWebPlayer

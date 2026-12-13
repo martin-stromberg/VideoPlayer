@@ -20,10 +20,14 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Commit 3: Release Notes + Installationsleitfaden), `fdcc968` (Handover-Abschluss der Nachbesserung,
   Iteration 2), `08999b3` (Review-Befunde aus Code-Review-Runde 2 in Doku/Handover behoben, Iteration 2),
   `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3), `454ffac` (Review-Befunde aus
-  Code-Review-Runde 2 in Doku/Handover behoben, Iteration 3), `8e0dbfc` (Firewall-Dialog bei lokalem Start
-  behoben, außerhalb des Auftrags, eigener Commit, siehe „Außerhalb des Auftrags").
-- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 abgeschlossen, frische sequenzielle
-  Reviews zu den 6 Code-Review-Befunden aus Runde 2 stehen noch aus; kein Code betroffen)
+  Code-Review-Runde 3, archiviert als `review-code.3.md`, in Doku/Handover behoben, Iteration 3), `8e0dbfc`
+  (Firewall-Dialog bei lokalem Start behoben, außerhalb des Auftrags, eigener Commit, siehe „Außerhalb des
+  Auftrags" — Befund 3 aus Code-Review-Runde 4 noch zu klären, siehe dort), `a3306b9` (Handover-Ergänzung zum
+  Firewall-Commit).
+- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 abgeschlossen; Plan-Review-Runde 3 fast
+  grün, Code-Review-Runde 4 hat Befunde zur Laufzeit-Zuordnung, zur Rundennummerierung und insbesondere zur
+  Begründung/Wirkung von `8e0dbfc` gefunden — siehe „Achtung". Entscheidung des Anwenders zu `8e0dbfc`
+  ausstehend.)
 
 **Nachbesserung 2026-12-13 (Debug-Hot-Reload und Sicherheits-Patch-Anhebung, `plan.md` vierte Fassung)**
 
@@ -251,8 +255,12 @@ Ergebnisse):
 - `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Release`: 6/6 bestanden.
 - Publish `-r win-x64`/`-r linux-x64 --self-contained true`: beide Exit 0, Ausgabeordner nicht leer;
   ausgelieferte Laufzeit laut `runtimeconfig.json` `Microsoft.NETCore.App`/`Microsoft.AspNetCore.App`
-  10.0.16 (bereits die gepatchte Version, Advisories gelten für `< 10.0.16`; vor der Paketanhebung in diesem
-  Lauf war es noch `10.0.15` — die Laufzeit hat sich also geändert, nicht nur die Bibliotheken).
+  10.0.16 (bereits die gepatchte Version, Advisories gelten für `< 10.0.16`). **Ursache ist die
+  SDK-11-Umstellung selbst, nicht die Paketanhebung:** Schon der allererste Lauf vor der Paketanhebung
+  (Handover-Fassungen `be2f54c`/`1c05a18`, als `VideoWebPlayer.csproj` noch 6× `10.0.15` enthielt) meldete
+  bereits `10.0.16`, weil `BundledVersions.props` des SDK `11.0.101` für `net10.0` bereits
+  `LatestRuntimeFrameworkVersion="10.0.16"` setzt. Die Laufzeit hat sich also durch das SDK geändert, die
+  NuGet-Bibliotheken zusätzlich durch die eigene Paketanhebung (Commit `ddb804f`).
 - YAML-/Strukturprüfung (PyYAML + eigenes Prüfskript): alle 14 Workflow-/Action-Dateien gültig; genau 9
   `setup-dotnet@v6`-Schritte, je `with` ausschließlich `dotnet-version` = `11.0.x`/`10.0.x`; mehrere
   Gegenproben (zusätzliche `dotnet-runtime`-Eingabe, dritte Version, fehlende `10.0.x`-Zeile) lassen das
@@ -360,7 +368,8 @@ Ergebnisse):
     - **Nachbesserungsrunde 3 (2026-12-13), Ergänzung der angewendeten Hot-Reload-Änderung:** Die vorigen
       Nachweise oben haben für 7c-2/7c-3 nur Start, Manifest, Schlüsseldateien und `runtimeconfig.dev.json`
       geprüft, aber keine tatsächlich angewendete Hot-Reload-fähige Code-Änderung belegt (Lücke aus der
-      Plan-Review-Runde 2 und der Code-Review-Runde 3). Dritter unabhängiger, exklusiver Worktree
+      Plan-Review, archiviert als `review.3.md`, und der Code-Review, archiviert als `review-code.3.md`).
+      Dritter unabhängiger, exklusiver Worktree
       `D:\wt398c` (`--detach` von `HEAD`=`c4f09c2`, enthält die Hot-Reload-Eigenschaft bereits):
       - **7c-2** (`dotnet watch --project VideoWebPlayer --property:EnableHotReloadInRuntimeConfigDevFile=true --non-interactive`):
         „Application started“ 20:18:06. Änderung `"unbekannt"` → `"unbekannt-hr"` in

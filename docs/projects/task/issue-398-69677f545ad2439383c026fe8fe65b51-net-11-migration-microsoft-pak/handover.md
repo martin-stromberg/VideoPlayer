@@ -19,10 +19,11 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Commit 1: Paketanhebung 10.0.16), `3cc7bcb` (Commit 2: Hot-Reload-Abschaltung im Debug-Build), `2cd6f88`
   (Commit 3: Release Notes + Installationsleitfaden), `fdcc968` (Handover-Abschluss der Nachbesserung,
   Iteration 2), `08999b3` (Review-Befunde aus Code-Review-Runde 2 in Doku/Handover behoben, Iteration 2),
-  `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3).
-- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 läuft: Code-Review-Runde 2 hat 6 Befunde
-  in Dokumentation/Handover gefunden, siehe `review.md` und `review-code.md` im Feature-Ordner; kein Code
-  betroffen)
+  `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3), `454ffac` (Review-Befunde aus
+  Code-Review-Runde 2 in Doku/Handover behoben, Iteration 3), `8e0dbfc` (Firewall-Dialog bei lokalem Start
+  behoben, außerhalb des Auftrags, eigener Commit, siehe „Außerhalb des Auftrags").
+- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 abgeschlossen, frische sequenzielle
+  Reviews zu den 6 Code-Review-Befunden aus Runde 2 stehen noch aus; kein Code betroffen)
 
 **Nachbesserung 2026-12-13 (Debug-Hot-Reload und Sicherheits-Patch-Anhebung, `plan.md` vierte Fassung)**
 
@@ -208,6 +209,19 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   eine Nebenwirkung der SDK-11-Umstellung selbst, die laut Definition of Done (volle Debug-Testsuite muss
   grün sein) ohnehin zum ursprünglichen Schrittauftrag gehört (Abweichung 1 aus `acceptance-schritt-1.md`).
   Siehe auch die Korrektur dieser Unterscheidung in `docs/RELEASE_NOTES.md`.
+- **Firewall-Dialog bei lokalem Start (Commit `8e0dbfc`, eigener Commit außerhalb des Auftrags):**
+  `VideoWebPlayer/Properties/launchSettings.json` band Kestrel (`http`-Profil) und IIS Express per Hostname
+  `localhost` (`http://localhost:5039` bzw. `http://localhost:57331`). Ein Hostname-Listener wird von
+  Windows nicht eindeutig als reiner Loopback-Socket erkannt, deshalb löste `dotnet run` den
+  Firewall-Freigabe-Dialog aus. Beide `applicationUrl`-Einträge auf `http://127.0.0.1:5039` bzw.
+  `http://127.0.0.1:57331` umgestellt, analog zu den bereits vorhandenen E2E-Tests, die schon explizit an
+  `127.0.0.1:0` binden (z. B. `VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:48`) und deshalb nie einen
+  Dialog auslösen. Vorbestehendes, nicht durch die .NET-11-Migration verursachtes Problem. Verifiziert per
+  manuellem `dotnet run --project VideoWebPlayer --launch-profile http`: Log zeigt
+  `Now listening on: http://127.0.0.1:5039`, keine Bindungsfehler; Prozess danach sauber beendet, Port 5039
+  wieder frei. Ein optischer Nachweis, dass kein Firewall-Dialog erscheint, ist in dieser Sitzung (kein
+  interaktiver Desktop) nicht möglich — die Begründung über die Loopback-Erkennung und der Vergleich mit den
+  bestehenden Tests sind der verfügbare Beleg.
 
 **Tests**
 

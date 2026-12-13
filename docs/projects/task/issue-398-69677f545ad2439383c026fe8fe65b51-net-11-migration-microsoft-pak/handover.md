@@ -18,16 +18,17 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Nachbesserungsplan). Nachbesserungs-Commits (dieser Lauf): `cca14fa` (Bearbeiter aktiv), `ddb804f`
   (Commit 1: Paketanhebung 10.0.16), `3cc7bcb` (Commit 2: Hot-Reload-Abschaltung im Debug-Build), `2cd6f88`
   (Commit 3: Release Notes + Installationsleitfaden), `fdcc968` (Handover-Abschluss der Nachbesserung,
-  Iteration 2), `08999b3` (Review-Befunde aus der Code-Review, archiviert als `review-code.2.md`, in
+  Iteration 1), `08999b3` (Review-Befunde aus der Code-Review, archiviert als `review-code.2.md`, in
   Doku/Handover behoben, Iteration 2),
   `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3), `454ffac` (Review-Befunde aus
   der Code-Review, archiviert als `review-code.3.md`, in Doku/Handover behoben, Iteration 3), `8e0dbfc`
   (`launchSettings.json` auf `127.0.0.1` umgestellt, außerhalb des Auftrags, eigener Commit, siehe
   „Außerhalb des Auftrags"), `a3306b9` (Handover-Ergänzung zum vorigen Commit), `ec6d081` (Laufzeit-Zuordnung
   und Rundennummerierung im Handover korrigiert), `0452b57` (Begründung zu `8e0dbfc` richtiggestellt,
-  `docs/GUIDE_Installation.md` korrigiert).
+  `docs/GUIDE_Installation.md` korrigiert), `74dce5c` (Kopfbereich nachgezogen, Rundennummerierung durch
+  Dateiverweise ersetzt), `d743f1c` (Bearbeiterstatus auf „fertig" gesetzt).
 - **Bearbeiter / Übernehmer:** Claude / – (Schritt fertig, kein Übernehmer nötig. Nachbesserung Iteration 3
-  inhaltlich abgeschlossen. Eine Code-Review, archiviert als `review-code.md` im Feature-Ordner, hatte 4
+  inhaltlich abgeschlossen. Eine Code-Review, archiviert als `review-code.4.md` im Feature-Ordner, hatte 4
   Doku-Befunde zu Laufzeit-Zuordnung, Rundennummerierung und zur Begründung von `8e0dbfc` gefunden — alle
   vier per Commit `ec6d081`/`0452b57`/`74dce5c` behoben, teilweise durch eine schlanke
   Abschlussverifikation eines unabhängigen Prüfers bestätigt. Die Anwenderentscheidung zu `8e0dbfc` ist
@@ -498,13 +499,13 @@ Ergebnisse):
   „An unexpected error occurred"/`KeyNotFoundException` starten. Bricht es doch ab, ist der SDK-Fehler noch
   vorhanden und die Ausnahme bleibt nötig; startet es fehlerfrei, kann geprüft werden, ob die Ausnahme
   entfallen darf.
-- **Sprachabhängigkeit der Security-Scan-Action:** Die Action (`.github/actions/security-scan/action.yml`,
-  nutzt `dotnet list --vulnerable`) wertet nur die englische Konsolenausgabe aus (Muster `GHSA-`,
-  „has no vulnerable packages"). Lokal ist das Ergebnis deshalb nur mit `DOTNET_CLI_UI_LANGUAGE=en`
-  aussagekräftig (so auch in dieser Nachbesserung geprüft) — unter einer deutschen `dotnet`-Locale ohne
-  diese Variable wertet die Action ggf. nichts Verwertbares aus. Das ist eine bestehende, nicht von dieser
-  Nachbesserung verursachte Schwäche (nicht Teil dieses Schrittauftrags), die der Anwender bei Bedarf
-  absichern möchte (siehe Hinweis aus Plan-Check Runde 4).
+- **Sprachabhängigkeit der Security-Scan-Action:** Die Action (`.github/actions/security-scan/action.yml:29`,
+  nutzt `dotnet list --vulnerable`) wertet nur die englische Konsolenausgabe aus (Muster
+  `has the following vulnerable packages|Severity`, wie auch in `plan.md` beschrieben). Lokal ist das
+  Ergebnis deshalb nur mit `DOTNET_CLI_UI_LANGUAGE=en` aussagekräftig (so auch in dieser Nachbesserung
+  geprüft) — unter einer deutschen `dotnet`-Locale ohne diese Variable wertet die Action ggf. nichts
+  Verwertbares aus. Das ist eine bestehende, nicht von dieser Nachbesserung verursachte Schwäche (nicht
+  Teil dieses Schrittauftrags), die der Anwender bei Bedarf absichern möchte.
 - Abweichungen vom Plan-Testlauf, alle wie in `plan.md`/`plan-check.md` vorgesehen: Windows statt Linux; Playwright-Installation ohne `--with-deps`; `--tool-path` statt `-g` für ReportGenerator; `dotnet clean` vor dem Gate-3-Lauf, weil der erste `--no-restore`-Lauf nach `dotnet clean` nur einen Teil der Projekte neu compilierte (Inkrementalitäts-Artefakt) – nach vollständigem Entfernen von `bin`/`obj` (ohne `dotnet clean`) wiederholt, danach konsistent mit Lauf `48360396669`; simulierte statt echter Parallelinstallation (Downloads sind in dieser Umgebung gesperrt); 9 Testfehlschläge in der vollen ungefilterten Suite durch Lastartefakt, einzeln wiederholt, alle bestanden (siehe „Tests").
 - Projektschritt 2 (Hinweise für den nächsten Bearbeiter): an allen 9 Setup-Stellen die zweite `dotnet-version`-Zeile `10.0.x` samt Übergangskommentar entfernen (bleibt einzeilig `11.0.x`); Schrittnamen auf `Setup .NET 11 SDK` kürzen; in `build-and-package/action.yml:3` den Zusatz „(plus, transitionally, the .NET 10 runtime)" streichen; Playwright-Pfade `net10.0` → `net11.0` (`pr-staging-ci.yml:216`, `staging-ci.yml:193`); Laufzeithinweis 10.0 in README/Leitfaden/Release Notes entfernen; die zwei transitiven `10.0.16`-Festlegungen und die 13 angehobenen Verweise auf mindestens `11.0.1` anheben oder entfernen (die 11er-Linie ist laut Advisories erst ab `11.0.1` gepatcht — die vier Gate-2-Advisories selbst sind auf der 10.x-Linie bereits mit `10.0.16` behoben, siehe oben); `global.json` beibehalten.
 - **Projektschritt 2, `EnableHotReloadInRuntimeConfigDevFile` unter `net11.0` erneut bewerten** (siehe auch

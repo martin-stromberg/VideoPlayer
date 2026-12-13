@@ -6,7 +6,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | aktiv | 2026-12-13 |
+| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
 
 ## Übergabestand je Schritt
 
@@ -26,14 +26,13 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   „Außerhalb des Auftrags"), `a3306b9` (Handover-Ergänzung zum vorigen Commit), `ec6d081` (Laufzeit-Zuordnung
   und Rundennummerierung im Handover korrigiert), `0452b57` (Begründung zu `8e0dbfc` richtiggestellt,
   `docs/GUIDE_Installation.md` korrigiert).
-- **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 inhaltlich abgeschlossen. Plan-Review,
-  archiviert als `review.3.md`, hatte nur noch den Bearbeiter-Status offen. Eine Code-Review, archiviert als
-  `review-code.md` im Feature-Ordner, hatte 4 Doku-Befunde zu Laufzeit-Zuordnung, Rundennummerierung und zur
-  Begründung von `8e0dbfc` gefunden — alle vier per Commit `ec6d081`/`0452b57` behoben und durch eine
-  schlanke Abschlussverifikation eines unabhängigen Prüfers bestätigt (bis auf die Rundennummerierung, die
-  hier erneut vereinheitlicht wurde, und diesen Kopfbereich, der hier nachgezogen wird). Die
-  Anwenderentscheidung zu `8e0dbfc` ist gefallen: Die Änderung bleibt bestehen, siehe „Außerhalb des
-  Auftrags".)
+- **Bearbeiter / Übernehmer:** Claude / – (Schritt fertig, kein Übernehmer nötig. Nachbesserung Iteration 3
+  inhaltlich abgeschlossen. Eine Code-Review, archiviert als `review-code.md` im Feature-Ordner, hatte 4
+  Doku-Befunde zu Laufzeit-Zuordnung, Rundennummerierung und zur Begründung von `8e0dbfc` gefunden — alle
+  vier per Commit `ec6d081`/`0452b57`/`74dce5c` behoben, teilweise durch eine schlanke
+  Abschlussverifikation eines unabhängigen Prüfers bestätigt. Die Anwenderentscheidung zu `8e0dbfc` ist
+  gefallen: Die Änderung bleibt bestehen, siehe „Außerhalb des Auftrags". Eine abschließende frische
+  Plan-/Code-Review-Runde zur Bestätigung des Gesamtstands folgt vor dem Abschlusscommit.)
 
 **Nachbesserung 2026-12-13 (Debug-Hot-Reload und Sicherheits-Patch-Anhebung, `plan.md` vierte Fassung)**
 

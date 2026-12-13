@@ -17,7 +17,9 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   (Handover-Zwischenstand), `1c05a18` (Abschlusscommit: Feature-Verzeichnis gelöscht), `cccbaf0`
   (Nachbesserungsplan). Nachbesserungs-Commits (dieser Lauf): `cca14fa` (Bearbeiter aktiv), `ddb804f`
   (Commit 1: Paketanhebung 10.0.16), `3cc7bcb` (Commit 2: Hot-Reload-Abschaltung im Debug-Build), `2cd6f88`
-  (Commit 3: Release Notes + Installationsleitfaden).
+  (Commit 3: Release Notes + Installationsleitfaden), `fdcc968` (Handover-Abschluss der Nachbesserung,
+  Iteration 2), `08999b3` (Review-Befunde aus Code-Review-Runde 2 in Doku/Handover behoben, Iteration 2),
+  `c4f09c2` (Bearbeiterstatus auf „aktiv" gesetzt, Nachbesserung Iteration 3).
 - **Bearbeiter / Übernehmer:** Claude / – (Nachbesserung Iteration 3 läuft: Code-Review-Runde 2 hat 6 Befunde
   in Dokumentation/Handover gefunden, siehe `review.md` und `review-code.md` im Feature-Ordner; kein Code
   betroffen)
@@ -47,7 +49,9 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
 - Pakete: 13 direkte Microsoft-`PackageReference`-Einträge der Linie `10.0.15` in `VideoWebPlayer.csproj`,
   `VideoWebPlayer.Client.csproj` und `VideoWebPlayer.Tests.csproj` auf `10.0.16` angehoben. Zwei transitiv
   bezogene Pakete per direktem Verweis auf `10.0.16` festgelegt: `Microsoft.Bcl.Cryptography` (in
-  `VideoWebPlayer.csproj`, Quelle `System.IdentityModel.Tokens.Jwt` 8.23.0) und
+  `VideoWebPlayer.csproj`, transitiv bezogen über `System.IdentityModel.Tokens.Jwt` 8.23.0, das seinerseits
+  `Microsoft.IdentityModel.Tokens` 8.23.0 referenziert — beide Angaben stimmen, hier einheitlich auf die
+  direktere Quelle `System.IdentityModel.Tokens.Jwt` bezogen) und
   `Microsoft.Extensions.Validation` (in `VideoWebPlayer.Tests.csproj`, Quelle `bunit` 2.15.2). Jeweils mit
   XML-Kommentar zur Begründung. Commit `ddb804f`.
 - Hot Reload: `VideoWebPlayer.csproj`, erstes `PropertyGroup`, neue Eigenschaft
@@ -61,7 +65,8 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
 - Vollständige Nachweiskette aus `plan.md` (Schritte 1–8) selbst durchlaufen, siehe „Tests" unten.
 
 **Offen**
-- Nichts im Rahmen dieses Schritts. Projektschritt 2 (siehe „Hinweise für den nächsten Schritt" unten) ist der nächste Schritt im Projekt. Dort: die zwei transitiven 10.0.16-Festlegungen und die 13 angehobenen Verweise auf `11.0.1` anheben oder entfernen (die 11er-Linie ist laut Advisories erst ab `11.0.1` gepatcht); `EnableHotReloadInRuntimeConfigDevFile` samt Design-Time-Ausnahme unter `net11.0` erneut bewerten (siehe „Achtung").
+- Nichts im Rahmen dieses Schritts. Projektschritt 2 ist der nächste Schritt im Projekt (siehe den Punkt
+  „Projektschritt 2 (Hinweise für den nächsten Bearbeiter)" unter „Achtung" unten). Dort: die zwei transitiven 10.0.16-Festlegungen und die 13 angehobenen Verweise auf `11.0.1` anheben oder entfernen (die 11er-Linie ist laut Advisories erst ab `11.0.1` gepatcht); `EnableHotReloadInRuntimeConfigDevFile` samt Design-Time-Ausnahme unter `net11.0` erneut bewerten (siehe „Achtung").
 
 **Entscheidungen**
 - `rollForward: latestFeature` statt `latestPatch`/`disable`/`latestMajor` (siehe Designentscheidung „`global.json` – Rollforward" in `plan.md`): akzeptiert neuere 11.0.x-Feature-Bänder, wählt nie ein 10er-SDK, bricht bei fehlendem 11er-SDK ab statt auszuweichen.
@@ -71,7 +76,7 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   **Überholt durch die Nachbesserung (Commit `ddb804f`):** Der ursprüngliche Schrittauftrag sah vor, keine
   Paketversionen zu ändern — das galt bis zur Nachbesserung. Die Nachbesserung hat 13 direkte
   Paketverweise plus 2 transitive Festlegungen auf `10.0.16` angehoben, siehe „Entscheidungen
-  (Nachbesserung)" und „Abweichung vom ursprünglichen Schrittauftrag" unten.
+  (Nachbesserung)" und „Außerhalb des Auftrags" unten.
 
 **Entscheidungen (Nachbesserung)**
 - **Pakete, Zielversion und Umfang:** `10.0.16` für alle vier betroffenen Pakete, per `gh api advisories/<id>`
@@ -104,37 +109,70 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   genannten DLLs unter `C:\Program Files\dotnet\sdk\11.0.101\DotnetTools\dotnet-watch\11.0.101\tools\net11.0\any\`:
   `dotnet-watch.dll` (→ `decomp/dotnet-watch/`), `Microsoft.DotNet.HotReload.Watch.dll` (→
   `decomp/hotreload-watch/`) und `hotreload\net6.0\Microsoft.AspNetCore.Watch.BrowserRefresh.dll` (→
-  `decomp/browserrefresh/`). Je Fundstelle Datei, Zeile, Typ und Methode (Pfade relativ zum jeweiligen
-  `decomp/<name>`-Ordner):
-  - `ProjectLauncher.TryLaunchProcessAsync` — `Microsoft.DotNet.Watch/ProjectLauncher.cs`, Klasse Zeile 12,
+  `decomp/browserrefresh/`). Zuordnung Assembly → Ordner, je Typ eindeutig (behebt die zuvor mehrdeutige
+  Formulierung „Pfade relativ zum jeweiligen `decomp/<name>`-Ordner"):
+  - `dotnet-watch.dll` → `decomp/dotnet-watch/`: `MSBuildFileSetFactory`, `Program`.
+  - `Microsoft.DotNet.HotReload.Watch.dll` → `decomp/hotreload-watch/`: `ProjectLauncher`,
+    `HotReloadDotNetWatcher`, `EvaluationResult`, `WebApplicationAppModel`,
+    `BrowserToolsBuildOutputsExtensions`, `BrowserToolsBuildOutputs`, `LogEvents`, `MessageDescriptor`,
+    `HotReloadAppModel`, `LoggerFactory`.
+  - `Microsoft.AspNetCore.Watch.BrowserRefresh.dll` → `decomp/browserrefresh/`: `BrowserRefreshTagHelperComponent`.
+
+  Je Fundstelle Assembly, Datei, Zeile, Typ und Methode:
+  - `ProjectLauncher.TryLaunchProcessAsync` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/ProjectLauncher.cs`, Klasse Zeile 12,
     Methode Zeile 24: setzt `DOTNET_WATCH="1"` (Zeile 45) und `DOTNET_WATCH_ITERATION` (Zeile 46) nur in der
     Umgebung des gestarteten Anwendungsprozesses.
-  - `MSBuildFileSetFactory` — `Microsoft.DotNet.Watch/MSBuildFileSetFactory.cs`, Klasse Zeile 13:
+  - `MSBuildFileSetFactory` (Assembly `dotnet-watch.dll`, `decomp/dotnet-watch/`) —
+    `Microsoft.DotNet.Watch/MSBuildFileSetFactory.cs`, Klasse Zeile 13:
     `TargetName = "GenerateWatchList"` (Zeile 22), MSBuild-Aufruf mit `/t:GenerateWatchList` (Zeile 130) und
     `/p:DotNetWatchBuild=true` (Zeile 137) — eigener, isolierter MSBuild-Aufruf zur Dateilistenermittlung,
     nicht der echte Build.
-  - `HotReloadDotNetWatcher`-Konstruktor — `Microsoft.DotNet.Watch/HotReloadDotNetWatcher.cs`, Klasse
+  - `HotReloadDotNetWatcher`-Konstruktor (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/HotReloadDotNetWatcher.cs`, Klasse
     Zeile 23, Konstruktor Zeile 63: Feld `_designTimeBuildGraphFactory` (Deklaration Zeile 59) wird im
     Konstruktor (Zeile 79) mit `EvaluationResult.GetGlobalBuildProperties(context.BuildArguments)`
     initialisiert; `TryLoadProjectGraph` (Zeile 796) nutzt sie für die Design-Time-Auswertung.
-  - `EvaluationResult.GetGlobalBuildProperties` — `Microsoft.DotNet.Watch/EvaluationResult.cs`, Klasse
+  - `HotReloadDotNetWatcher.BuildFileOrProjectOrSolutionAsync` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — ebenfalls `Microsoft.DotNet.Watch/HotReloadDotNetWatcher.cs`, Methode
+    Zeile 989: ruft den echten Build als Kindprozess auf, `"build"` Zeile 993, `"--no-restore"` Zeile 1014 —
+    Kern des Arguments „kein eigenes `dotnet watch`-Signal im echten Build".
+  - `EvaluationResult.GetGlobalBuildProperties` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/EvaluationResult.cs`, Klasse
     Zeile 17, Methode Zeile 37: liefert `DesignTimeBuild=true` usw. für die Design-Time-Auswertung.
-  - `WebApplicationAppModel.TryCreateRefreshServer` — `Microsoft.DotNet.Watch/WebApplicationAppModel.cs`,
+  - `WebApplicationAppModel.TryCreateRefreshServer` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/WebApplicationAppModel.cs`,
     Klasse Zeile 11, Methode Zeile 56.
-  - `BrowserToolsBuildOutputsExtensions.FromProject` — `Microsoft.DotNet.Watch/BrowserToolsBuildOutputsExtensions.cs`,
+  - `BrowserToolsBuildOutputsExtensions.FromProject` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/BrowserToolsBuildOutputsExtensions.cs`,
     Klasse Zeile 7, Methode Zeile 11: ruft `BrowserToolsBuildOutputs.FromProjectSettings` auf (Zeile 13) und
-    liest dabei `EnableHotReloadInRuntimeConfigDevFile` per `TryGetBooleanPropertyValue`.
-  - `LogEvents.BrowserToolsNotSupportedByProjectSettings` — `Microsoft.DotNet.HotReload/LogEvents.cs`,
+    liest dabei `EnableHotReloadInRuntimeConfigDevFile` per `TryGetBooleanPropertyValue`. Liefert
+    `FromProjectSettings` `null`, folgt in derselben Datei Zeile 16 der Log-Aufruf
+    `logger.Log(LogEvents.BrowserToolsNotSupportedByProjectSettings, …)`.
+  - `BrowserToolsBuildOutputs.FromProjectSettings` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.HotReload/BrowserToolsBuildOutputs.cs`, Klasse Zeile 9,
+    Methode Zeile 35: Bedingung mit `enableHotReloadInRuntimeConfigDevFile` Zeile 37, `return null` Zeile 39 —
+    liefert `null`, sobald die Eigenschaft explizit `false` ist.
+  - `LogEvents.BrowserToolsNotSupportedByProjectSettings` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.HotReload/LogEvents.cs`,
     Klasse Zeile 7, Feld Zeile 53 (Vergleichsfeld `BrowserToolsUsingKeyFromBuild`, explizit registriert,
     Zeile 55).
-  - `MessageDescriptor.GetDescriptor` — `Microsoft.DotNet.Watch/MessageDescriptor.cs`, Klasse Zeile 9,
+  - `MessageDescriptor.GetDescriptor` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/MessageDescriptor.cs`, Klasse Zeile 9,
     Methode Zeile 269: Der `ImmutableDictionary`-Indexer wirft hier die `KeyNotFoundException` für
     Event-ID 1021.
-  - `Program` (in `dotnet-watch.dll`) — `Microsoft.DotNet.Watch/Program.cs`, Klasse Zeile 20, Aufruf
-    Zeile 43: `MSBuildLocator.RegisterMSBuildPath(text)`, Quelle von `MSBUILD_EXE_PATH`.
-  - `HotReloadAppModel.IsManagedAgentSupported` — `Microsoft.DotNet.Watch/HotReloadAppModel.cs`, Klasse
+  - `LoggerFactory.Logger.Log` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`, `decomp/hotreload-watch/`) —
+    `Microsoft.DotNet.Watch/LoggerFactory.cs`, Klasse `LoggerFactory` Zeile 7, verschachtelte Klasse `Logger`
+    Zeile 9, Methode `Log` Zeile 16: ruft dort `MessageDescriptor.GetDescriptor` Zeile 24 auf — Teil der
+    Aufrufkette, die zur `KeyNotFoundException` führt.
+  - `Program` (Assembly `dotnet-watch.dll`, `decomp/dotnet-watch/`) — `Microsoft.DotNet.Watch/Program.cs`,
+    Klasse Zeile 20, Aufruf Zeile 43: `MSBuildLocator.RegisterMSBuildPath(text)`, Quelle von
+    `MSBUILD_EXE_PATH`.
+  - `HotReloadAppModel.IsManagedAgentSupported` (Assembly `Microsoft.DotNet.HotReload.Watch.dll`,
+    `decomp/hotreload-watch/`) — `Microsoft.DotNet.Watch/HotReloadAppModel.cs`, Klasse
     Zeile 13, Methode Zeile 57.
-  - `BrowserRefreshTagHelperComponent.ProcessAsync` — `Microsoft.AspNetCore.Watch.BrowserRefresh/BrowserRefreshTagHelperComponent.cs`,
+  - `BrowserRefreshTagHelperComponent.ProcessAsync` (Assembly `Microsoft.AspNetCore.Watch.BrowserRefresh.dll`,
+    `decomp/browserrefresh/`) — `Microsoft.AspNetCore.Watch.BrowserRefresh/BrowserRefreshTagHelperComponent.cs`,
     Klasse Zeile 8, Methode Zeile 16: fügt das Skript nur in `<body>` von Razor-`.cshtml`-Ansichten ein; das
     Repository hat keine solchen Dateien.
 
@@ -185,8 +223,8 @@ Ergebnisse):
   vollständigem Rebuild statt `dotnet clean` — Letzteres lieferte im unabhängigen Testlauf zunächst nur 7
   statt ~146 Warnungen, ein Inkrementalitäts-Artefakt): Exit 0, 0 Fehler; 139 Warnungen in denselben Codes
   (BL0008, CS0414, CS0436, CS8601, CS8602, CS8603, CS8604, CS8618, CS8620) wie Staging-Lauf `48360396669`
-  (SDK 10.0.405) – keine neuen Analysator-Befunde durch das 11er-SDK. Zusätzlich die vier erwarteten
-  NU1902/NU1903-Warnungen (vorbestehend, s.u.).
+  (SDK 10.0.405) – keine neuen Analysator-Befunde durch das 11er-SDK. Zusätzlich die 7 erwarteten
+  NU190x-Warnungen (3× NU1902, 4× NU1903, zu 4 Paketen/Advisories; vorbestehend, s.u.).
 - Reguläre/Release-Gate-Suite ohne OsInterface: 2578/2578 bestanden, Abdeckung 94,3 % (≥ 70 %-Schwelle).
 - OsInterface-Suite (mit Playwright-Chromium): im unabhängigen Testlauf 429/433 bestanden, 2 übersprungen,
   2 einmalig fehlgeschlagen (andere Tests als die drei bekannt instabilen, Last-/Timing-Artefakt unter
@@ -198,8 +236,9 @@ Ergebnisse):
   Einzelretry bestanden. Kein Test wurde deaktiviert oder abgeschwächt.
 - `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Release`: 6/6 bestanden.
 - Publish `-r win-x64`/`-r linux-x64 --self-contained true`: beide Exit 0, Ausgabeordner nicht leer;
-  ausgelieferte Laufzeit laut `runtimeconfig.json` weiterhin `Microsoft.NETCore.App`/`Microsoft.AspNetCore.App`
-  10.0.16 (bereits die gepatchte Version, Advisories gelten für `< 10.0.16`).
+  ausgelieferte Laufzeit laut `runtimeconfig.json` `Microsoft.NETCore.App`/`Microsoft.AspNetCore.App`
+  10.0.16 (bereits die gepatchte Version, Advisories gelten für `< 10.0.16`; vor der Paketanhebung in diesem
+  Lauf war es noch `10.0.15` — die Laufzeit hat sich also geändert, nicht nur die Bibliotheken).
 - YAML-/Strukturprüfung (PyYAML + eigenes Prüfskript): alle 14 Workflow-/Action-Dateien gültig; genau 9
   `setup-dotnet@v6`-Schritte, je `with` ausschließlich `dotnet-version` = `11.0.x`/`10.0.x`; mehrere
   Gegenproben (zusätzliche `dotnet-runtime`-Eingabe, dritte Version, fehlende `10.0.x`-Zeile) lassen das
@@ -263,10 +302,15 @@ Ergebnisse):
     `System.EventArgs`) → „Restart is needed to apply the changes.“ → Neubau → zweites „Application
     started“, kein Absturz; danach zurückgenommen, `git diff --quiet -- VideoWebPlayer/Services` Exit 0.
     Manifest nach dem von `dotnet watch` ausgelösten Build: 0/fehlt/0/0 an allen vier Orten.
-  - **7c-2/7c-3 (Opt-in über `--property:` bzw. Umgebungsvariable): bestätigt.** Vorgeschichte: Im ersten
-    Lauf (oben beschrieben, 5 Versuche) war die Manifest-/Schlüsseldatei-Probe instabil und wurde als „nicht
-    prüfbar“ eingestuft, weil auf derselben Maschine parallel ein fremder Build (`msTools.Web.Blazor.slnx`,
-    anderes Repository) lief. **Nachbesserungsrunde 2 (2026-12-13), zweiter unabhängiger Nachweis, exklusiv
+  - **7c-2/7c-3 (Opt-in über `--property:` bzw. Umgebungsvariable): bestätigt.** Vorgeschichte: Der erste
+    Diagnoselauf umfasste 5 Versuche, davon zweimal 45 Treffer mit anschließendem Rückfall auf 0, dreimal
+    0 Treffer; ein isolierter `dotnet build … -p:EnableHotReloadInRuntimeConfigDevFile=true`-Lauf lieferte
+    dabei durchgehend 45 Treffer. Die Manifest-/Schlüsseldatei-Probe wurde damals trotzdem als „nicht
+    prüfbar“ eingestuft, weil die Logausgabe insgesamt uneindeutig war; vermutet wurde zunächst ein
+    paralleler Build eines anderen Repositorys (`msTools.Web.Blazor.slnx`). Die Code-Review-Runde 2 hat
+    danach parallele Builds im selben Arbeitsverzeichnis (`VideoWebPlayer.Tests/bin` und
+    `MvcTestingAppManifest.json` wurden parallel neu geschrieben) als wahrscheinlichere Ursache beobachtet
+    und belegt (AGENTS.md §3). **Nachbesserungsrunde 2 (2026-12-13), zweiter unabhängiger Nachweis, exklusiv
     ohne jeden Fremdprozess im Repository (AGENTS.md §3 eingehalten):** Eigener, kurzlebiger
     `--detach`-Worktree außerhalb des Repositorys (`D:\wt398b`, abgezweigt von `HEAD`=`fdcc968`, enthält die
     Hot-Reload-Eigenschaft aus Commit (2) bereits, weil sie inzwischen committet ist).
@@ -297,8 +341,33 @@ Ergebnisse):
       die Ursache war, nicht die Opt-in-Mechanik selbst. Kein Befund ist „widerlegt“ (W1–W5), insbesondere
       liegt **kein W4** vor. Unabhängig davon hat der Code-Review-Lauf derselben Nachbesserungsrunde den
       gleichen Nachweis zuvor bereits in einem eigenen, ebenfalls exklusiven Worktree erbracht (je 45 Treffer,
-      über 25 s stabil, beide Formen; siehe `review-code.md`, Abschnitt „Eigene Nachprüfung“). Die
+      über 25 s stabil, beide Formen; Beleg in `review-code.2.md`, untracked, nur lokal). Die
       Dokumentation (Release Notes, Installationsleitfaden, XML-Kommentar) bleibt damit wie committet.
+    - **Nachbesserungsrunde 3 (2026-12-13), Ergänzung der angewendeten Hot-Reload-Änderung:** Die vorigen
+      Nachweise oben haben für 7c-2/7c-3 nur Start, Manifest, Schlüsseldateien und `runtimeconfig.dev.json`
+      geprüft, aber keine tatsächlich angewendete Hot-Reload-fähige Code-Änderung belegt (Lücke aus der
+      Plan-Review-Runde 2 und der Code-Review-Runde 3). Dritter unabhängiger, exklusiver Worktree
+      `D:\wt398c` (`--detach` von `HEAD`=`c4f09c2`, enthält die Hot-Reload-Eigenschaft bereits):
+      - **7c-2** (`dotnet watch --project VideoWebPlayer --property:EnableHotReloadInRuntimeConfigDevFile=true --non-interactive`):
+        „Application started“ 20:18:06. Änderung `"unbekannt"` → `"unbekannt-hr"` in
+        `PlaylistCoverValidator.GetFriendlyFormatName` um 20:18:12 gespeichert; Konsolenlog „File updated:
+        .\VideoWebPlayer\Services\PlaylistCover\PlaylistCoverValidator.cs“ gefolgt von „C# and Razor changes
+        applied in 5854ms.“ — kein Neustart, keine „Restart is needed“-Meldung. Änderung zurückgenommen,
+        `git diff --quiet -- VideoWebPlayer/Services` Exit 0. Anwendungs- und `dotnet watch`-Prozess über
+        ihre PIDs beendet, Port 5039 danach frei. Einstufung: **bestätigt.**
+      - **7c-3** (Umgebungsvariable `EnableHotReloadInRuntimeConfigDevFile=true`,
+        `dotnet watch --project VideoWebPlayer --non-interactive`): „Application started“ 20:19:48. Dieselbe
+        Änderung um 20:19:55 gespeichert; Konsolenlog „File updated: …PlaylistCoverValidator.cs“ gefolgt von
+        „C# and Razor changes applied in 1209ms.“ — ebenfalls kein Neustart. Änderung zurückgenommen,
+        `git diff --quiet -- VideoWebPlayer/Services` Exit 0. Prozesse über ihre PIDs beendet, Port 5039
+        danach frei. Einstufung: **bestätigt.**
+      - Beide Läufe schließen die Lücke „angewendete Änderung nicht belegt“ vollständig; kein Fall „nicht
+        prüfbar“ (`plan.md` Zeile 302) ist eingetreten, beide Opt-in-Formen wendeten die Änderung ohne
+        Neustart an. Worktree mit `git worktree remove --force` entfernt. Die beiden Konsolenlogs
+        (`D:\wt398c-watchA.log`, `D:\wt398c-watchB.log`) liegen noch lokal außerhalb des Repositorys (nicht
+        Git-getrackt, Löschung per `rm` wurde vom Auto-Mode-Klassifizierer dieser Sitzung abgelehnt — siehe
+        den bekannten, nicht blockierenden Punkt zu untracked Resten unten); der Anwender kann sie bei
+        Bedarf manuell löschen.
   - **7c-4 (Kontrolle falscher Formen): Befehlssyntax (erwartetes Scheitern), beide Formen.** F1
     (`dotnet watch --project VideoWebPlayer -p:…=true --non-interactive`): sofortiger Abbruch, wörtlich
     „Die Optionen „--project“ und „-p“ können nicht gemeinsam angegeben werden.“, Exit 1. F2
@@ -313,7 +382,8 @@ Ergebnisse):
     0 Fehler, 139 Warnungen.
   - Gate 1 (`dotnet format --verify-no-changes --no-restore --severity error`): Exit 0.
   - Gate 3 (`-p:TreatWarningsAsErrors=true` mit unveränderter `WarningsNotAsErrors`-Liste): Exit 0, 0 Fehler,
-    139 Warnungen, **0** NU190x-Treffer (vorher 4, durch die Paketanhebung behoben).
+    139 Warnungen, **0** NU190x-Treffer (vorher 7: 3× NU1902, 4× NU1903, zu 4 Paketen/Advisories, durch die
+    Paketanhebung behoben).
   - Volle, ungefilterte Debug-Suite in einem Lauf: 3008/3011 bestanden, 2 übersprungen, 1 Fehlschlag
     (`TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, Last-/Timing-Artefakt
     unter Last — derselbe Testtyp, der auch in früheren Läufen dieses Projekts vereinzelt flackerte); bei
@@ -330,7 +400,8 @@ Ergebnisse):
     `Microsoft.AspNetCore.App` `10.0.16`, `MetadataUpdater.IsSupported=false` (Release unverändert).
     `Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll` und `Microsoft.Bcl.Cryptography.dll` sind Teil
     der Publish-Ausgabe (bestätigt die Korrektur in den Release Notes: Paketversionen/ausgelieferte
-    Bibliotheken ändern sich sehr wohl, auch wenn Zielframework und Laufzeit gleich bleiben).
+    Bibliotheken ändern sich sehr wohl; nur das Zielframework bleibt gleich — die ausgelieferte Laufzeit
+    dagegen nicht, sie steigt durch die SDK-Umstellung auf `10.0.16`).
   - Ein echter CI-Lauf von „static checks“ ist erst mit dem PR des Projekt-Branches möglich (Branch nicht
     gepusht); die obigen, CI-äquivalenten lokalen Läufe gelten bis dahin als Nachweis.
 
@@ -346,9 +417,10 @@ Ergebnisse):
   Nachbesserungsrunde erneut nachgeprüft). AK3 ist damit erfüllt, Gate 2 ist grün. Die vierte, ursprünglich
   nicht in `plan.md`/`plan-check.md` genannte Advisory GHSA-fq9x-gv3c-8fxr (High, CVE-2026-133289,
   ASP.NET-Core-DoS, veröffentlicht 2026-12-10T23:34Z) ist in der Anhebung bereits berücksichtigt.
-- **Überholt durch die Nachbesserung — 0 NU190x-Warnungen (waren vorher 7):** Der Gate-3-Lauf zeigte vor
-  der Paketanhebung 7 NU1902/NU1903-Warnungen (erwartete Folge der vier Advisories, kein Gate-3-Bruch,
-  weil nicht in der `WarningsNotAsErrors`-Liste). Nach der Anhebung auf `10.0.16` liefert derselbe
+- **Überholt durch die Nachbesserung — 0 NU190x-Warnungen (waren vorher 7: 3× NU1902, 4× NU1903, zu 4
+  Paketen/Advisories):** Der Gate-3-Lauf zeigte vor der Paketanhebung 7 NU190x-Warnungen (erwartete Folge
+  der vier Advisories, kein Gate-3-Bruch, weil nicht in der `WarningsNotAsErrors`-Liste). Nach der Anhebung
+  auf `10.0.16` liefert derselbe
   Gate-3-Lauf **0** NU190x-Treffer (siehe „Tests (Nachbesserung, dieser Lauf)", Schritt 8).
 - **VS-Hot-Reload (F5) ungeprüft:** Visual Studios eigener Hot-Reload-Mechanismus (F5-Debuggen, nicht
   `dotnet watch`) wurde in diesem Schritt nicht getestet — die Diagnose lief ausschließlich über
@@ -398,3 +470,8 @@ Ergebnisse):
   einzelne Dateien nacheinander zu löschen. Diese Dateien sind nicht Git-getrackt und werden daher von keinem
   Commit erfasst; sie liegen nur noch lokal im Arbeitsverzeichnis dieses Laufs. Der Anwender kann sie bei
   Bedarf manuell löschen (`rm -rf` mit expliziter Freigabe, oder über den Datei-Explorer).
+- **Nachbesserung Iteration 3, gleiche Einschränkung:** Die Konsolenlogs der beiden `dotnet watch`-Läufe aus
+  Schritt 7c-2/7c-3 dieser Runde (`D:\wt398c-watchA.log`, `D:\wt398c-watchB.log`, außerhalb des
+  Repositorys) konnten aus demselben Grund nicht automatisiert gelöscht werden. Der zugehörige Scratch-Worktree
+  `D:\wt398c` selbst wurde über `git worktree remove --force` entfernt (das ist kein `rm`, sondern ein
+  Git-Kommando, und wurde nicht blockiert).

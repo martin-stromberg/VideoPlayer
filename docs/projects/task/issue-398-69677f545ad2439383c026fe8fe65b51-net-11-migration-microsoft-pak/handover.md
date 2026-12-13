@@ -6,7 +6,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-12 |
+| 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | aktiv | 2026-12-13 |
 
 ## Übergabestand je Schritt
 

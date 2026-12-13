@@ -1,0 +1,97 @@
+##### why Microsoft.Bcl.Cryptography (Tests)
+Das Projekt "VideoWebPlayer.Tests" weist die folgenden Abhängigkeitsdiagramme 
+für "Microsoft.Bcl.Cryptography" auf:
+
+  [net10.0]                                                                     
+  └── VideoWebPlayer                                                            
+      ├── Microsoft.AspNetCore.Authentication.JwtBearer@10.0.15 (>= 10.0.15)    
+      │   └── Microsoft.IdentityModel.Protocols.OpenIdConnect@8.19.2 (>= 8.19.2)
+      │       ├── Microsoft.IdentityModel.Protocols@8.19.2 (>= 8.19.2)          
+      │       │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.19.2)         
+      │       │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m         
+      │       └── System.IdentityModel.Tokens.Jwt@8.23.0 (>= 8.19.2)            
+      │           ├── Microsoft.IdentityModel.JsonWebTokens@8.23.0 (>= 8.23.0)  
+      │           │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)     
+      │           │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m     
+      │           └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)         
+      │               └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m         
+      └── System.IdentityModel.Tokens.Jwt@8.23.0 (>= 8.23.0)                    
+          ├── Microsoft.IdentityModel.JsonWebTokens@8.23.0 (>= 8.23.0)          
+          │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)             
+          │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m             
+          └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)                 
+              └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m                 
+
+##### why Microsoft.Bcl.Cryptography (App)
+Das Projekt "VideoWebPlayer" weist die folgenden Abhängigkeitsdiagramme für 
+"Microsoft.Bcl.Cryptography" auf:
+
+  [net10.0]                                                                     
+  ├── Microsoft.AspNetCore.Authentication.JwtBearer@10.0.15 (>= 10.0.15)        
+  │   └── Microsoft.IdentityModel.Protocols.OpenIdConnect@8.19.2 (>= 8.19.2)    
+  │       ├── Microsoft.IdentityModel.Protocols@8.19.2 (>= 8.19.2)              
+  │       │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.19.2)             
+  │       │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m             
+  │       └── System.IdentityModel.Tokens.Jwt@8.23.0 (>= 8.19.2)                
+  │           ├── Microsoft.IdentityModel.JsonWebTokens@8.23.0 (>= 8.23.0)      
+  │           │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)         
+  │           │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m         
+  │           └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)             
+  │               └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m             
+  └── System.IdentityModel.Tokens.Jwt@8.23.0 (>= 8.23.0)                        
+      ├── Microsoft.IdentityModel.JsonWebTokens@8.23.0 (>= 8.23.0)              
+      │   └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)                 
+      │       └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m                 
+      └── Microsoft.IdentityModel.Tokens@8.23.0 (>= 8.23.0)                     
+          └── [38;5;14mMicrosoft.Bcl.Cryptography@10.0.2 (>= 10.0.2)[0m                     
+
+##### why Microsoft.Extensions.Validation (Tests)
+Das Projekt "VideoWebPlayer.Tests" weist die folgenden Abhängigkeitsdiagramme 
+für "Microsoft.Extensions.Validation" auf:
+
+  [net10.0]                                                                     
+  └── bunit@2.15.2 (>= 2.15.2)                                                  
+      ├── Microsoft.AspNetCore.Components.Web@10.0.13 (>= 10.0.13)              
+      │   └── Microsoft.AspNetCore.Components.Forms@10.0.13 (>= 10.0.13)        
+      │       └── [38;5;14mMicrosoft.Extensions.Validation@10.0.13 (>= 10.0.13)[0m          
+      ├── Microsoft.AspNetCore.Components.WebAssembly@10.0.13 (>= 10.0.13)      
+      │   └── Microsoft.AspNetCore.Components.Web@10.0.13 (>= 10.0.13)          
+      │       └── Microsoft.AspNetCore.Components.Forms@10.0.13 (>= 10.0.13)    
+      │           └── [38;5;14mMicrosoft.Extensions.Validation@10.0.13 (>= 10.0.13)[0m      
+      └── Microsoft.AspNetCore.Components.WebAssembly.Authentication@10.0.13 (>=
+          10.0.13)                                                              
+          └── Microsoft.AspNetCore.Components.Web@10.0.13 (>= 10.0.13)          
+              └── Microsoft.AspNetCore.Components.Forms@10.0.13 (>= 10.0.13)    
+                  └── [38;5;14mMicrosoft.Extensions.Validation@10.0.13 (>= 10.0.13)[0m      
+
+##### why Microsoft.Extensions.Validation (App)
+Projekt "VideoWebPlayer" weist keine Abhängigkeit von 
+"Microsoft.Extensions.Validation" auf.
+##### why Microsoft.Extensions.Identity.Core (Tests)
+Das Projekt "VideoWebPlayer.Tests" weist die folgenden Abhängigkeitsdiagramme 
+für "Microsoft.Extensions.Identity.Core" auf:
+
+  [net10.0]                                                                     
+  └── VideoWebPlayer                                                            
+      └── Microsoft.AspNetCore.Identity.EntityFrameworkCore@10.0.15 (>= 10.0.15)
+          └── Microsoft.Extensions.Identity.Stores@10.0.15 (>= 10.0.15)         
+              └── [38;5;14mMicrosoft.Extensions.Identity.Core@10.0.15 (>= 10.0.15)[0m       
+
+##### why Microsoft.Extensions.Identity.Core (App)
+Projekt "VideoWebPlayer" weist keine Abhängigkeit von 
+"Microsoft.Extensions.Identity.Core" auf.
+##### why Microsoft.AspNetCore.Identity.EntityFrameworkCore (Tests)
+Das Projekt "VideoWebPlayer.Tests" weist die folgenden Abhängigkeitsdiagramme 
+für "Microsoft.AspNetCore.Identity.EntityFrameworkCore" auf:
+
+  [net10.0]                                                                     
+  └── VideoWebPlayer                                                            
+      └── [38;5;14mMicrosoft.AspNetCore.Identity.EntityFrameworkCore@10.0.15 (>= 10.0.15)[0m
+
+##### why Microsoft.AspNetCore.Identity.EntityFrameworkCore (App)
+Das Projekt "VideoWebPlayer" weist die folgenden Abhängigkeitsdiagramme für 
+"Microsoft.AspNetCore.Identity.EntityFrameworkCore" auf:
+
+  [net10.0]                                                                     
+  └── [38;5;14mMicrosoft.AspNetCore.Identity.EntityFrameworkCore@10.0.15 (>= 10.0.15)[0m    
+

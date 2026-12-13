@@ -1,0 +1,35 @@
+  Wiederherzustellende Projekte werden ermittelt...
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\VideoWebPlayer.Tests.csproj : warning NU1902: Das Paket "Microsoft.AspNetCore.Identity.EntityFrameworkCore" 10.0.15 weist eine bekannte Moderat Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-47j5-f64q-w7xc. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\VideoWebPlayer.Tests.csproj : warning NU1903: Das Paket "Microsoft.Bcl.Cryptography" 10.0.2 weist eine bekannte Hoch Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-jhxf-6qff-p2jg. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\VideoWebPlayer.Tests.csproj : warning NU1902: Das Paket "Microsoft.Extensions.Identity.Core" 10.0.15 weist eine bekannte Moderat Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-47j5-f64q-w7xc. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\VideoWebPlayer.Tests.csproj : warning NU1903: Das Paket "Microsoft.Extensions.Identity.Core" 10.0.15 weist eine bekannte Hoch Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-fq9x-gv3c-8fxr. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\VideoWebPlayer.Tests.csproj : warning NU1903: Das Paket "Microsoft.Extensions.Validation" 10.0.13 weist eine bekannte Hoch Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-rqwp-67g9-2w53. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer\VideoWebPlayer.csproj : warning NU1902: Das Paket "Microsoft.AspNetCore.Identity.EntityFrameworkCore" 10.0.15 weist eine bekannte Moderat Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-47j5-f64q-w7xc. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer\VideoWebPlayer.csproj : warning NU1903: Das Paket "Microsoft.Bcl.Cryptography" 10.0.2 weist eine bekannte Hoch Schweregrad-Sicherheitsanfälligkeit auf, https://github.com/advisories/GHSA-jhxf-6qff-p2jg. [D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoPlayer.sln]
+  Alle Projekte sind für die Wiederherstellung auf dem neuesten Stand.
+
+Die folgenden Quellen wurden verwendet:
+   https://api.nuget.org/v3/index.json
+   D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\lib\packages
+
+Für das Projekt "VideoWebPlayer" liegen die folgenden anfälligen Pakete vor.
+   [net10.0]: 
+   Paket oberster Ebene                                     Angefordert   Aufgelöst   Schweregrad   URL zur Empfehlung                               
+   > Microsoft.AspNetCore.Identity.EntityFrameworkCore      10.0.15       10.0.15     Moderate      https://github.com/advisories/GHSA-47j5-f64q-w7xc
+
+   Transitives Paket                 Aufgelöst   Schweregrad   URL zur Empfehlung                               
+   > Microsoft.Bcl.Cryptography      10.0.2      High          https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+
+Für das angegebene Projekt "VideoWebPlayer.Client" liegen gemäß den aktuellen Quellen keine anfälligen Pakete vor.
+Für das Projekt "VideoWebPlayer.Tests" liegen die folgenden anfälligen Pakete vor.
+   [net10.0]: 
+   Transitives Paket                                        Aufgelöst   Schweregrad   URL zur Empfehlung                               
+   > Microsoft.AspNetCore.Identity.EntityFrameworkCore      10.0.15     Moderate      https://github.com/advisories/GHSA-47j5-f64q-w7xc
+   > Microsoft.Bcl.Cryptography                             10.0.2      High          https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+   > Microsoft.Extensions.Identity.Core                     10.0.15     Moderate      https://github.com/advisories/GHSA-47j5-f64q-w7xc
+                                                                        High          https://github.com/advisories/GHSA-fq9x-gv3c-8fxr
+   > Microsoft.Extensions.Validation                        10.0.13     High          https://github.com/advisories/GHSA-rqwp-67g9-2w53
+
+Für das angegebene Projekt "MarkdownLinkCheck" liegen gemäß den aktuellen Quellen keine anfälligen Pakete vor.
+Für das angegebene Projekt "MarkdownLinkCheck.Tests" liegen gemäß den aktuellen Quellen keine anfälligen Pakete vor.
+Für das angegebene Projekt "SecretScan" liegen gemäß den aktuellen Quellen keine anfälligen Pakete vor.

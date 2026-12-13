@@ -26,7 +26,8 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
   „Außerhalb des Auftrags"), `a3306b9` (Handover-Ergänzung zum vorigen Commit), `ec6d081` (Laufzeit-Zuordnung
   und Rundennummerierung im Handover korrigiert), `0452b57` (Begründung zu `8e0dbfc` richtiggestellt,
   `docs/GUIDE_Installation.md` korrigiert), `74dce5c` (Kopfbereich nachgezogen, Rundennummerierung durch
-  Dateiverweise ersetzt), `d743f1c` (Bearbeiterstatus auf „fertig" gesetzt).
+  Dateiverweise ersetzt), `d743f1c` (Bearbeiterstatus auf „fertig" gesetzt), `1463d85` (letzte Verweise und
+  Rundennummerierung korrigiert).
 - **Bearbeiter / Übernehmer:** Claude / – (Schritt fertig, kein Übernehmer nötig. Nachbesserung Iteration 3
   inhaltlich abgeschlossen. Eine Code-Review, archiviert als `review-code.4.md` im Feature-Ordner, hatte 4
   Doku-Befunde zu Laufzeit-Zuordnung, Rundennummerierung und zur Begründung von `8e0dbfc` gefunden — alle
@@ -230,8 +231,9 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   **Richtigstellung (nachträgliche Code-Review):** Entgegen der ursprünglichen Annahme ist das **kein
   nachgewiesener Fix** des beim Anwender beobachteten Firewall-Freigabe-Dialogs. Kestrel bindet bei
   `localhost` bereits explizit nur an `127.0.0.1`/`[::1]` (reiner Loopback), nicht an einen uneindeutigen
-  Hostnamen — ein solcher Listener löst laut der Code-Review (gestützt auf Microsoft-Dokumentation und den
-  Anwendungscode, nicht auf einen eigenen Testlauf) keinen Firewall-Dialog aus.
+  Hostnamen — ein solcher Listener löst laut der Code-Review (archiviert als `review-code.4.md`, gestützt
+  auf Microsoft-Dokumentation und den Anwendungscode, nicht auf einen eigenen Testlauf) keinen
+  Firewall-Dialog aus.
   Die vermutete tatsächliche Ursache liegt woanders: Die Anwendung öffnet im `Development`-Modus
   unabhängig von `applicationUrl` ohnehin Sockets auf allen Schnittstellen — `UdpClient(5001)`
   (UDP-Broadcast-Fallback) und den mDNS-Advertiser auf UDP 5353 (`Mdns:Enabled=true`, siehe
@@ -241,9 +243,10 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   (`Program.cs:51`, `appsettings.Testing.json`), nicht weil sie `127.0.0.1` statt `localhost` verwenden.
 
   Der Commit bleibt auf Anwenderentscheidung bestehen, weil er selbst unschädlich ist (vom Prüfer der
-  Code-Review-Runde eigens per `iisexpress.exe`-Testlauf auf dieser Maschine geprüft: `http.sys` nimmt
-  `localhost`, `127.0.0.1` und
-  `[::1]` gleichermaßen von der URL-ACL-Pflicht aus — kein Risiko für das IIS-Express-Profil) und
+  Code-Review, archiviert als `review-code.4.md`, eigens per `iisexpress.exe`-Testlauf auf dieser Maschine
+  geprüft: `http.sys` nimmt `localhost` und `127.0.0.1` gleichermaßen von der URL-ACL-Pflicht aus — in einer
+  ergänzenden Prüfung mit `HttpListener` galt dasselbe zusätzlich für `[::1]` — kein Risiko für das
+  IIS-Express-Profil) und
   konsistent mit den bestehenden Tests ist — er gilt aber nur noch als **harmlose Hygiene-Änderung**, nicht
   als behobene Ursache des Dialogs. Das eigentliche mDNS-/UDP-Discovery-Verhalten im `Development`-Modus
   bleibt auf ausdrückliche Anwenderentscheidung unverändert und liegt außerhalb dieses Auftrags.
@@ -503,9 +506,10 @@ Ergebnisse):
   nutzt `dotnet list --vulnerable`) wertet nur die englische Konsolenausgabe aus (Muster
   `has the following vulnerable packages|Severity`, wie auch in `plan.md` beschrieben). Lokal ist das
   Ergebnis deshalb nur mit `DOTNET_CLI_UI_LANGUAGE=en` aussagekräftig (so auch in dieser Nachbesserung
-  geprüft) — unter einer deutschen `dotnet`-Locale ohne diese Variable wertet die Action ggf. nichts
-  Verwertbares aus. Das ist eine bestehende, nicht von dieser Nachbesserung verursachte Schwäche (nicht
-  Teil dieses Schrittauftrags), die der Anwender bei Bedarf absichern möchte.
+  geprüft) — unter einer deutschen `dotnet`-Locale ohne diese Variable meldet die Action fälschlich Exit 0
+  (Erfolg), selbst wenn tatsächlich verwundbare Pakete vorhanden sind (siehe `plan.md:40`). Das ist eine
+  bestehende, nicht von dieser Nachbesserung verursachte Schwäche (nicht Teil dieses Schrittauftrags), die
+  der Anwender bei Bedarf absichern kann.
 - Abweichungen vom Plan-Testlauf, alle wie in `plan.md`/`plan-check.md` vorgesehen: Windows statt Linux; Playwright-Installation ohne `--with-deps`; `--tool-path` statt `-g` für ReportGenerator; `dotnet clean` vor dem Gate-3-Lauf, weil der erste `--no-restore`-Lauf nach `dotnet clean` nur einen Teil der Projekte neu compilierte (Inkrementalitäts-Artefakt) – nach vollständigem Entfernen von `bin`/`obj` (ohne `dotnet clean`) wiederholt, danach konsistent mit Lauf `48360396669`; simulierte statt echter Parallelinstallation (Downloads sind in dieser Umgebung gesperrt); 9 Testfehlschläge in der vollen ungefilterten Suite durch Lastartefakt, einzeln wiederholt, alle bestanden (siehe „Tests").
 - Projektschritt 2 (Hinweise für den nächsten Bearbeiter): an allen 9 Setup-Stellen die zweite `dotnet-version`-Zeile `10.0.x` samt Übergangskommentar entfernen (bleibt einzeilig `11.0.x`); Schrittnamen auf `Setup .NET 11 SDK` kürzen; in `build-and-package/action.yml:3` den Zusatz „(plus, transitionally, the .NET 10 runtime)" streichen; Playwright-Pfade `net10.0` → `net11.0` (`pr-staging-ci.yml:216`, `staging-ci.yml:193`); Laufzeithinweis 10.0 in README/Leitfaden/Release Notes entfernen; die zwei transitiven `10.0.16`-Festlegungen und die 13 angehobenen Verweise auf mindestens `11.0.1` anheben oder entfernen (die 11er-Linie ist laut Advisories erst ab `11.0.1` gepatcht — die vier Gate-2-Advisories selbst sind auf der 10.x-Linie bereits mit `10.0.16` behoben, siehe oben); `global.json` beibehalten.
 - **Projektschritt 2, `EnableHotReloadInRuntimeConfigDevFile` unter `net11.0` erneut bewerten** (siehe auch

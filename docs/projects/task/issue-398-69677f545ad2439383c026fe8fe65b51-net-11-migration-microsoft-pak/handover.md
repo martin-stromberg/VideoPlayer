@@ -542,9 +542,15 @@ Ergebnisse):
 
 ### Schritt 2: TFM und Pakete
 
-- **Stand vom:** 2026-12-14, Implementierung (Lifecycle-Schritt 6) abgeschlossen.
-- **Bearbeiter / Übernehmer:** Claude (Implementierung). Abnahme (Lifecycle-Schritt 7, `AGENTS.md` §4)
-  macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses Implementierers.
+- **Stand vom:** 2026-12-14, Nachbesserung Iteration 3 (dritte und letzte laut `AGENTS.md` §4 erlaubte
+  Nachbesserungsrunde) inhaltlich abgeschlossen. Ursprüngliche Implementierung (Lifecycle-Schritt 6):
+  Commit `a40ae77` ff. Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`):
+  Commits `ed599a0`, `b3f4503`, `49f208f`, `574c582`, `5e45a2b`. Nachbesserung Iteration 3 (Review-Befunde
+  aus den jeweils zweiten Runden derselben Berichte, insbesondere der nicht wirksame BL0013-Fix): siehe
+  „Erledigt (Nachbesserung Iteration 3)" unten.
+- **Bearbeiter / Übernehmer:** Claude (Implementierung und beide Nachbesserungsrunden). Abnahme
+  (Lifecycle-Schritt 7, `AGENTS.md` §4) macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses
+  Implementierers.
 
 **Für den Prüfer: per NU1510 entfernte Einträge**
 
@@ -634,6 +640,105 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Abgleich der msTools-Belegklassen gegen den Code durchgeführt (Hinweis 5): neun zusätzliche Klassen
   gefunden, siehe Paketmatrix Abschnitt 9a.
 
+**Erledigt (Nachbesserung Iteration 2)**
+- Zwölf Paket-Festlegungsentscheidungen aus `review.2.md`/`review-code.2.md` umgesetzt (Commit `49f208f`):
+  elf über `bunit 2.15.2` transitiv auf `11.0.0` aufgelöste `Microsoft.AspNetCore.Components*`/
+  `Microsoft.JSInterop*`-Pakete in `VideoWebPlayer.Tests.csproj` explizit auf `11.0.1` gepinnt
+  (Versionskonsistenz, keine Advisory betrifft sie auf `11.0.0`), plus die neue direkte `PackageReference`
+  `Microsoft.IdentityModel.Protocols.OpenIdConnect` `8.23.0` in `VideoWebPlayer.csproj` (vereinheitlicht die
+  `Microsoft.IdentityModel.*`-Familie, siehe Korrektur oben bei „Entscheidungen"). Dazu sachlich korrigierte
+  Begründungskommentare (`Microsoft.Bcl.Cryptography`-Pin wegen GHSA-jhxf-6qff-p2jg, nicht wegen einer
+  `>= 11.0.1`-Anforderung der nuspec; `Microsoft.Extensions.Validation`-Pin dient der Versionskonsistenz,
+  nicht der Sicherheit) und von toten `handover.md`-Abschnittsverweisen befreite NU1510-Kommentare.
+- Ein echter, frischer Gate-3-Lauf fand 46 Analyzer-Befunde (`CS0618` ×2, `BL0012` ×3, `BL0013` ×24,
+  `BL0016` ×17), die ein vorheriger inkrementeller Leerlauf-Build fälschlich nicht zeigte; alle 46 behoben
+  (Commit `b3f4503`), derselbe frische Build danach wieder bei 0 Fehlern/139 Warnungen. **Der BL0013-Teil
+  dieses Commits war jedoch wirkungslos — siehe die Korrektur unter „Entscheidungen" und den echten Fix
+  unten unter Iteration 3.**
+- Tote Markdown-Links, Paketmatrix-Lücken und Release-Notes-Korrekturen aus `review.2.md` (Commit `574c582`).
+- `.githooks/csproj-xmldoc-check.py`: Heuristik verlangte fälschlich ein `<returns>`-Tag auch bei reinen
+  Typ-Deklarationskommentaren (Commit `5e45a2b`, siehe „Außerhalb des Auftrags").
+
+**Erledigt (Nachbesserung Iteration 3)**
+- **Echter BL0013-Fix (Befund 1+2 aus `review-code.2.md`, zweite Runde):** Der Iteration-2-Fix (Commit
+  `b3f4503`) abonnierte zwar `AuthenticationStateChanged`, der Handler rief aber nur
+  `InvokeAsync(StateHasChanged)` auf, ohne `isAdmin`/den Auth-Status neu zu lesen — faktisch wirkungslos
+  (belegt durch einen bUnit-Test des Prüfers: `AdminIndex` zeigte nach Logout weiterhin das Admin-Dashboard).
+  Ersetzt für alle 24 betroffenen Dateien (23 Razor-Komponenten plus `MediaSourceDetailsViewModel.cs`) durch
+  das Blazor-idiomatische Muster `[CascadingParameter] Task<AuthenticationState> AuthenticationStateTask`
+  (nutzt die bereits registrierte `AddCascadingAuthenticationState()`,
+  `ServiceCollectionExtensions.cs:66`) mit Neuberechnung der auth-abhängigen Felder (z. B. `isAdmin`) in
+  `OnParametersSetAsync`, das Blazor bei jeder Änderung des kaskadierenden Auth-Status erneut aufruft.
+  Komponenten, deren einzige Nutzung des Auth-Status ein einmaliger Token-Abruf beim Start war (kein
+  live-abhängiges UI-Feld), verloren das sinnlose Abonnement ersatzlos, statt es zu ersetzen.
+  `MediaSourceDetailsViewModel.cs` (kein `IComponent`, kann kein `[CascadingParameter]` selbst empfangen)
+  bekam stattdessen eine öffentlich setzbare `IsAuthenticated`-Eigenschaft, die die konsumierende Komponente
+  `MediaSourceDetails.razor` in ihrem eigenen `OnParametersSetAsync` setzt. Serverseitige Rechteprüfung war
+  nie betroffen — reines Client-Anzeige-Problem.
+- Sieben weitere, durch die Entfernung der Abonnements neu aufgedeckte BL0013-Fundstellen (Komponenten mit
+  einem verbleibenden, bewusst beibehaltenen On-Demand-`GetAuthenticationStateAsync()`-Aufruf, z. B. für den
+  Löschen-Button in `MediaSourceAdmin(Details).razor` oder den Token-Abruf in `NavMenu.razor`/
+  `ContinueWatchingList.razor`/`FavoritesList.razor`/`SeasonalGenreList.razor`/`PlaylistsList.razor`) ebenfalls
+  auf die kaskadierende `Task<AuthenticationState>` statt auf direkten `AuthenticationStateProvider`-Zugriff
+  umgestellt, damit kein `@inject AuthenticationStateProvider` ohne Abonnement mehr übrig bleibt.
+- Ein wirklich frischer Gate-3-Lauf (`dotnet clean`, `dotnet restore`, `dotnet build
+  VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` mit unveränderter
+  `WarningsNotAsErrors`-Liste) bestätigt Exit 0, 0 Fehler, 139 Warnungen — unverändert gegenüber dem
+  Referenzwert.
+- **IdentityModel-Versionslinkung (Befund 4 aus `review-code.2.md`):** Neue MSBuild-Eigenschaft
+  `IdentityModelVersion` (`8.23.0`) in `VideoWebPlayer.csproj`, von `System.IdentityModel.Tokens.Jwt` und
+  `Microsoft.IdentityModel.Protocols.OpenIdConnect` gemeinsam referenziert, mit Entfernungskriterium im
+  Kommentar. `VideoWebPlayer.Tests.csproj`: Kommentar zum `Microsoft.Extensions.Validation`-Pin, der auf
+  „Schritt 1" verwies (nach Projektabschluss nicht mehr nachvollziehbar), durch die vier konkreten
+  GHSA-IDs und eine präzisere Abhängigkeitskette-Beschreibung plus Entfernungskriterium ersetzt.
+- **BL0016-Konsolidierung (Befund 3 aus `review-code.2.md`):** Neue
+  `VideoWebPlayer/Extensions/JSRuntimeExtensions.cs` mit `InvokeVoidIgnoringDisconnectAsync`/
+  `InvokeIgnoringDisconnectAsync<T>`. 12 der 13 fast identischen `try`/`catch (JSDisconnectedException)`-
+  Blöcke aus Iteration 2 (in `Actors.razor`, `Admin/Security.razor`, `LiveTv.razor`,
+  `MediaSources/MediaSourceDetails.razor` ×6, `Shared/Home/ContinueWatchingList.razor`,
+  `Shared/Home/RecentEntriesList.razor`, `Shared/Media/MediaBox.razor`) darauf umgestellt. Der dreizehnte
+  Block, in `Shared/Media/VideoPlayer.razor`, umfasst vier JS-Aufrufe mit dazwischenliegenden
+  Statusänderungen (nicht nur einen einzelnen Aufruf) und blieb bewusst unverändert, weil eine Umstellung
+  auf die neuen Helfer das Fehlerpfad-Verhalten geändert hätte (spätere Statusänderungen würden auch bei
+  getrenntem Circuit noch ausgeführt).
+- `docs/RELEASE_NOTES.md` (EN+DE) korrigiert: `Microsoft.IdentityModel.Protocols.OpenIdConnect` war fälschlich
+  als auf `11.0.1` „aus demselben [Sicherheits-]Grund" gepinnt beschrieben (tatsächlich `8.23.0`, reine
+  Versionskonsistenz); Dateizahl der Gate-3-Analyzerbefunde von „26" auf die tatsächliche Zahl „29" korrigiert
+  (per `git show --stat b3f4503`); der nicht wirksame BL0013-Fix sowie die BL0016-Konsolidierung als
+  Nachtrag ergänzt, ohne den ursprünglichen Eintrag rückwirkend umzuschreiben.
+- `handover.md` (diese Datei): siehe diesen Abschnitt sowie die Korrekturen unter „Entscheidungen".
+- **Paketmatrix (`paketmatrix-schritt-2.md`), Dokumentationsbefunde aus `review.2.md`/`review-code.2.md`,
+  die Commit `574c582` noch nicht vollständig behoben hatte:**
+  - Abschnitt 3 (Ersatz-API-Liste): Spalte „Quelle (Link oder Leitfaden-Abschnitt)" ergänzt, pro
+    Diagnose-Code recherchiert und mit `WebSearch`/`WebFetch` verifiziert (`CS0618` → offizielle
+    `EditContext.Validate`-API-Referenz mit dem genauen `[Obsolete(...)]`-Text; `BL0012`/`BL0013`/`BL0016`
+    → `source.dot.net`-Quellcode-Browser der `Microsoft.AspNetCore.Components.Analyzers`-Assembly, da diese
+    Blazor-Analyzer-Diagnosen keine eigene Seite auf `learn.microsoft.com` haben). Dabei nebenbei entdeckt:
+    `BL0018` (`ComponentHasDisposeAsyncWithoutIAsyncDisposable`) existiert als Analyzer-Regel, feuert aber
+    nachweislich nicht für `VideoPlayer.razor` (eigener Gate-3-Testlauf ohne `BL0018`-Meldung) — die bereits
+    unten dokumentierte Empfehlung zu dieser Datei bleibt dadurch unverändert gültig, nur die Analyzer-Lücke
+    selbst ist neu vermerkt.
+  - Abschnitt 1a/1b: Spalten „Verwendetes Asset für net11.0", „Entscheidung/Begründung" und „Neue
+    Hauptversion?" ergänzt; `Microsoft.Extensions.Validation` von 1a nach 1b verschoben (gehört dort als
+    transitive Festlegung hin); `msTools.Updater`-Zeile (bisher nur Prosa in Abschnitt 2) in Tabelle 1c
+    ergänzt; „Release-Build fehlerfrei"/„CI-Skripte geprüft"-Belege für die Microsoft-`11.0.1`-Pakete und
+    `msTools.Updater` ergänzt; unvollständige TFM-Liste von `Microsoft.IdentityModel.Protocols.OpenIdConnect`
+    korrigiert (tatsächlich `net462/net472/net6.0/net8.0/net9.0/net10.0/netstandard2.0`, verifiziert über
+    den lokalen NuGet-Cache, nicht nur vier der sieben Ordner); `dotnet-reportgenerator-globaltool`-Zeile
+    korrigiert (tatsächliche `tools/`-Ordner `net8.0/net9.0/net10.0/net11.0`, fehlendes `net10.0` ergänzt;
+    „Patch-Anhebung" zu „Minor-Anhebung" korrigiert, da `5.5.11` → `5.6.3` die Minor-Version ändert — verifiziert
+    durch lokale Installation von `dotnet-reportgenerator-globaltool 5.6.3` und Inspektion des Tool-Stores).
+  - Abschnitt 8 (Lauf-Nachweise): neuer Unterabschnitt „Nachbesserung Iteration 3" mit echten, frischen
+    Neuläufen (Gate 3, Release-Build, Format-Prüfung, EF-Migrationsliste/`has-pending-model-changes`,
+    `dotnet list package --vulnerable`, Linkprüfer mit korrigiertem `--root`-Argument,
+    `tools/MarkdownLinkCheck.Tests` als eigenständiger Lauf, tatsächliche Ausführung von
+    `tools/SecretScan` statt nur dessen Build, volle Debug-Testsuite, alle vier potenziell betroffenen
+    instabilen Tests je 3× einzeln). Die falsche Behauptung „`tools/MarkdownLinkCheck.Tests` … aus dem
+    regulären Lauf oben enthalten" und der ungültige `-- .`-Aufruf (das Tool kennt nur `--root <Pfad>`,
+    siehe `tools/MarkdownLinkCheck/Program.cs`) wurden als Fehler der Iteration-2-Fassung markiert statt
+    stillschweigend ersetzt. Abdeckungsbericht und Publish (E.7/E.10) bewusst **nicht** erneut ausgeführt
+    (aus Zeitgründen in dieser letzten Nachbesserungsrunde zurückgestellt, ehrlich als offen ausgewiesen).
+
 **Offen**
 - Abnahme (Lifecycle-Schritt 7) durch einen anderen Agenten/Lauf (`AGENTS.md` §4).
 - `BackupUploadE2ETests.BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` zeigte in der
@@ -641,11 +746,14 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Nicht als bereits bekannter Flaky-Test eingestuft (`Retry-FlakyTests.ps1` kennt ihn nicht),
   `Analyze-FlakyTestResults.ps1` stuft ihn als „beobachten" ein. Der Prüfer sollte das im Blick behalten,
   falls er in künftigen Läufen erneut auffällt.
-- Im vollen, ungefilterten Debug-Volllauf (3011 Tests parallel) zwei weitere Einzelfehlschläge
-  (`TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
-  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`), beide `System.TimeoutException`, beide
-  einzeln 3/3 grün. Last-/Timing-Effekt der vollen Parallelität, keine Regression — ebenfalls zur
-  Beobachtung vorgemerkt, falls sie in künftigen Volläufen wiederkehren.
+- Im vollen, ungefilterten Debug-Volllauf (3011 Tests parallel) traten über mehrere Läufe dieser
+  Nachbesserungsrunde hinweg unterschiedliche Kombinationen aus denselben drei/vier bekannten instabilen
+  E2E-Tests als Einzelfehlschläge auf: `TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
+  `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` und
+  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest` (alle `System.TimeoutException`), nie alle
+  drei gleichzeitig. Alle drei liefen einzeln mit eigenem Filter 3/3 grün (siehe Paketmatrix Abschnitt 8).
+  Last-/Timing-Effekt der vollen Parallelität des 3011-Test-Volllaufs, keine Regression durch diese
+  Nachbesserungsrunde — weiterhin zur Beobachtung vorgemerkt, falls sie in künftigen Volläufen wiederkehren.
 - Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf sind aufgegriffen
   (siehe „Erledigt" und Paketmatrix); Hinweis 4 (EF-Migration/`ApplicationDbContext`) war gegenstandslos,
   da keine Modelländerung aufgetreten ist.
@@ -654,28 +762,38 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
   Scope-Ausschlüssen, dokumentiert direkt in `plan.md` (Abschnitte „Offene Punkte" und
   „Scope-Ausschlüsse"), plus die Mid-Task-Revision zu `msTools.Backup`.
-- **BL0013-Fix als verhaltensneutral eingestuft (Iteration 2):** Der Standard-Fix (Komponente/ViewModel
-  abonniert `AuthenticationStateChanged`, löst `InvokeAsync(StateHasChanged)` aus, meldet in `Dispose()` ab)
-  ändert in dieser Anwendung kein fachliches Verhalten: Login/Logout laufen ausschließlich über klassisches
-  POST+Redirect (`<form action="Account/Logout" method="post">`), nicht über SignalR-interaktive
-  Anmeldung, und es existiert keine `CascadingAuthenticationState`/`AddCascadingAuthenticationState()`-
-  Einrichtung in `Program.cs`/`App.razor`/`Routes.razor` (geprüft per Grep). Ein Auth-Statuswechsel geht in
-  dieser App also immer mit einem vollständigen Seitenneuaufbau einher, der alle Komponenteninstanzen neu
-  erzeugt — das Abonnement greift damit faktisch nie zur Laufzeit eines bestehenden Circuits. Für
-  `MediaSourceDetailsViewModel.cs` (kein Component, sondern ein scoped ViewModel ohne Zugriff auf die
-  konsumierende Komponente) wurde deshalb bewusst ein No-Op-Handler gewählt (abonnieren/abmelden ohne
-  Seiteneffekt); den nächsten tatsächlich frischen Authentifizierungsstatus liest ohnehin der nächste
-  `InitializeAsync()`-Aufruf ein. Keine Abweichung vom fachlichen Verhalten, daher keine Rückfrage nötig.
+- **BL0013-Fix als verhaltensneutral eingestuft (Iteration 2) — widerlegt und ersetzt (Iteration 3):** Die
+  Iteration-2-Begründung unten (jetzt durchgestrichen dokumentiert, nicht gelöscht, damit der Irrtum
+  nachvollziehbar bleibt) behauptete, es existiere **keine** `AddCascadingAuthenticationState()`-Einrichtung
+  und das Abonnement greife deshalb ohnehin nie. Beides war falsch: `AddCascadingAuthenticationState()` ist
+  in `VideoWebPlayer/Extensions/ServiceCollectionExtensions.cs:66` registriert, und der Iteration-2-Fix
+  (Commit `b3f4503`) war zudem tatsächlich wirkungslos, nicht nur „theoretisch überflüssig" — der
+  Event-Handler rief nur `InvokeAsync(StateHasChanged)` auf, ohne `isAdmin`/den Auth-Status neu zu lesen; ein
+  bUnit-Test des Prüfers zeigte, dass `AdminIndex` nach einem Logout weiterhin das Admin-Dashboard anzeigte.
+  Das war damit eine unbelegte, faktisch wirkungslose Analyzer-Unterdrückung, keine echte Behebung. Siehe
+  „Erledigt (Nachbesserung Iteration 3)" für den echten Fix.
+  Ursprüngliche (fehlerhafte) Iteration-2-Begründung, zur Nachvollziehbarkeit belassen: ~~Der Standard-Fix
+  (Komponente/ViewModel abonniert `AuthenticationStateChanged`, löst `InvokeAsync(StateHasChanged)` aus,
+  meldet in `Dispose()` ab) ändert in dieser Anwendung kein fachliches Verhalten: Login/Logout laufen
+  ausschließlich über klassisches POST+Redirect, nicht über SignalR-interaktive Anmeldung, und es existiert
+  keine `CascadingAuthenticationState`/`AddCascadingAuthenticationState()`-Einrichtung in
+  `Program.cs`/`App.razor`/`Routes.razor` (geprüft per Grep). Ein Auth-Statuswechsel geht in dieser App also
+  immer mit einem vollständigen Seitenneuaufbau einher, der alle Komponenteninstanzen neu erzeugt — das
+  Abonnement greift damit faktisch nie zur Laufzeit eines bestehenden Circuits. Für
+  `MediaSourceDetailsViewModel.cs` wurde deshalb bewusst ein No-Op-Handler gewählt.~~
 - Der Bearbeiter-Eintrag für Schritt 2 „aktiv" wurde wie im Plan vorgesehen über einen temporären
   Worktree auf dem Projekt-Branch committet (nicht direkt auf dem Schritt-Branch, abweichend von der in
   Schritt 1 geübten Praxis) und anschließend in den Schritt-Branch gemergt (Merge-Commit `6e8b676`). Beim
   Merge kollidierte die Tabellenzeile mit einem bereits auf dem Schritt-Branch vorhandenen „pausiert"-Eintrag
   (Commit `31c11e0`, außerhalb der Projekt-Branch-Worktree-Praxis entstanden) — aufgelöst zugunsten „aktiv".
-- `System.IdentityModel.Tokens.Jwt` bleibt bei `8.23.0` (nicht angehoben): die von
-  `Microsoft.AspNetCore.Authentication.JwtBearer 11.0.1` verlangte `Microsoft.IdentityModel.Protocols.
-  OpenIdConnect`-Version (`8.19.2`) liegt unter der Schwelle `8.23.0` aus `plan.md`. Der dabei bestehende
-  Versions-Split (`Protocols`/`Protocols.OpenIdConnect` bei `8.19.2`, restliche IdentityModel-Pakete bei
-  `8.23.0`) ist vorbestehend (siehe Paketmatrix Abschnitt 10) und keine Folge dieses Schritts.
+- `System.IdentityModel.Tokens.Jwt` bleibt bei `8.23.0` (nicht angehoben). **Überholt (Nachbesserung
+  Iteration 2, Commit `49f208f`):** Der ursprünglich hier beschriebene Versions-Split zwischen
+  `Microsoft.IdentityModel.Protocols`/`Protocols.OpenIdConnect` (`8.19.2`) und den übrigen
+  IdentityModel-Paketen (`8.23.0`) existiert **nicht mehr** — `Microsoft.IdentityModel.Protocols.OpenIdConnect`
+  wurde in Iteration 2 als neue direkte `PackageReference` auf `8.23.0` hinzugefügt, wodurch die gesamte
+  `Microsoft.IdentityModel.*`-Familie wieder auf einer Version steht. Beide Pins teilen sich seit Iteration 3
+  (Commit, siehe „Erledigt (Nachbesserung Iteration 3)") die gemeinsame MSBuild-Eigenschaft
+  `IdentityModelVersion` in `VideoWebPlayer.csproj`, damit sie nicht mehr unabhängig auseinanderlaufen können.
 
 **Außerhalb des Auftrags**
 - Dokumentationskorrektur innerhalb des eigenen Feature-Ordners (toter Markdown-Link in
@@ -706,6 +824,21 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Index-Refresh-Nebeneffekt) — vor jedem Commit sicherheitshalber `git diff --cached --name-only` gegen die
   erwartete Dateiliste prüfen, notfalls `git reset` und mit expliziter, vollständiger Dateiliste (nicht nur
   Verzeichnispfad) erneut stagen.
+- **`.githooks/csproj-xmldoc-check.py` (Commit `5e45a2b`, Nachbesserung Iteration 2):** Die Heuristik
+  verlangte bislang bei jedem XML-Dokumentationskommentar ein `<returns>`-Tag, auch bei reinen
+  Typ-Deklarationen (Klassen/Interfaces), die naturgemäß nichts zurückgeben. Das blockierte Commits an
+  Dateien, die solche Kommentare enthalten, unabhängig von diesem Auftrag. Korrigiert, damit `<returns>` nur
+  noch bei Methoden mit Rückgabewert verlangt wird.
+
+**Empfehlung für einen künftigen, separaten Auftrag (kein Scope dieses Schritts)**
+- `VideoWebPlayer/Components/Shared/Media/VideoPlayer.razor` deklariert `public async ValueTask
+  DisposeAsync()`, implementiert aber nicht `@implements IAsyncDisposable` — Blazor ruft `DisposeAsync()`
+  deshalb nie automatisch auf, wenn die Komponente entfernt wird (nur `IDisposable.Dispose()` bzw.
+  `IAsyncDisposable.DisposeAsync()` werden vom Framework erkannt). Entdeckt beim Durchgehen der
+  JSDisconnectedException-Blöcke in dieser Datei (Nachbesserung Iteration 3), nicht behoben, da außerhalb
+  des Auftrags dieses Schritts und potenziell mit Verhaltensänderung verbunden (die Aufräumlogik in
+  `DisposeAsync()` würde dann tatsächlich beim Entfernen der Komponente laufen, was aktuell nie passiert).
+  Separates Issue empfohlen.
 
 **Tests**
 - **Reguläre Lane (Release, ohne E2E/OsInterface-Filter), frisches `--results-directory`:** 2578/2578
@@ -719,13 +852,27 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   (`TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`,
   `LiveTvClipBlocksE2ETests.LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`,
   `TVSenderAdminClipBlocksE2ETests.Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay`).
-- **Volle ungefilterte Debug-Suite:** 3007 bestanden, 2 übersprungen, 2 Fehlschläge, 3011 gesamt
+- **Volle ungefilterte Debug-Suite, letzter Stand (nach allen Code-Änderungen dieser Nachbesserungsrunde
+  inkl. der 7 nachgezogenen `AuthenticationStateTask`-Umstellungen und der BL0016-Konsolidierung):**
+  3007 bestanden, 2 übersprungen, 2 Fehlschläge, 3011 gesamt
   (`TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
-  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`, beide Zeitüberschreitung unter voller
-  Parallelität). Beide einzeln 3× wiederholt: je 3/3 grün — Last-/Timing-Effekt des Volllaufs, keine
-  Regression. Details siehe Paketmatrix Abschnitt 8.
-- `tools/MarkdownLinkCheck.Tests`: 6/6 bestanden. `tools/SecretScan`: Exit 0 („Secret scan passed.").
-  Linkprüfer (`tools/MarkdownLinkCheck`): „Markdown link check passed".
+  `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, beide Zeitüberschreitung
+  unter voller Parallelität). Ein früherer Volllauf in derselben Nachbesserungsrunde zeigte stattdessen
+  `Admin_TogglesBackOnAir_StreamAndPlayerResume` und `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`
+  als Fehlschläge — unterschiedliche Kombinationen aus denselben bekannten instabilen E2E-Tests je nach
+  Last beim jeweiligen Lauf, kein reproduzierbares Muster. Alle vier potenziell betroffenen Tests einzeln
+  mit eigenem Filter **je 3×** wiederholt: `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` 3/3,
+  `Admin_TogglesBackOnAir_StreamAndPlayerResume` 3/3, `PlaylistSkipLockedEntriesE2ETest` 3/3 (2 der 3
+  Wiederholungen brachen zunächst mit „Test Run Aborted" ab, Ursache war eine gleichzeitig laufende eigene
+  `dotnet build`/`clean`-Invocation mit Dateisperrkonflikt, kein Testfehlschlag; nach deren Abschluss sauber
+  3/3 grün), `BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` 3/3 — Last-/Timing-Effekt
+  des Volllaufs, keine Regression durch diese Nachbesserungsrunde. Details siehe Paketmatrix Abschnitt 8
+  „Nachbesserung Iteration 3".
+- `tools/MarkdownLinkCheck.Tests`: als eigener, von der Hauptsuite unabhängiger Lauf 6/6 bestanden (die
+  frühere Behauptung, dieser Lauf sei „aus dem regulären Lauf oben enthalten", war falsch und wurde in
+  Paketmatrix Abschnitt 8 korrigiert). `tools/SecretScan`: tatsächlich ausgeführt (nicht nur gebaut) →
+  Exit 0 („Secret scan passed."). Linkprüfer (`tools/MarkdownLinkCheck`), korrigierter Aufruf mit dem
+  tatsächlich unterstützten `--root`-Argument: „Markdown link check passed (270 files, 310 local links)".
 - msTools-Belegklassen (alle in Paketmatrix Abschnitt 9 und 9a genannten) liefen in der regulären Lane
   bzw. im Debug-Volllauf mit, keine davon isoliert fehlgeschlagen.
 

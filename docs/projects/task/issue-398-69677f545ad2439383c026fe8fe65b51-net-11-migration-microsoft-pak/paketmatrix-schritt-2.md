@@ -7,44 +7,51 @@ Dauerhafter Beleg zu Issue #398, Schritt 2 (`net10.0` → `net11.0`, Microsoft-P
 
 ### 1a. 13 direkte Microsoft-Pakete auf der ursprünglichen `10.0.16`-Linie
 
-| Paket | Projekt(e) | Alt | Neu | Lizenz | TFM-Assets (`lib/`) |
-|---|---|---|---|---|---|
-| `Microsoft.AspNetCore.Authentication.JwtBearer` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.AspNetCore.Identity.EntityFrameworkCore` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.EntityFrameworkCore.Design` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.EntityFrameworkCore.Sqlite` | VideoWebPlayer, VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.EntityFrameworkCore.Tools` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.Extensions.Logging.Abstractions` | VideoWebPlayer.Client, VideoWebPlayer.Tests | 10.0.16 | **entfernt (NU1510)** | – | – |
-| `Microsoft.Extensions.Configuration.Abstractions` | VideoWebPlayer.Client | 10.0.16 | **entfernt (NU1510)** | – | – |
-| `Microsoft.Extensions.Http` | VideoWebPlayer.Client | 10.0.16 | 11.0.1 | MIT | net10.0/net11.0/net462/netstandard2.0 |
-| `Microsoft.AspNetCore.Mvc.Testing` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.EntityFrameworkCore.InMemory` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `Microsoft.Extensions.Validation` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 |
-| `System.IdentityModel.Tokens.Jwt` (**direkte Referenz**, `VideoWebPlayer.csproj:54`) | VideoWebPlayer | 8.23.0 | 8.23.0 (unverändert) | MIT | siehe Abschnitt 3 |
+| Paket | Projekt(e) | Alt | Neu | Lizenz | TFM-Assets (`lib/`) | Verwendetes Asset für net11.0 | Entscheidung/Begründung | Neue Hauptversion? |
+|---|---|---|---|---|---|---|---|---|
+| `Microsoft.AspNetCore.Authentication.JwtBearer` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | Teil der geplanten Hauptversionsanhebung auf die `11.0.1`-Linie (`plan.md`, Schritt 2) | Ja (10.x → 11.x) |
+| `Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.AspNetCore.Identity.EntityFrameworkCore` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.EntityFrameworkCore.Design` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.EntityFrameworkCore.Sqlite` | VideoWebPlayer, VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.EntityFrameworkCore.Tools` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.Extensions.Logging.Abstractions` | VideoWebPlayer.Client, VideoWebPlayer.Tests | 10.0.16 | **entfernt (NU1510)** | – | – | – | Redundant zur transitiv über `Microsoft.AspNetCore.Components`/`Microsoft.NETCore.App` gelieferten Version; entfernt statt unterdrückt, siehe `handover.md` | entfällt |
+| `Microsoft.Extensions.Configuration.Abstractions` | VideoWebPlayer.Client | 10.0.16 | **entfernt (NU1510)** | – | – | – | dito | entfällt |
+| `Microsoft.Extensions.Http` | VideoWebPlayer.Client | 10.0.16 | 11.0.1 | MIT | net10.0/net11.0/net462/netstandard2.0 | net11.0 (exakte Übereinstimmung) | Teil der geplanten Hauptversionsanhebung auf die `11.0.1`-Linie | Ja |
+| `Microsoft.AspNetCore.Mvc.Testing` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `Microsoft.EntityFrameworkCore.InMemory` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Ja |
+| `System.IdentityModel.Tokens.Jwt` (**direkte Referenz**, `VideoWebPlayer.csproj:54`) | VideoWebPlayer | 8.23.0 | 8.23.0 (unverändert) | MIT | siehe Abschnitt 3 | siehe Abschnitt 3 | Versionskonsistenz mit `Microsoft.IdentityModel.Protocols.OpenIdConnect` über die gemeinsame MSBuild-Eigenschaft `IdentityModelVersion` (siehe Abschnitt 10); kein eigener Major-Wechsel in diesem Schritt | Nein |
 
 Die NU1510-Kürzungen wurden entfernt statt unterdrückt, siehe Abschnitt „Für den Prüfer: per NU1510 entfernte
 Einträge" in `handover.md`. Korrektur gegenüber einer früheren Fassung dieser Tabelle:
 `System.IdentityModel.Tokens.Jwt` ist eine **direkte** `PackageReference` in `VideoWebPlayer.csproj`, keine
-transitive Festlegung.
+transitive Festlegung. `Microsoft.Extensions.Validation` stand in einer früheren Fassung dieser Tabelle,
+gehört aber als transitive Festlegung (siehe Begründung dort) in Abschnitt 1b, nicht hierher.
+
+**Release-Build fehlerfrei / CI-Skripte geprüft (alle Microsoft-`11.0.1`-Pakete dieser Tabelle):**
+`dotnet build VideoPlayer.sln -c Release --no-restore` → Exit 0, 139 Warnungen, 0 Fehler (Abschnitt 8,
+„Nachbesserung Iteration 3"). `.github/workflows/pr-staging-ci.yml` und `staging-ci.yml` referenzieren
+bereits durchgehend `net11.0`-Pfade (z. B. `VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1`),
+kein verbliebener `net10.0`- oder `10.0.16`-Verweis in beiden Workflow-Dateien.
 
 ### 1b. Zusätzliche transitive Festlegungen (Sicherheit bzw. Versionskonsistenz)
 
-| Paket | Projekt(e) | Alt | Neu | Lizenz | TFM-Assets (`lib/`) | Grund |
-|---|---|---|---|---|---|---|
-| `Microsoft.Bcl.Cryptography` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net10.0/net11.0/net462/netstandard2.0/netstandard2.1 | Sicherheit: GHSA-jhxf-6qff-p2jg betrifft `10.0.0`–`10.0.15` und `11.0.0`; ohne die Festlegung zöge `Microsoft.IdentityModel.Tokens 8.23.0` (nuspec verlangt nur `>= 10.0.2`) die verwundbare `10.0.2`. |
-| `Microsoft.IdentityModel.Protocols.OpenIdConnect` | VideoWebPlayer | 8.19.2 (nur transitiv über `JwtBearer`) | 8.23.0 | MIT | net9.0/net10.0/net462/netstandard2.0 | Versionskonsistenz: hält die `Microsoft.IdentityModel.*`-Familie auf einer Version (siehe Abschnitt 10), kein eigener Advisory-Treffer. |
-| `Microsoft.AspNetCore.Authorization` | VideoWebPlayer.Tests | 11.0.0 (nur transitiv über `bunit`) | 11.0.1 | MIT | net11.0 | Versionskonsistenz (siehe unten), kein Advisory-Treffer. |
-| `Microsoft.AspNetCore.Components` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Components.Analyzers` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | netstandard2.0 (Analyzer, kein Laufzeit-Asset) | dito |
-| `Microsoft.AspNetCore.Components.Authorization` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Components.Forms` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Components.Web` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Components.WebAssembly` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Components.WebAssembly.Authentication` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.AspNetCore.Metadata` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.JSInterop` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
-| `Microsoft.JSInterop.WebAssembly` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | dito |
+| Paket | Projekt(e) | Alt | Neu | Lizenz | TFM-Assets (`lib/`) | Verwendetes Asset für net11.0 | Entscheidung/Begründung | Neue Hauptversion? |
+|---|---|---|---|---|---|---|---|---|
+| `Microsoft.Bcl.Cryptography` | VideoWebPlayer | 10.0.16 | 11.0.1 | MIT | net10.0/net11.0/net462/netstandard2.0/netstandard2.1 | net11.0 (exakte Übereinstimmung) | Sicherheit: GHSA-jhxf-6qff-p2jg betrifft `10.0.0`–`10.0.15` und `11.0.0`; ohne die Festlegung zöge `Microsoft.IdentityModel.Tokens 8.23.0` (nuspec verlangt nur `>= 10.0.2`) die verwundbare `10.0.2`. | Ja (10.x → 11.x) |
+| `Microsoft.Extensions.Validation` | VideoWebPlayer.Tests | 10.0.16 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | Versionskonsistenz: nur transitiv über `Microsoft.AspNetCore.Mvc.Testing`/`Microsoft.EntityFrameworkCore.InMemory` gezogen, kein eigener Advisory-Treffer; auf `11.0.1` gehalten, damit kein Microsoft-Paket im Testprojekt auf `11.0.0` steht. | Ja |
+| `Microsoft.IdentityModel.Protocols.OpenIdConnect` | VideoWebPlayer | 8.19.2 (nur transitiv über `JwtBearer`) | 8.23.0 | MIT | net462/net472/net6.0/net8.0/net9.0/net10.0/netstandard2.0 (vollständige Liste aus `lib/` des `8.23.0`-Pakets, frühere Fassung dieser Tabelle nannte nur vier der sieben Ordner) | net10.0 (kein `net11.0`-Asset; binärkompatibel) | Versionskonsistenz: hält die `Microsoft.IdentityModel.*`-Familie auf einer Version über die gemeinsame MSBuild-Eigenschaft `IdentityModelVersion` (siehe Abschnitt 10), kein eigener Advisory-Treffer. | Nein (8.x, unverändert gegenüber der Linie) |
+| `Microsoft.AspNetCore.Authorization` | VideoWebPlayer.Tests | 11.0.0 (nur transitiv über `bunit`) | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | Versionskonsistenz (siehe unten), kein Advisory-Treffer. | Nein (11.0.0 → 11.0.1 ist Patch, kein Major-Wechsel) |
+| `Microsoft.AspNetCore.Components` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Components.Analyzers` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | netstandard2.0 (Analyzer, kein Laufzeit-Asset) | netstandard2.0 (kein `net11.0`-Asset, Analyzer läuft im Compiler-Prozess) | dito | Nein |
+| `Microsoft.AspNetCore.Components.Authorization` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Components.Forms` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Components.Web` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Components.WebAssembly` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Components.WebAssembly.Authentication` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.AspNetCore.Metadata` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.JSInterop` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
+| `Microsoft.JSInterop.WebAssembly` | VideoWebPlayer.Tests | 11.0.0 | 11.0.1 | MIT | net11.0 | net11.0 (exakte Übereinstimmung) | dito | Nein |
 
 Die elf `Microsoft.AspNetCore.Components*`/`Microsoft.JSInterop*`-Pakete wurden über `bunit 2.15.2` →
 `Microsoft.AspNetCore.Components.Forms`/`.Web 11.0.0` transitiv auf `11.0.0` aufgelöst, während der Rest der
@@ -78,13 +85,14 @@ Paket hier bereits ein `net11.0`-Asset mitbringt, außer `bunit`).
 | `Serilog.Sinks.Console` | VideoWebPlayer | 6.1.1 | Apache-2.0 | net462/net471/net6.0/net8.0/netstandard2.0 | net8.0 | Nein (Scope-Ausschluss) |
 | `Serilog.Sinks.File` | VideoWebPlayer | 7.0.0 | Apache-2.0 | net462/net471/net6.0/net8.0/net9.0/netstandard2.0 | net9.0 | Nein (Scope-Ausschluss) |
 | `msTools.Backup` | VideoWebPlayer | 1.1.0-RC.4 | PolyForm Noncommercial License 1.0.0 | net10.0 (einziges Asset) | net10.0 (binärkompatibel unter net11.0, siehe Abschnitt 2/9) | Nein (Anwenderentscheidung, eigenes Issue für `2.0.0-RC.1`) |
+| `msTools.Updater` (GitHub-Release, kein NuGet.org-Feed) | VideoWebPlayer | 0.11.0-rc.6 | 1.0.0-rc.1 | MIT | net11.0 (einziges Asset) | net11.0 (exakte Übereinstimmung) | **Ja** (0.x → 1.x; siehe Abschnitt 2 für Bezugsweg und Abhängigkeiten) |
 | `Microsoft.NET.Test.Sdk` | VideoWebPlayer.Tests, tools/MarkdownLinkCheck.Tests | 18.12.0 | MIT | native/net462/net8.0 | net8.0 | Nein |
 | `Microsoft.Playwright` | VideoWebPlayer.Tests | 1.65.1 | MIT | netstandard2.0 (einziges Asset) | netstandard2.0 | Nein |
 | `Moq` | VideoWebPlayer.Tests | 4.21.0 | BSD-3-Clause | net462/net6.0/netstandard2.0/netstandard2.1 | net6.0 | Nein |
 | `xunit.v3` | VideoWebPlayer.Tests, tools/MarkdownLinkCheck.Tests | 3.2.2 | Apache-2.0 | net472/net8.0 | net8.0 | Nein |
 | `xunit.runner.visualstudio` | VideoWebPlayer.Tests, tools/MarkdownLinkCheck.Tests | 3.1.5 | Apache-2.0 | net472/net8.0 | net8.0 | Nein |
 | `coverlet.collector` | VideoWebPlayer.Tests | 10.1.1 | MIT | kein `lib/` (reines VSTest-Datacollector-/MSBuild-Werkzeug über `build/`) | – (kein Laufzeit-Asset) | Nein |
-| `dotnet-reportgenerator-globaltool` (CI-Werkzeug, kein `PackageReference`) | CI (`pr-staging-ci.yml`, `staging-ci.yml`) | 5.6.3 (vorher 5.5.11) | Apache-2.0 | tools/net8.0/tools/net9.0/tools/**net11.0** (natives Asset) | net11.0 | Nein (Patch-Anhebung, kein Major-Wechsel), Lizenz unverändert — siehe `license-check.md` |
+| `dotnet-reportgenerator-globaltool` (CI-Werkzeug, kein `PackageReference`) | CI (`pr-staging-ci.yml`, `staging-ci.yml`) | 5.6.3 (vorher 5.5.11) | Apache-2.0 | tools/net8.0/tools/net9.0/tools/net10.0/tools/**net11.0** (natives Asset; frühere Fassung dieser Tabelle nannte `tools/net10.0` nicht) | net11.0 | **Nein, aber Minor-Anhebung** (5.5.x → 5.6.x; frühere Fassung dieser Zeile nannte das fälschlich „Patch-Anhebung"), Lizenz unverändert — siehe `license-check.md` |
 
 Keines dieser Pakete hat in diesem Schritt eine neue Hauptversion erhalten; alle laufen unter `net11.0` ohne
 Fehler/Warnung (siehe Abschnitt 8). `Microsoft.NET.Test.Sdk`, `xunit.v3` und `xunit.runner.visualstudio`
@@ -97,6 +105,10 @@ treten in zwei Projekten mit identischer Version auf und sind deshalb nur einmal
   Nuspec: Lizenz MIT, `lib/`-Gruppe nur `net11.0`, Abhängigkeiten `Microsoft.Extensions.Configuration.Binder`,
   `Microsoft.Extensions.Http`, `System.Management`, alle auf `11.0.1`.
   Veröffentlichtes Paket-DLL im Publish-Output vorhanden (`msTools.Updater.dll`, win-x64 und linux-x64).
+  **Release-Build fehlerfrei / CI-Skripte geprüft:** im selben `VideoPlayer.sln`-Release-Build wie die
+  Microsoft-Pakete (Abschnitt 1a, Exit 0/139 Warnungen/0 Fehler); keine eigene Versionsnennung von
+  `msTools.Updater` in `.github/workflows/pr-staging-ci.yml`/`staging-ci.yml` (Bezug ausschließlich über
+  `lib/packages`, kein hartkodierter Versions-String in den Workflow-Dateien).
 - **`msTools.Backup`**: **unverändert** bei `1.1.0-RC.4` (`net10.0`, binärkompatibel unter `net11.0`), auf
   ausdrückliche Anwenderentscheidung vom 2026-12-14 (Nachtrag zu `plan.md`, Commit `1862e2a`) — das reale
   .NET-11-Upgrade mit Hauptversionswechsel (`2.0.0-RC.1`) ist einem eigenen Issue vorbehalten. Build und
@@ -112,17 +124,24 @@ Ein echter, frischer Build (`dotnet build VideoPlayer.sln -c Debug --no-restore
 Entfernen von `bin`/`obj`) fand 46 Fehler, die der .NET-11-Blazor-Analyzer neu meldet (nicht Teil der
 139 Warnungen, da `TreatWarningsAsErrors=true` sie zu Fehlern macht):
 
-| Diagnose | Anzahl | Ersatz-API / Muster | Fundstellen |
-|---|---|---|---|
-| `CS0618` | 2 | `EditContext.Validate()` ist veraltet; ersetzt durch `await editContext.ValidateAsync()` | `TVShowDetails.razor:553`, `MovieCollectionDetails.razor:463` |
-| `BL0012` | 3 | Überflüssiger `StateHasChanged()`-Aufruf nach einer Event-Handler-ausgelösten Methode entfernt (Blazor rendert danach ohnehin automatisch neu) | `Security.razor:108`, `MovieCollectionDetails.razor:355`, `TVShowDetails.razor:721` |
-| `BL0013` | 24 | Komponente/ViewModel liest `AuthenticationStateProvider.GetAuthenticationStateAsync()`, ohne `AuthenticationStateChanged` zu abonnieren; behoben durch Abonnement in `OnInitializedAsync()`/`OnInitialized()`, Handler `InvokeAsync(StateHasChanged)`, Abmeldung in `Dispose()`/`DisposeAsync()` | 23 Razor-Dateien (`TVShowDetails`, `MovieCollectionDetails`, `Security`, `NavMenu`, `AdminIndex`, `Backups`, `Devices`, `GenreAdmin`, `ProgramSettings`, `TVSenderAdmin`, `Updates`, `UserManagement`, `MediaSourceAdmin`, `MediaSourceAdminDetails`, `MediaSourceExplorer`, `Home`, `LiveTv`, `PlaylistDetail`, `PlaylistsList`, `ContinueWatchingList`, `FavoritesList`, `SeasonalGenreList`, `UnlockButton`) plus `MediaSourceDetailsViewModel.cs` (kein Component, No-Op-Handler, siehe `handover.md` „Entscheidungen") |
-| `BL0016` | 17 | JS-Interop-Aufruf ohne `try`/`catch`; umschlossen mit `try { … } catch (JSDisconnectedException) { /* Circuit beendet */ }` | `Security.razor`, `LiveTv.razor`, `ContinueWatchingList.razor`, `MediaSourceDetails.razor` (7×), `Actors.razor`, `RecentEntriesList.razor`, `MediaBox.razor`, `VideoPlayer.razor` (4×) |
+| Diagnose | Anzahl | Ersatz-API / Muster | Fundstellen | Quelle (Link oder Leitfaden-Abschnitt) |
+|---|---|---|---|---|
+| `CS0618` | 2 | `EditContext.Validate()` ist veraltet (`[Obsolete("Validate is obsolete. Use ValidateAsync instead.")]`); ersetzt durch `await editContext.ValidateAsync()` | `TVShowDetails.razor:553`, `MovieCollectionDetails.razor:463` | [`EditContext.Validate` API-Referenz](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.components.forms.editcontext.validate) |
+| `BL0012` | 3 | Überflüssiger `StateHasChanged()`-Aufruf nach einer Event-Handler-ausgelösten Methode entfernt (Blazor rendert danach ohnehin automatisch neu) | `Security.razor:108`, `MovieCollectionDetails.razor:355`, `TVShowDetails.razor:721` | [`DiagnosticDescriptors.cs` (`UnnecessaryStateHasChangedCall`)](https://source.dot.net/Microsoft.AspNetCore.Components.Analyzers/DiagnosticDescriptors.cs.html) |
+| `BL0013` | 24 | **Iteration 2 (Commit `b3f4503`) wirkungslos, siehe `handover.md` „Entscheidungen":** Abonnement von `AuthenticationStateChanged` mit einem Handler, der nur `InvokeAsync(StateHasChanged)` aufrief, ohne den Auth-Status neu zu lesen. **Iteration 3 (echter Fix):** Komponente/ViewModel liest den Auth-Status jetzt über `[CascadingParameter] Task<AuthenticationState> AuthenticationStateTask` (nutzt die registrierte `AddCascadingAuthenticationState()`, `ServiceCollectionExtensions.cs:66`) und berechnet auth-abhängige Felder in `OnParametersSetAsync` neu; Komponenten ohne live-abhängiges UI-Feld verloren das Abonnement ersatzlos | 23 Razor-Dateien (`TVShowDetails`, `MovieCollectionDetails`, `Security`, `NavMenu`, `AdminIndex`, `Backups`, `Devices`, `GenreAdmin`, `ProgramSettings`, `TVSenderAdmin`, `Updates`, `UserManagement`, `MediaSourceAdmin`, `MediaSourceAdminDetails`, `MediaSourceExplorer`, `Home`, `LiveTv`, `PlaylistDetail`, `PlaylistsList`, `ContinueWatchingList`, `FavoritesList`, `SeasonalGenreList`, `UnlockButton`) plus `MediaSourceDetailsViewModel.cs` (kein Component, bekommt `IsAuthenticated` jetzt von der konsumierenden Komponente `MediaSourceDetails.razor` gesetzt) | [`AuthenticationStateProviderAnalyzer.cs`](https://source.dot.net/Microsoft.AspNetCore.Components.Analyzers/AuthenticationStateProviderAnalyzer.cs.html) (Diagnose-ID `BL0013` selbst nur in `DiagnosticDescriptors.cs` desselben Analyzers, Ressourcentext nicht öffentlich einsehbar) |
+| `BL0016` | 17 | JS-Interop-Aufruf ohne `try`/`catch`; umschlossen mit `try { … } catch (JSDisconnectedException) { /* Circuit beendet */ }`. **Nachbesserung Iteration 3:** 12 der 13 dadurch entstandenen, fast identischen Blöcke zu `VideoWebPlayer/Extensions/JSRuntimeExtensions.cs` (`InvokeVoidIgnoringDisconnectAsync`/`InvokeIgnoringDisconnectAsync<T>`) konsolidiert; der 13. Block (`VideoPlayer.razor`, vier Aufrufe mit verschachtelten Statusänderungen) blieb unverändert, um das Fehlerpfad-Verhalten nicht zu ändern | `Security.razor`, `LiveTv.razor`, `ContinueWatchingList.razor`, `MediaSourceDetails.razor` (7×), `Actors.razor`, `RecentEntriesList.razor`, `MediaBox.razor`, `VideoPlayer.razor` (4×) | [`DiagnosticDescriptors.cs` (`UnguardedJSInteropCall`)](https://source.dot.net/Microsoft.AspNetCore.Components.Analyzers/DiagnosticDescriptors.cs.html) |
 
 Alle 46 Fundstellen behoben, ohne eine neue `WarningsNotAsErrors`-Ausnahme hinzuzufügen. Derselbe frische
 Build läuft danach mit Exit 0, 0 Fehlern, 139 Warnungen (unverändert gegenüber dem Ausgangszustand) — siehe
 Abschnitt 8. Keine der angehobenen Microsoft-Bibliotheken führt darüber hinaus einen Breaking Change in den
-hier verwendeten APIs.
+hier verwendeten APIs. Am Rande entdeckt (Nachbesserung Iteration 3, nicht behoben, kein Scope dieses
+Schritts): `VideoWebPlayer/Components/Shared/Media/VideoPlayer.razor` deklariert `DisposeAsync()`, ohne
+`@implements IAsyncDisposable` — Blazor ruft das deshalb nie automatisch auf. Ein dafür passender Analyzer
+(`BL0018`, `ComponentHasDisposeAsyncWithoutIAsyncDisposable`) existiert laut
+[`DiagnosticDescriptors.cs`](https://source.dot.net/Microsoft.AspNetCore.Components.Analyzers/DiagnosticDescriptors.cs.html),
+feuert hier aber nachweislich nicht (eigener Build-Test ohne die Fehlerliste bestätigt keine `BL0018`-Meldung) —
+vermutlich eine engere Analyzer-Bedingung als der bloße Namensabgleich. Separates Issue empfohlen, siehe
+`handover.md`.
 
 ## 4. Modellvergleich (EF Core)
 
@@ -221,18 +240,85 @@ Agent nachprüfen konnte.
   Iteration (vor den Paketfestlegungen aus Abschnitt 1b/5, nur mit den Gate-3-Codekorrekturen aus
   Abschnitt 3) war vollständig grün: 3009 bestanden, 2 übersprungen, 0 Fehlschläge, 3011 gesamt, Dauer
   7 min 3 s — belegt, dass die Gate-3-Korrekturen für sich genommen keine Regression verursachen.
-- `tools/MarkdownLinkCheck.Tests` (6/6 bestanden, aus dem regulären Lauf oben enthalten) und
-  `tools/SecretScan`: `dotnet build tools/SecretScan/SecretScan.csproj -c Debug` → Exit 0 (reines Build-Tool
-  ohne eigenes Testprojekt). Linkprüfer `tools/MarkdownLinkCheck`: `dotnet run --project
-  tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj -c Debug -- .` → „Markdown link check passed (266 files,
-  310 local links)." (nach Behebung der 16 toten Links aus Abschnitt „Dokumentation" in `handover.md`).
-- **Abdeckungsbericht, Publish (win-x64/linux-x64):** in dieser Iteration **nicht erneut ausgeführt** (teuer,
+- `tools/MarkdownLinkCheck.Tests` (6/6 bestanden, **aus dem regulären Lauf oben enthalten** — diese Aussage
+  war in Iteration 2 falsch: `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj` läuft nur gegen
+  dieses eine Testprojekt und schließt `tools/MarkdownLinkCheck.Tests` nicht mit ein, siehe die eigenständige
+  Ausführung unter „Nachbesserung Iteration 3" unten) und `tools/SecretScan`: `dotnet build
+  tools/SecretScan/SecretScan.csproj -c Debug` → Exit 0 (reines Build-Tool ohne eigenes Testprojekt) — **der
+  Scanner selbst wurde in Iteration 2 nicht aufgerufen**, siehe ebenfalls unten. Linkprüfer
+  `tools/MarkdownLinkCheck`: `dotnet run --project tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj -c Debug
+  -- .` → „Markdown link check passed (266 files, 310 local links)." (nach Behebung der 16 toten Links aus
+  Abschnitt „Dokumentation" in `handover.md`). **Die Zeile `-- .` war keine gültige Verwendung des einzigen
+  vom Tool geparsten Arguments `--root <Pfad>` (siehe `tools/MarkdownLinkCheck/Program.cs`); sie funktionierte
+  nur zufällig, weil das Tool ohne erkanntes `--root` auf das aktuelle Arbeitsverzeichnis zurückfällt — siehe
+  die korrigierte Form unten.**
+- **Abdeckungsbericht, Publish (win-x64/linux-x64):** in Iteration 2 **nicht erneut ausgeführt** (teuer,
   nicht Teil der zehn gemeldeten Punkte, kein Hinweis auf eine Regression). Die zuletzt im Rahmen von
   Iteration 1 dokumentierten Werte (ReportGenerator 5.6.3 natives `net11.0`-Asset, 94,3 % Zeilenabdeckung;
   beide Publish-RIDs mit `Microsoft.NETCore.App`/`Microsoft.AspNetCore.App` `11.0.1`) sind durch diese
   Iteration nicht berührt worden (keine Änderung an Projektstruktur, `Program.cs`, Zielframework oder den
   für Publish relevanten Einstellungen) und daher unverändert plausibel, aber in dieser Fassung bewusst
-  **nicht** erneut als frischer Lauf behauptet.
+  **nicht** erneut als frischer Lauf behauptet. **In Iteration 3 ebenfalls nicht erneut ausgeführt** (Coverage
+  und Publish sind durch die BL0013-/BL0016-Korrekturen und die `IdentityModelVersion`-Eigenschaft nicht
+  berührt; aus Zeitgründen in der letzten erlaubten Nachbesserungsrunde zurückgestellt — ehrlich offen
+  ausgewiesen, nicht als erledigt behauptet).
+
+### Nachbesserung Iteration 3 (echte Neuläufe, 2026-12-14)
+
+Alle folgenden Befehle liefen erneut aus dem Repository-Wurzelverzeichnis, nach den BL0013-/BL0016-
+Korrekturen (siehe Abschnitte 3 und 10) und der `IdentityModelVersion`-Eigenschaft (Abschnitt 1a/10):
+
+- **Build Debug (fresh nach `dotnet clean VideoPlayer.sln -c Debug` + `dotnet restore VideoPlayer.sln`,
+  beide Exit 0):** Gate 3 (`dotnet build VideoPlayer.sln -c Debug --no-restore
+  -p:TreatWarningsAsErrors=true` mit der unveränderten `WarningsNotAsErrors`-Liste) → **Exit 0, 0 Fehler,
+  139 Warnungen** (identisch zum Ausgangswert und zu Iteration 2 — die 7 durch den echten BL0013-Fix neu
+  aufgedeckten On-Demand-Aufrufe in `NavMenu.razor`, `SeasonalGenreList.razor`, `FavoritesList.razor`,
+  `ContinueWatchingList.razor`, `PlaylistsList.razor`, `MediaSourceAdmin.razor` und
+  `MediaSourceAdminDetails.razor` wurden auf `AuthenticationStateTask` umgestellt, bevor dieser Nachweis
+  entstand, siehe `handover.md`).
+- **Build Release:** `dotnet build VideoPlayer.sln -c Release --no-restore` → Exit 0, 139 Warnungen,
+  0 Fehler.
+- **Format-Prüfung:** `dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error` →
+  Exit 0, keine Abweichungen.
+- **EF-Core-Migrationsliste/Pending-Model-Changes:** `dotnet ef migrations list` (im Verzeichnis
+  `VideoWebPlayer`) → 87 Migrationen, letzte weiterhin `20261108204836_AddSetupTvSenderOnAir`; `dotnet ef
+  migrations has-pending-model-changes` → „No changes have been made to the model since the last
+  migration." Keine neue Migration durch diese Nachbesserungsrunde nötig.
+- **Transitive Sicherheitsprüfung:** `dotnet list VideoPlayer.sln package --vulnerable
+  --include-transitive` → Exit 0, für alle sechs Projekte (`VideoWebPlayer`, `VideoWebPlayer.Client`,
+  `VideoWebPlayer.Tests`, `MarkdownLinkCheck`, `MarkdownLinkCheck.Tests`, `SecretScan`) „has no vulnerable
+  packages given the current sources."
+- **Linkprüfer, korrigierter Aufruf mit dem tatsächlich einzigen unterstützten Argument:** `dotnet run
+  --project tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj -c Debug -- --root .` → „Markdown link check
+  passed (270 files, 310 local links)." (4 Dateien mehr als in Iteration 2, durch die in dieser Runde neu
+  hinzugekommenen Doku-Abschnitte).
+- **`tools/MarkdownLinkCheck.Tests`, als eigener, von der Hauptsuite unabhängiger Lauf (nicht „aus dem
+  regulären Lauf oben enthalten", siehe Korrektur oben):** `dotnet test
+  tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Debug` → **Passed! 6/6, 0 fehlgeschlagen,
+  486 ms.**
+- **Secret-Scanner, tatsächlicher Lauf (in Iteration 2 nur gebaut, nie ausgeführt):** `dotnet run --project
+  tools/SecretScan/SecretScan.csproj -c Debug -- --root .` → „Secret scan passed." (Exit 0, keine Treffer in
+  Remotes oder gestageten Dateien).
+- **Volle, ungefilterte Debug-Testsuite** (`dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj
+  -c Debug --no-restore`, 3011 Tests gesamt): **3007 bestanden, 2 übersprungen, 2 Fehlschläge, Dauer 7 min.**
+  Fehlschläge: `TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume` (Timeout beim Warten auf
+  `#live-tv-video`) und `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` —
+  dieselben zwei von drei schon in Iteration 2 unter `inventory/tests.md` „Bekannt instabile Tests"
+  dokumentierten E2E-Tests; `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest` war in diesem Lauf
+  nicht betroffen. Einzeln mit eigenem Filter **je dreimal** wiederholt (nicht nur einmal gemeinsam):
+  - `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`: 3/3 bestanden (9 s, 9 s, 8 s).
+  - `Admin_TogglesBackOnAir_StreamAndPlayerResume`: 3/3 bestanden (9 s, 9 s, 9 s).
+  - `PlaylistSkipLockedEntriesE2ETest`: 1/3 regulär bestanden, 2/3 mit „Test Run Aborted" ohne
+    Testergebnis abgebrochen — Ursache war eine gleichzeitig im selben Repository laufende, parallele
+    `dotnet build`/`dotnet clean`-Invocation dieser Nachbesserungsrunde (Datei-Sperrkonflikt auf die
+    Test-Assembly), kein Testfehlschlag. Nach Abschluss der parallelen Builds sauber wiederholt: 3/3
+    bestanden (13 s, 23 s, 23 s).
+  - `BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` (einmaliger Ausfall bereits in
+    Iteration 2 als „beobachten" vermerkt, siehe `handover.md`): 3/3 bestanden (8 s, 9 s, 8 s).
+  Ehrlicher Befund: Last-/Timing-Effekt der beiden `TvSenderOnAirE2ETests` bei voller Parallelität des
+  3011-Test-Volllaufs, keine Regression durch die BL0013-/BL0016-Korrekturen oder die
+  `IdentityModelVersion`-Eigenschaft dieser Runde — in Isolation jeweils reproduzierbar stabil. Nicht
+  deaktiviert, nicht abgeschwächt.
 
 ## 9. msTools-Kompatibilitätsnachweis
 

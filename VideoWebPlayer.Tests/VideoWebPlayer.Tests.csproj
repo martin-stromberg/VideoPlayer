@@ -14,11 +14,14 @@
          auf die einheitliche Microsoft-Paketlinie 11.0.1 an; GHSA-rqwp-67g9-2w53 betrifft nur 10.0.0-10.0.15,
          nicht 11.0.0 - diese Festlegung dient nur der Versionskonsistenz, nicht einer Sicherheitsluecke. -->
     <PackageReference Include="Microsoft.Extensions.Validation" Version="11.0.1" />
-    <!-- Dieselbe Versionskonsistenz wie bei Microsoft.Extensions.Validation oben: bunit 2.15.2 zieht ueber
-         Microsoft.AspNetCore.Components.Forms/Web 11.0.0 die folgenden elf Pakete transitiv ebenfalls auf
-         11.0.0, waehrend der Rest der Anwendung durchgehend auf 11.0.1 steht. Keine der vier Advisories aus
-         Schritt 1 nennt eines dieser elf Pakete auf 11.0.0; die Festlegung dient ausschliesslich dazu, im
-         gesamten Projekt (inkl. Testprojekt) keine Microsoft-Paketversion unterhalb 11.0.1 zu fuehren. -->
+    <!-- Dieselbe Versionskonsistenz wie bei Microsoft.Extensions.Validation oben: bunit 2.15.2 zieht direkt
+         bzw. ueber seine Abhaengigkeiten (u. a. Microsoft.AspNetCore.Components.Forms/Web) die folgenden elf
+         Pakete transitiv ebenfalls auf 11.0.0, waehrend der Rest der Anwendung durchgehend auf 11.0.1 steht.
+         Keine der bei der .NET-11-Migration geprueften Advisories (GHSA-47j5-f64q-w7xc, GHSA-jhxf-6qff-p2jg,
+         GHSA-fq9x-gv3c-8fxr, GHSA-rqwp-67g9-2w53) nennt eines dieser elf Pakete auf 11.0.0; die Festlegung
+         dient ausschliesslich dazu, im gesamten Projekt (inkl. Testprojekt) keine Microsoft-Paketversion
+         unterhalb 11.0.1 zu fuehren. Entfernen, sobald bunit selbst fuer diese Pakete >= 11.0.1 verlangt
+         (dann loest NuGet ohne diese Festlegung bereits >= 11.0.1 auf). -->
     <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="11.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Components" Version="11.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" Version="11.0.1" />

@@ -553,9 +553,9 @@ gekürzt (NU1510) und deshalb entfernt statt unterdrückt (Designentscheidung au
 
 | Projekt | Paket-ID | alte Version | NU1510-Meldung | liefert jetzt |
 |---|---|---|---|---|
-| `VideoWebPlayer.Client` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Logging.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
-| `VideoWebPlayer.Tests` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | dieselbe Meldung | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
-| `VideoWebPlayer.Client` | `Microsoft.Extensions.Configuration.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Configuration.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Logging.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Tests` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | dieselbe Meldung | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Configuration.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Configuration.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
 
 Rohbeleg: `dotnet restore` nach der ersten Versionsanhebung (vor Entfernung) schlug mit genau diesen drei
 NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln` ohne `NU`-Warnungen.
@@ -577,8 +577,10 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   bestätigt „Plan vollständig" (mit nicht blockierenden Hinweisen, siehe „Offen").
 - Anwenderentscheidung zu den offenen Punkten und Scope-Ausschlüssen aus `plan.md` eingeholt und
   dokumentiert (2026-12-14): Beide ursprünglich offenen Punkte gemäß Empfehlung aufgelöst
-  (`msTools.Updater` → `1.0.0-rc.1`, `msTools.Backup` → `2.0.0-RC.1`, jeweils mit Lizenz-/Verhaltens-
-  Dokumentation), alle acht Scope-Ausschlüsse stehen auf Status „bestätigt (Anwender, 2026-12-14)".
+  (`msTools.Updater` → `1.0.0-rc.1` mit Lizenz-/Verhaltens-Dokumentation; `msTools.Backup` zunächst gemäß
+  Empfehlung auf `2.0.0-RC.1` vorgesehen, dann durch die unten beschriebene Mid-Task-Planänderung auf
+  unverändert `1.1.0-RC.4` revidiert), alle acht Scope-Ausschlüsse stehen auf Status „bestätigt (Anwender,
+  2026-12-14)".
 - Planungscommit `fc0392e` erstellt (Lifecycle-Schritt 5c).
 - **Mid-Task-Planänderung (2026-12-14):** Eine parallel laufende Agenten-Session hat `plan.md` noch während
   der Implementierung live editiert: `msTools.Backup` bleibt in diesem Schritt bei `1.1.0-RC.4`
@@ -609,6 +611,16 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Roll-Forward über die Hauptversion, 94,3 % Zeilenabdeckung), Publish `win-x64`/`linux-x64` self-contained
   (Runtime `11.0.1` in `runtimeconfig.json`/`deps.json`, native Assets, msTools-DLLs vorhanden, kein
   Hot-Reload-Artefakt).
+  **Korrektur (Iteration 2, Prüfbefund):** Die obige Aussage „statische Prüfung (Gate 3) … Exit 0, 0
+  Warnungen" war ein Leerlauf-Artefakt eines inkrementellen Builds, kein echter Nachweis. Ein echter, frischer
+  Lauf (`dotnet clean`, vollständiges Entfernen von `bin`/`obj`, `dotnet restore`, dann `dotnet build
+  VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` mit der unveränderten
+  `WarningsNotAsErrors`-Liste) fand 46 echte Fehler: `CS0618` ×2 (`EditContext.Validate()` veraltet, siehe
+  Designentscheidung unten), `BL0012` ×3 (überflüssiges `StateHasChanged()` nach Event-Handlern), `BL0013`
+  ×24 (`GetAuthenticationStateAsync()` ohne Abonnement von `AuthenticationStateChanged`, 23 Razor-Dateien plus
+  `MediaSourceDetailsViewModel.cs`), `BL0016` ×17 (JS-Interop-Aufrufe ohne `try`/`catch`). Alle 46 behoben,
+  ohne neue `WarningsNotAsErrors`-Ausnahme; derselbe frische Build läuft danach mit 0 Fehlern und den
+  erwarteten 139 Warnungen (unverändert gegenüber dem Ausgangszustand, siehe `inventory/pakete.md:138`).
 - EF-Core-Modellvergleich (`dotnet ef migrations has-pending-model-changes`, Werkzeug auf `11.0.1`
   angehoben): keine ausstehende Änderung → keine Migration, kein Backup-Tabellen-/Spalten-Eintrag, kein
   Regressionstest nötig.
@@ -642,6 +654,18 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
   Scope-Ausschlüssen, dokumentiert direkt in `plan.md` (Abschnitte „Offene Punkte" und
   „Scope-Ausschlüsse"), plus die Mid-Task-Revision zu `msTools.Backup`.
+- **BL0013-Fix als verhaltensneutral eingestuft (Iteration 2):** Der Standard-Fix (Komponente/ViewModel
+  abonniert `AuthenticationStateChanged`, löst `InvokeAsync(StateHasChanged)` aus, meldet in `Dispose()` ab)
+  ändert in dieser Anwendung kein fachliches Verhalten: Login/Logout laufen ausschließlich über klassisches
+  POST+Redirect (`<form action="Account/Logout" method="post">`), nicht über SignalR-interaktive
+  Anmeldung, und es existiert keine `CascadingAuthenticationState`/`AddCascadingAuthenticationState()`-
+  Einrichtung in `Program.cs`/`App.razor`/`Routes.razor` (geprüft per Grep). Ein Auth-Statuswechsel geht in
+  dieser App also immer mit einem vollständigen Seitenneuaufbau einher, der alle Komponenteninstanzen neu
+  erzeugt — das Abonnement greift damit faktisch nie zur Laufzeit eines bestehenden Circuits. Für
+  `MediaSourceDetailsViewModel.cs` (kein Component, sondern ein scoped ViewModel ohne Zugriff auf die
+  konsumierende Komponente) wurde deshalb bewusst ein No-Op-Handler gewählt (abonnieren/abmelden ohne
+  Seiteneffekt); den nächsten tatsächlich frischen Authentifizierungsstatus liest ohnehin der nächste
+  `InitializeAsync()`-Aufruf ein. Keine Abweichung vom fachlichen Verhalten, daher keine Rückfrage nötig.
 - Der Bearbeiter-Eintrag für Schritt 2 „aktiv" wurde wie im Plan vorgesehen über einen temporären
   Worktree auf dem Projekt-Branch committet (nicht direkt auf dem Schritt-Branch, abweichend von der in
   Schritt 1 geübten Praxis) und anschließend in den Schritt-Branch gemergt (Merge-Commit `6e8b676`). Beim
@@ -664,21 +688,24 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   korrigiert (Commit `f46531c` auf dem Projekt-Branch, dort gemergt). Bestand nachweislich bereits vor
   diesem Lauf (per `git stash` gegen den unveränderten Commit `c0378e2` verifiziert), blockierte aber jeden
   Commit über die Projekt-Branch-Worktree unabhängig vom eigentlichen Auftrag.
-- **Beobachtung, nicht Teil dieses Auftrags:** Im Arbeitsverzeichnis fehlen 261 bereits committete, mit
-  diesem Projekt nicht verwandte Dateien aus abgeschlossenen anderen Projekten (`docs/projects/saisonlisten*`,
-  `docs/projects/task/issue-111-...-automatisierter-tvsender/*`, zugehörige `docs/features/task-issue-111-...`-
-  Ordner) physisch auf der Festplatte, obwohl Git sie weiterhin als getrackt führt (unstaged „D" in
-  `git status`, nicht über `git rm`). Laut Rücksprache mit dem Anwender ist das eine vorbestehende,
-  rund vier Monate alte Inkonsistenz (vermutlich ein früherer `rm -r` statt `git rm -r` bei einem anderen
-  Projektabschluss), ohne Bezug zu diesem Schritt. Bewusst nicht angefasst (nicht wiederhergestellt, nicht
-  committet); der Anwender bereinigt das separat in einem eigenen Commit. Jeder künftige Bearbeiter dieses
-  Schritts sollte beim Stagen für den Abschlusscommit weiterhin gezielt einzelne Dateien/Verzeichnisse
-  dieses Features angeben (nicht `git add -A`/`git add .`), damit diese fremden Löschungen nicht versehentlich
-  mitcommittet werden. Hinweis aus eigener Erfahrung: `git add <verzeichnis>/` mit nur den eigenen Pfaden hat
-  in diesem Lauf einmalig unerwartet alle 261 fremden Löschungen mitgestaged (Ursache nicht abschließend
-  geklärt, evtl. ein Index-Refresh-Nebeneffekt) — vor jedem Commit sicherheitshalber `git diff --cached
-  --name-only` gegen die erwartete Dateiliste prüfen, notfalls `git reset` und mit expliziter, vollständiger
-  Dateiliste (nicht nur Verzeichnispfad) erneut stagen.
+- **Commit `23806fb` („chore: verwaiste Feature-Ordner abgeschlossener Projekte aus Git entfernt"), nicht Teil
+  dieses Auftrags:** 261 Dateien (43.236 Zeilen) aus abgeschlossenen, mit diesem Projekt nicht verwandten
+  Projekten (`docs/projects/saisonlisten*`, `docs/projects/task/issue-111-...-automatisierter-tvsender/*`,
+  zugehörige `docs/features/task-issue-111-...`-Ordner) waren bei früheren Projektabschlüssen bereits auf der
+  Festplatte entfernt worden (vermutlich ein früherer `rm -r` statt `git rm -r`), blieben aber bis dahin im
+  Git-Index als getrackt stehen (unstaged „D" in `git status`). Commit `23806fb` gleicht den Git-Stand an die
+  Festplatte an und entfernt diese 261 Dateien aus Git. Der Commit liegt auf diesem Schritt-Branch (`git
+  branch --contains 23806fb` zeigt ihn) und ist **nicht** Teil des Auftrags dieses Schritts — er behebt eine
+  rund vier Monate alte, vorbestehende Inkonsistenz ohne Bezug zu TFM/Paketen. Beim Merge dieses
+  Schritt-Branches auf den Projekt-Branch kommen diese Löschungen deshalb absichtlich mit; das ist erwartet
+  und in Ordnung, keine versehentliche Nebenwirkung. Jeder künftige Bearbeiter sollte beim Stagen für eigene
+  Commits weiterhin gezielt einzelne Dateien/Verzeichnisse dieses Features angeben (nicht `git add -A`/
+  `git add .`), um nicht versehentlich weitere fremde Änderungen mitzucommitten. Hinweis aus eigener
+  Erfahrung: `git add <verzeichnis>/` mit nur den eigenen Pfaden hat in einem früheren Lauf einmalig
+  unerwartet alle 261 fremden Löschungen mitgestaged (Ursache nicht abschließend geklärt, evtl. ein
+  Index-Refresh-Nebeneffekt) — vor jedem Commit sicherheitshalber `git diff --cached --name-only` gegen die
+  erwartete Dateiliste prüfen, notfalls `git reset` und mit expliziter, vollständiger Dateiliste (nicht nur
+  Verzeichnispfad) erneut stagen.
 
 **Tests**
 - **Reguläre Lane (Release, ohne E2E/OsInterface-Filter), frisches `--results-directory`:** 2578/2578

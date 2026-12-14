@@ -23,7 +23,7 @@ Verzeichnis: `VideoWebPlayer/Migrations/`
 Befehl: `dotnet ef migrations has-pending-model-changes` im Verzeichnis `VideoWebPlayer` (dotnet-ef 11.0.0, global installiert).
 
 Ergebnis: `No changes have been made to the model since the last migration.` Exit 0.
-Protokoll: [test-results/ef-pending-model-changes.log](test-results/ef-pending-model-changes.log).
+Protokoll: `test-results/ef-pending-model-changes.log` (lokale Rohausgabe, durch `*.log` in `.gitignore` nicht versioniert, daher kein Link).
 
 Konsequenz für die Anforderung: Ohne Modelländerung durch die Paketanhebung ist keine neue Migration und kein neuer Eintrag in `VideoWebPlayerBackupData` nötig. Ob die Anhebung von EF Core 11 das Modell verändert (z. B. Standardwerte, Konventionen), zeigt erst der erneute Lauf nach der Umstellung.
 

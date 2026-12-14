@@ -137,6 +137,6 @@ Nicht vorhanden. Versionen stehen direkt in den `.csproj`-Dateien.
 | Debug, `-p:TreatWarningsAsErrors=true` (CI-Static-Check) | Exit 0 | 0 | 0 |
 | Release, ohne Zusatzoption | Exit 0 | 139 | 0 |
 
-Warnungen Release nach Code: `CS8602` (108), `CS8604` (48), `CS0436` (38), `CS8618` (32), `BL0008` (24), `CS8601` (18), `CS8620` (4), `CS8603` (4), `CS0414` (2). Die Protokolle liegen unter [test-results/build-release.log](test-results/build-release.log) und [test-results/build-debug.log](test-results/build-debug.log).
+Warnungen Release nach Code: `CS8602` (108), `CS8604` (48), `CS0436` (38), `CS8618` (32), `BL0008` (24), `CS8601` (18), `CS8620` (4), `CS8603` (4), `CS0414` (2). Die Protokolle liegen unter `test-results/build-release.log` und `test-results/build-debug.log` (lokale Rohausgaben, durch `*.log` in `.gitignore` nicht versioniert, daher keine Links).
 
 Im Release-Build gibt es keine Veraltungswarnungen (`CS0618`/`CS0619`) und keine `CA`-Analysatorwarnungen (0 Treffer). Die Anforderung verlangt nach Umstellung auf `net11.0` die Prüfung auf solche Warnungen erneut.

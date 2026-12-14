@@ -19,22 +19,24 @@
 
 Alle Läufe mit `dotnet` aus dem Repository-Wurzelverzeichnis `D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51`. Vorher: `dotnet restore VideoPlayer.sln` (Exit 0) und Build.
 
+Pfade der Form `test-results/*.log` in der folgenden Tabelle sind reine Pfadangaben, keine Links: `*.log` ist in `.gitignore` ausgeschlossen, die Dateien sind in keinem Checkout vorhanden. Nur `.trx`- und `.txt`-Dateien unter `test-results/` sind committet und entsprechend verlinkt.
+
 | Lauf | Befehl inkl. Filter | Arbeitsverzeichnis | Exit-Code | Erfolgreich | Fehlgeschlagen | Übersprungen | Nachweis |
 |------|--------------------|--------------------|-----------|-------------|----------------|--------------|----------|
-| Build Debug (CI-Static-Check) | `dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` | Wurzel | 0 | – | – | – | [build-debug.log](test-results/build-debug.log) (0 Warnungen, 0 Fehler) |
-| Build Release | `dotnet build VideoPlayer.sln -c Release --no-restore` | Wurzel | 0 | – | – | – | [build-release.log](test-results/build-release.log) (139 Warnungen, 0 Fehler) |
-| Regulär (CI-Lane mit Abdeckung) | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category!=E2E&Category!=OsInterface" --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results-regular.trx"` | Wurzel | 0 | 2578 | 0 | 0 | [test-regular.log](test-results/test-regular.log), [test-results-regular.trx](test-results/test-results-regular.trx); Abdeckung 94,39 % (Cobertura-Datei im Projektordner `VideoWebPlayer.Tests/TestResults/…/coverage.cobertura.xml`, nicht kopiert) |
-| OS-Schnittstelle / Oberflächentests (Category=OsInterface) | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=OsInterface" --logger "trx;LogFileName=test-results-os-interface.trx"` | Wurzel | 0 | 431 | 0 | 2 | [test-os-interface.log](test-results/test-os-interface.log), [test-results-os-interface.trx](test-results/test-results-os-interface.trx) |
-| Category=E2E ohne OsInterface | `dotnet test … --no-build -c Release --filter "Category=E2E&Category!=OsInterface"` | Wurzel | 0 | 0 (keine Tests gefunden) | 0 | 0 | [test-e2e-only.log](test-results/test-e2e-only.log). Die Meldung „Kein Test entspricht dem angegebenen Testfallfilter“ bedeutet: alle E2E-Tests sind zugleich `OsInterface`. |
-| Instabile Tests, Wiederholung 1 | `dotnet test … --no-build -c Release --filter "FullyQualifiedName~Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage\|FullyQualifiedName~LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail\|FullyQualifiedName~Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay"` | Wurzel | 0 | 3 | 0 | 0 | [test-flaky-run1.log](test-results/test-flaky-run1.log) |
-| Instabile Tests, Wiederholung 2 | gleicher Filter | Wurzel | 0 | 3 | 0 | 0 | [test-flaky-run2.log](test-results/test-flaky-run2.log) |
-| Instabile Tests, Wiederholung 3 | gleicher Filter | Wurzel | 0 | 3 | 0 | 0 | [test-flaky-run3.log](test-results/test-flaky-run3.log) |
-| Linkprüfer-Tests | `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Debug --logger "trx;LogFileName=test-results-markdownlinkcheck.trx"` | Wurzel | 0 | 6 | 0 | 0 | [test-markdownlinkcheck.log](test-results/test-markdownlinkcheck.log) |
-| SecretScan Build | `dotnet build tools/SecretScan/SecretScan.csproj -c Debug` | Wurzel | 0 | – | – | – | [build-secretscan.log](test-results/build-secretscan.log); kein Testlauf, da kein Testprojekt |
-| Format-Prüfung | `dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error` | Wurzel | 0 | – | – | – | [format-check.log](test-results/format-check.log) |
+| Build Debug (CI-Static-Check) | `dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` | Wurzel | 0 | – | – | – | `test-results/build-debug.log` (0 Warnungen, 0 Fehler) |
+| Build Release | `dotnet build VideoPlayer.sln -c Release --no-restore` | Wurzel | 0 | – | – | – | `test-results/build-release.log` (139 Warnungen, 0 Fehler) |
+| Regulär (CI-Lane mit Abdeckung) | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category!=E2E&Category!=OsInterface" --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results-regular.trx"` | Wurzel | 0 | 2578 | 0 | 0 | `test-results/test-regular.log`, [test-results-regular.trx](test-results/test-results-regular.trx); Abdeckung 94,39 % (Cobertura-Datei im Projektordner `VideoWebPlayer.Tests/TestResults/…/coverage.cobertura.xml`, nicht kopiert) |
+| OS-Schnittstelle / Oberflächentests (Category=OsInterface) | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=OsInterface" --logger "trx;LogFileName=test-results-os-interface.trx"` | Wurzel | 0 | 431 | 0 | 2 | `test-results/test-os-interface.log`, [test-results-os-interface.trx](test-results/test-results-os-interface.trx) |
+| Category=E2E ohne OsInterface | `dotnet test … --no-build -c Release --filter "Category=E2E&Category!=OsInterface"` | Wurzel | 0 | 0 (keine Tests gefunden) | 0 | 0 | `test-results/test-e2e-only.log`. Die Meldung „Kein Test entspricht dem angegebenen Testfallfilter“ bedeutet: alle E2E-Tests sind zugleich `OsInterface`. |
+| Instabile Tests, Wiederholung 1 | `dotnet test … --no-build -c Release --filter "FullyQualifiedName~Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage\|FullyQualifiedName~LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail\|FullyQualifiedName~Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay"` | Wurzel | 0 | 3 | 0 | 0 | `test-results/test-flaky-run1.log` |
+| Instabile Tests, Wiederholung 2 | gleicher Filter | Wurzel | 0 | 3 | 0 | 0 | `test-results/test-flaky-run2.log` |
+| Instabile Tests, Wiederholung 3 | gleicher Filter | Wurzel | 0 | 3 | 0 | 0 | `test-results/test-flaky-run3.log` |
+| Linkprüfer-Tests | `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Debug --logger "trx;LogFileName=test-results-markdownlinkcheck.trx"` | Wurzel | 0 | 6 | 0 | 0 | `test-results/test-markdownlinkcheck.log` |
+| SecretScan Build | `dotnet build tools/SecretScan/SecretScan.csproj -c Debug` | Wurzel | 0 | – | – | – | `test-results/build-secretscan.log`; kein Testlauf, da kein Testprojekt |
+| Format-Prüfung | `dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error` | Wurzel | 0 | – | – | – | `test-results/format-check.log` |
 | Sicherheitsprüfung | `dotnet list VideoPlayer.sln package --vulnerable --include-transitive` | Wurzel | 0 | – | – | – | [vulnerable-packages.txt](test-results/vulnerable-packages.txt): keine anfälligen Pakete |
 | Veraltungsprüfung | `dotnet list VideoPlayer.sln package --outdated` | Wurzel | 0 | – | – | – | [outdated-packages.txt](test-results/outdated-packages.txt) |
-| Modellvergleich EF Core | `dotnet ef migrations has-pending-model-changes` | `VideoWebPlayer` | 0 | – | – | – | [ef-pending-model-changes.log](test-results/ef-pending-model-changes.log): keine Änderungen |
+| Modellvergleich EF Core | `dotnet ef migrations has-pending-model-changes` | `VideoWebPlayer` | 0 | – | – | – | `test-results/ef-pending-model-changes.log`: keine Änderungen |
 
 Gesamtzahl je Lauf: Regulär 2.578 + OS-Schnittstelle 433 = 3.011 Tests in `VideoWebPlayer.Tests`. Die Lanes sind disjunkt (Filter), ein Test aus beiden Lanes ist nicht möglich.
 
@@ -85,7 +87,7 @@ Die Flaky-Konvention (`FlakyConventionTests`) verlangt, dass `[Flaky]` nur zusam
 - `VideoWebPlayer.Tests/Infrastructure/Testing/FlakyConventionTests.cs` — `FlakyMarkedTests_AlwaysCarryOsInterface` und weitere Prüfungen der Lane-Matrix.
 
 ### Linkprüfer (`tools/MarkdownLinkCheck.Tests`)
-- 6 Tests, alle grün (Testnamen in [test-results/test-markdownlinkcheck.log](test-results/test-markdownlinkcheck.log)).
+- 6 Tests, alle grün (Testnamen in `test-results/test-markdownlinkcheck.log`).
 
 ## Hilfsmethoden und Hilfsklassen
 

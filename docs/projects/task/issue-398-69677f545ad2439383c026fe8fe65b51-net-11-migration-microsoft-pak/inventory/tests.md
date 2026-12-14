@@ -17,10 +17,10 @@
 
 | Lauf | Befehl inkl. Filter | Arbeitsverzeichnis | Exit-Code | Ergebnis | Nachweis |
 |---|---|---|---|---|---|
-| Restore | `dotnet restore VideoPlayer.sln` | Repo-Wurzel | 0 | Erfolgreich, 7 NU1902/NU1903-Warnungen (Sicherheitshinweise, siehe unten) | [restore-baseline.log](test-results/restore-baseline.log) |
-| Debug, wörtlich wie im Auftrag | `dotnet build VideoPlayer.sln -c Debug -p:TreatWarningsAsErrors=true` | Repo-Wurzel | 1 | Fehlgeschlagen: NU1902/NU1903 als Fehler (Restore-Phase, Projekte `VideoWebPlayer`, `VideoWebPlayer.Tests`) | [build-debug-baseline.log](test-results/build-debug-baseline.log) |
-| Debug, CI-äquivalent | `dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true "-p:WarningsNotAsErrors=NU1903;CS8601;CS8602;CS8603;CS8604;CS8618;CS8620;CS8629;CS0436;CS0414;BL0008"` (Semikolons als `%3B` kodiert, wie in CI) | Repo-Wurzel | 0 | Erfolgreich, 0 Fehler, 7 Warnungen | [build-debug-ci-equivalent-baseline.log](test-results/build-debug-ci-equivalent-baseline.log) |
-| Release | `dotnet build VideoPlayer.sln -c Release --no-restore` | Repo-Wurzel | 0 | Erfolgreich, 0 Fehler, 146 Warnungen | [build-release-baseline.log](test-results/build-release-baseline.log) |
+| Restore | `dotnet restore VideoPlayer.sln` | Repo-Wurzel | 0 | Erfolgreich, 7 NU1902/NU1903-Warnungen (Sicherheitshinweise, siehe unten) | `restore-baseline.log` (Rohprotokoll nicht dauerhaft aufbewahrt) |
+| Debug, wörtlich wie im Auftrag | `dotnet build VideoPlayer.sln -c Debug -p:TreatWarningsAsErrors=true` | Repo-Wurzel | 1 | Fehlgeschlagen: NU1902/NU1903 als Fehler (Restore-Phase, Projekte `VideoWebPlayer`, `VideoWebPlayer.Tests`) | `build-debug-baseline.log` (Rohprotokoll nicht dauerhaft aufbewahrt) |
+| Debug, CI-äquivalent | `dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true "-p:WarningsNotAsErrors=NU1903;CS8601;CS8602;CS8603;CS8604;CS8618;CS8620;CS8629;CS0436;CS0414;BL0008"` (Semikolons als `%3B` kodiert, wie in CI) | Repo-Wurzel | 0 | Erfolgreich, 0 Fehler, 7 Warnungen | `build-debug-ci-equivalent-baseline.log` (Rohprotokoll nicht dauerhaft aufbewahrt) |
+| Release | `dotnet build VideoPlayer.sln -c Release --no-restore` | Repo-Wurzel | 0 | Erfolgreich, 0 Fehler, 146 Warnungen | `build-release-baseline.log` (Rohprotokoll nicht dauerhaft aufbewahrt) |
 
 Bewertung der Befunde (rein beschreibend): Der wörtliche Build-Befehl mit `TreatWarningsAsErrors=true` schlägt im Ausgangszustand fehl, weil NuGet-Audit-Warnungen (NU1902/NU1903) als Fehler gewertet werden. Die CI umgeht das über `WarningsNotAsErrors` für NU1903 und den Restore-Schritt. Die Ausnahme ist kein Test-Ergebnis, sondern ein Build-Befund; er ist in der Tabelle getrennt geführt.
 
@@ -30,10 +30,10 @@ Gemeldete Sicherheitswarnungen im Restore (Auszug, Quelle `restore-baseline.log`
 
 | Lauf | Befehl inkl. Filter | Arbeitsverzeichnis | Exit-Code | Erfolgreich | Fehlgeschlagen | Übersprungen | Nachweis |
 |---|---|---|---|---|---|---|---|
-| Suite ohne E2E und OsInterface | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category!=E2E&Category!=OsInterface"` | Repo-Wurzel | 0 | 2578 | 0 | 0 | [test-nonE2E-baseline.log](test-results/test-nonE2E-baseline.log), [nonE2E.trx](test-results/nonE2E.trx) |
-| E2E | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=E2E"` | Repo-Wurzel | 1 | 296 | 1 | 1 | [test-e2e-baseline.log](test-results/test-e2e-baseline.log), [e2e.trx](test-results/e2e.trx) |
-| OsInterface | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=OsInterface"` | Repo-Wurzel | 1 | 429 | 2 | 2 | [test-osinterface-baseline.log](test-results/test-osinterface-baseline.log), [osinterface.trx](test-results/osinterface.trx) |
-| Tool-Tests MarkdownLinkCheck | `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Release` | Repo-Wurzel | 0 | 6 | 0 | 0 | [test-markdownlinkcheck-baseline.log](test-results/test-markdownlinkcheck-baseline.log) |
+| Suite ohne E2E und OsInterface | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category!=E2E&Category!=OsInterface"` | Repo-Wurzel | 0 | 2578 | 0 | 0 | `test-nonE2E-baseline.log` (nicht aufbewahrt), [nonE2E.trx](test-results/nonE2E.trx) |
+| E2E | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=E2E"` | Repo-Wurzel | 1 | 296 | 1 | 1 | `test-e2e-baseline.log` (nicht aufbewahrt), [e2e.trx](test-results/e2e.trx) |
+| OsInterface | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=OsInterface"` | Repo-Wurzel | 1 | 429 | 2 | 2 | `test-osinterface-baseline.log` (nicht aufbewahrt), [osinterface.trx](test-results/osinterface.trx) |
+| Tool-Tests MarkdownLinkCheck | `dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Release` | Repo-Wurzel | 0 | 6 | 0 | 0 | `test-markdownlinkcheck-baseline.log` (Rohprotokoll nicht dauerhaft aufbewahrt) |
 
 Die Zahlen stammen aus den Zusammenfassungen der Logs (`Bestanden!`/`Fehler!`-Zeilen). Gesamt je Lauf: 2578, 298, 433, 6.
 
@@ -43,9 +43,9 @@ Jeder im Ausgangslauf fehlgeschlagene Test wurde einzeln mit `--filter "FullyQua
 
 | Test | Ausgangslauf | Einzelwiederholung | Nachweis |
 |---|---|---|---|
-| `VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` | E2E: fehlgeschlagen (Meldung `Das Off-Air-Bild wurde nicht wirklich ausgeliefert.`, `TvSenderOnAirE2ETests.cs:line 92`) | bestanden (1/1) | [rerun-single-Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage.log](test-results/rerun-single-Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage.log) |
-| `VideoWebPlayer.Tests.LiveTvClipBlocksE2ETests.LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail` | OsInterface: fehlgeschlagen (34 s) | bestanden (1/1) | [rerun-single-LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail.log](test-results/rerun-single-LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail.log) |
-| `VideoWebPlayer.Tests.TVSenderAdminClipBlocksE2ETests.Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay` | OsInterface: fehlgeschlagen (1 m 9 s) | bestanden (1/1) | [rerun-single-Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay.log](test-results/rerun-single-Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay.log) |
+| `VideoWebPlayer.Tests.TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` | E2E: fehlgeschlagen (Meldung `Das Off-Air-Bild wurde nicht wirklich ausgeliefert.`, `TvSenderOnAirE2ETests.cs:line 92`) | bestanden (1/1) | `rerun-single-....log` (nicht aufbewahrt), [single-Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage.trx](test-results/single-Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage.trx) |
+| `VideoWebPlayer.Tests.LiveTvClipBlocksE2ETests.LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail` | OsInterface: fehlgeschlagen (34 s) | bestanden (1/1) | `rerun-single-....log` (nicht aufbewahrt), [single-LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail.trx](test-results/single-LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail.trx) |
+| `VideoWebPlayer.Tests.TVSenderAdminClipBlocksE2ETests.Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay` | OsInterface: fehlgeschlagen (1 m 9 s) | bestanden (1/1) | `rerun-single-....log` (nicht aufbewahrt), [single-Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay.trx](test-results/single-Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay.trx) |
 
 Einordnung: Alle drei sind im Gesamtlauf instabil und im Einzellauf grün. Die Ursache wurde nicht untersucht. Die Log-Ausgaben zeigen während des Laufs wiederholt `TempDirectoryCleanup`-Meldungen (SQLite-Datei gesperrt, nicht löschbar), was auf Ressourcen- oder Parallelitätseffekte hindeutet. Das ist nur ein Hinweis aus den Logs, keine Ursachenfeststellung.
 

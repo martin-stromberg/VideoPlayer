@@ -26,15 +26,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup .NET 11 SDK (+ .NET 10 runtime, transitional)
+      - name: Setup .NET 11 SDK
         uses: actions/setup-dotnet@v6
         with:
-          # 10.0.x only provides the .NET 10 runtime (Microsoft.NETCore.App + Microsoft.AspNetCore.App) for
-          # net10.0 tests/tools; global.json prevents building with it. Remove together with the TFM switch
-          # (Issue #398, step 2).
-          dotnet-version: |
-            11.0.x
-            10.0.x
+          dotnet-version: 11.0.x
 
       - name: Restore dependencies
         run: dotnet restore VideoPlayer.sln

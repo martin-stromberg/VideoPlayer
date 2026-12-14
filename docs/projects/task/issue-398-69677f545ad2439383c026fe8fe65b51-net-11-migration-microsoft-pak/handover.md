@@ -542,10 +542,23 @@ Ergebnisse):
 
 ### Schritt 2: TFM und Pakete
 
-- **Stand vom:** 2026-12-14, letzter Commit `fc0392e` (Planungscommit).
-- **Bearbeiter / Übernehmer:** Claude / – (pausiert auf ausdrückliche Anwenderanweisung wegen eines
-  bevorstehenden Neustarts der Maschine; kein inhaltlicher Blocker. Setzt bei Fortsetzung bei Schritt 6
-  des Lifecycle-Workflows an, also bei der Implementierung nach dem bereits geprüften Plan.)
+- **Stand vom:** 2026-12-14, Implementierung (Lifecycle-Schritt 6) abgeschlossen.
+- **Bearbeiter / Übernehmer:** Claude (Implementierung). Abnahme (Lifecycle-Schritt 7, `AGENTS.md` §4)
+  macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses Implementierers.
+
+**Für den Prüfer: per NU1510 entfernte Einträge**
+
+Drei der 13 direkten Microsoft-`PackageReference`-Einträge wurden unter `net11.0` vom Shared Framework
+gekürzt (NU1510) und deshalb entfernt statt unterdrückt (Designentscheidung aus `plan.md`):
+
+| Projekt | Paket-ID | alte Version | NU1510-Meldung | liefert jetzt |
+|---|---|---|---|---|
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Logging.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Tests` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | dieselbe Meldung | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Configuration.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Configuration.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.AspNetCore.App` 11.0.1 (Shared Framework) |
+
+Rohbeleg: `dotnet restore` nach der ersten Versionsanhebung (vor Entfernung) schlug mit genau diesen drei
+NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln` ohne `NU`-Warnungen.
 
 **Erledigt**
 - Lifecycle-Schritte 1–5c vollständig durchlaufen. Artefakte liegen unter
@@ -567,42 +580,90 @@ Ergebnisse):
   (`msTools.Updater` → `1.0.0-rc.1`, `msTools.Backup` → `2.0.0-RC.1`, jeweils mit Lizenz-/Verhaltens-
   Dokumentation), alle acht Scope-Ausschlüsse stehen auf Status „bestätigt (Anwender, 2026-12-14)".
 - Planungscommit `fc0392e` erstellt (Lifecycle-Schritt 5c).
+- **Mid-Task-Planänderung (2026-12-14):** Eine parallel laufende Agenten-Session hat `plan.md` noch während
+  der Implementierung live editiert: `msTools.Backup` bleibt in diesem Schritt bei `1.1.0-RC.4`
+  (unverändert), nur `msTools.Updater` wird auf `1.0.0-rc.1` angehoben. Übernommen mit Commit `1862e2a`
+  (plan.md) und `7e66a92` (zugehöriger Aufgaben-Tracker im Feature-Ordner). Zum Zeitpunkt der Nachricht war
+  `msTools.Backup` in diesem Lauf noch nicht angefasst, es war also nichts rückgängig zu machen.
+- **TFM/Paketanhebung (Commit `a40ae77`):** Alle sechs Projekte auf `net11.0`. 13 direkte
+  Microsoft-`PackageReference`-Einträge plus zwei transitive Festlegungen (`Microsoft.Bcl.Cryptography`,
+  `Microsoft.Extensions.Validation`) auf `11.0.1`. Drei Einträge per NU1510 entfernt (siehe Abschnitt oben).
+  `msTools.Updater` auf `1.0.0-rc.1` (neues nupkg aus `martin-stromberg/msTools.Updater` v1.0.0-rc.1 bezogen,
+  altes `0.11.0-rc.6`-nupkg per `git rm` entfernt). `msTools.Backup` unverändert `1.1.0-RC.4`.
+- **Eigenständiger Fix (Commit `b34a2ef`):** `tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj` und
+  `tools/SecretScan/SecretScan.csproj` (beide Nicht-Test-Projekte) hatten keine
+  `GenerateDocumentationFile`/`WarningsAsErrors=CS1591`-Einstellung, was der `csproj-xmldoc-check.py`-Hook
+  bei jedem Commit mit diesen Dateien blockierte (die Ausnahme des Hooks gilt nur für `.Tests`-Pfade). Vor
+  der eigentlichen TFM-Anhebung in einem eigenen Commit nachgezogen, inkl. XML-Dokumentation in
+  `tools/MarkdownLinkCheck/Program.cs` (`Program`, `Main`, `LinkCheckResult`, `MarkdownLinkChecker`, `Check`).
+- **CI-Workflows (Commit `33ca2b4`):** Übergangs-.NET-10-Laufzeit aus allen fünf CI-Dateien entfernt
+  (`actions/setup-dotnet@v6` jetzt nur noch `11.0.x`), `dotnet-reportgenerator-globaltool` `5.5.11` → `5.6.3`
+  (natives `net11.0`-Tool-Asset, Apache-2.0), Playwright-Installationspfad auf
+  `VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1`. Alle fünf Dateien als YAML validiert.
+- **CI-äquivalenter Lauf vollständig durchgeführt** (Ablauf E, siehe Paketmatrix Abschnitt 8 für alle
+  Zahlen/Befehle/Exit-Codes): Restore, Build Debug+Release, statische Prüfung (Gate 3,
+  `TreatWarningsAsErrors=true`), Sicherheitsaudit vorher/nachher, reguläre Testsuite (2578/2578), OsInterface-
+  Lane (430/433, 2 übersprungen, 1 Einzelfehlschlag — siehe „Tests"), drei bekannte instabile Tests je 5×
+  einzeln wiederholt (alle stabil), volle ungefilterte Debug-Suite, `MarkdownLinkCheck.Tests` (6/6),
+  `SecretScan` (Exit 0), ReportGenerator 5.6.3 mit `COREHOST_TRACE`-Beleg (natives `net11.0`-Asset, kein
+  Roll-Forward über die Hauptversion, 94,3 % Zeilenabdeckung), Publish `win-x64`/`linux-x64` self-contained
+  (Runtime `11.0.1` in `runtimeconfig.json`/`deps.json`, native Assets, msTools-DLLs vorhanden, kein
+  Hot-Reload-Artefakt).
+- EF-Core-Modellvergleich (`dotnet ef migrations has-pending-model-changes`, Werkzeug auf `11.0.1`
+  angehoben): keine ausstehende Änderung → keine Migration, kein Backup-Tabellen-/Spalten-Eintrag, kein
+  Regressionstest nötig.
+- Anwendungsstart gegen `alt.db` (Altstand) und frische `neu.db` geprüft: keine
+  `PendingModelChangesWarning`, keine ausstehenden Migrationen.
+- Hot-Reload-Bewertung (a)-(c) vollständig, inkl. Umgebungsvariablen-Opt-in zusätzlich zu `--property:`
+  (Hinweis 6).
+- Paketmatrix-Dokument `paketmatrix-schritt-2.md` neu erzeugt (alle neun Punkte aus der Designentscheidung).
+- README.md, `docs/GUIDE_Installation.md`, `docs/RELEASE_NOTES.md` (EN+DE) aktualisiert.
+- `.gitignore`: `coverage-report/` ergänzt (Hinweis 3).
+- Abgleich der msTools-Belegklassen gegen den Code durchgeführt (Hinweis 5): neun zusätzliche Klassen
+  gefunden, siehe Paketmatrix Abschnitt 9a.
 
 **Offen**
-- Lifecycle-Schritte 6–12c: Implementierung, Reviews (Plan-Review, Code-Review, Lizenzprüfung; kein
-  Usability-Review nötig, da keine UI-Änderungen zu erwarten sind), Tests inkl. CI-äquivalentem Lauf,
-  Dokumentation/README/Release-Notes-Aktualisierung, Abschlusscommit.
-- Aus dem zweiten `plan-check.md`-Durchlauf übernommene, nicht blockierende Hinweise, die der
-  Implementierer aufgreifen sollte: (1) Formulierung zum Roll-Forward-Verhalten des `net11.0`-Assets von
-  ReportGenerator präzisieren; (2) frischen `--results-directory` für Testläufe verwenden, damit alte
-  `net10.0`-Ergebnisse aus `VideoWebPlayer.Tests/TestResults/` nicht mit ausgewertet werden; (3)
-  `coverage-report/` im Repository-Wurzelordner in `.gitignore` aufnehmen; (4) im bedingten
-  EF-Migrationszweig: Falls die bisherige Modellfestlegung bewusst beibehalten wird, das explizit als
-  Anwenderentscheidung einholen statt eigenständig als „fachlich gewollt" einzustufen, und die Änderung an
-  `ApplicationDbContext` auch im Abschnitt „Änderungen an bestehenden Klassen" nachtragen; (5) die Liste der
-  msTools-Testklassen in der Paketmatrix vor der Nutzung als Nachweis noch einmal gegen den tatsächlichen
-  Code abgleichen (plan-check.md nennt acht zusätzliche, direkt nutzende Testklassen); (6) Hot-Reload-
-  Bewertungspunkt (c) auch für den Umgebungsvariablen-Opt-in nachprüfen, nicht nur für `--property:`;
-  (7) die Mischstand-Prüfung auf Reste der `10.0.x`-Linie nicht auf `Microsoft.*` beschränken, sondern auch
-  `System.Management`, `System.CodeDom` und `System.Diagnostics.EventLog` einschließen.
+- Abnahme (Lifecycle-Schritt 7) durch einen anderen Agenten/Lauf (`AGENTS.md` §4).
+- `BackupUploadE2ETests.BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` zeigte in der
+  vollen, parallelen OsInterface-Lane einen einmaligen Fehlschlag, lief aber einzeln 3/3 grün (siehe „Tests").
+  Nicht als bereits bekannter Flaky-Test eingestuft (`Retry-FlakyTests.ps1` kennt ihn nicht),
+  `Analyze-FlakyTestResults.ps1` stuft ihn als „beobachten" ein. Der Prüfer sollte das im Blick behalten,
+  falls er in künftigen Läufen erneut auffällt.
+- Im vollen, ungefilterten Debug-Volllauf (3011 Tests parallel) zwei weitere Einzelfehlschläge
+  (`TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
+  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`), beide `System.TimeoutException`, beide
+  einzeln 3/3 grün. Last-/Timing-Effekt der vollen Parallelität, keine Regression — ebenfalls zur
+  Beobachtung vorgemerkt, falls sie in künftigen Volläufen wiederkehren.
+- Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf sind aufgegriffen
+  (siehe „Erledigt" und Paketmatrix); Hinweis 4 (EF-Migration/`ApplicationDbContext`) war gegenstandslos,
+  da keine Modelländerung aufgetreten ist.
 
 **Entscheidungen**
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
   Scope-Ausschlüssen, dokumentiert direkt in `plan.md` (Abschnitte „Offene Punkte" und
-  „Scope-Ausschlüsse").
-- Der Bearbeiter-Eintrag für Schritt 2 wurde direkt auf dem Schritt-Branch committet (nicht über einen
-  separaten Worktree auf dem Projekt-Branch), analog zur bereits etablierten Praxis aus Schritt 1 (dessen
-  Bearbeiterstatus-Commits ebenfalls auf dem jeweiligen Schritt-Branch liegen, siehe `d743f1c`). Das
-  widerspricht der wörtlichen Lesart von `AGENTS.md` §2, folgt aber der bisherigen Praxis dieses Projekts;
-  die eigentliche Umsetzung (Lifecycle-Schritt 6) wird wie im Plan vorgesehen trotzdem einen eigenen,
-  separaten Commit über einen temporären Worktree auf dem Projekt-Branch vorsehen, falls das bei der
-  Umsetzung noch relevant wird.
+  „Scope-Ausschlüsse"), plus die Mid-Task-Revision zu `msTools.Backup`.
+- Der Bearbeiter-Eintrag für Schritt 2 „aktiv" wurde wie im Plan vorgesehen über einen temporären
+  Worktree auf dem Projekt-Branch committet (nicht direkt auf dem Schritt-Branch, abweichend von der in
+  Schritt 1 geübten Praxis) und anschließend in den Schritt-Branch gemergt (Merge-Commit `6e8b676`). Beim
+  Merge kollidierte die Tabellenzeile mit einem bereits auf dem Schritt-Branch vorhandenen „pausiert"-Eintrag
+  (Commit `31c11e0`, außerhalb der Projekt-Branch-Worktree-Praxis entstanden) — aufgelöst zugunsten „aktiv".
+- `System.IdentityModel.Tokens.Jwt` bleibt bei `8.23.0` (nicht angehoben): die von
+  `Microsoft.AspNetCore.Authentication.JwtBearer 11.0.1` verlangte `Microsoft.IdentityModel.Protocols.
+  OpenIdConnect`-Version (`8.19.2`) liegt unter der Schwelle `8.23.0` aus `plan.md`. Der dabei bestehende
+  Versions-Split (`Protocols`/`Protocols.OpenIdConnect` bei `8.19.2`, restliche IdentityModel-Pakete bei
+  `8.23.0`) ist vorbestehend (siehe Paketmatrix Abschnitt 10) und keine Folge dieses Schritts.
 
 **Außerhalb des Auftrags**
-- Keine Code-Änderungen vorgenommen. Eine Dokumentationskorrektur innerhalb des eigenen Feature-Ordners
-  (toter Markdown-Link in `inventory/tests.md` auf eine nie erzeugte `test-results-flaky-run1.trx`-Datei,
-  durch den `pre-commit`-Hook beim Commitversuch gefunden) wurde direkt behoben, ist aber Teil des
-  Planungscommits `fc0392e`, keine separate Abweichung.
+- Dokumentationskorrektur innerhalb des eigenen Feature-Ordners (toter Markdown-Link in
+  `inventory/tests.md`, Planungscommit `fc0392e`).
+- Eigenständiger XML-Dokumentationsfix in `tools/MarkdownLinkCheck.csproj`/`tools/SecretScan.csproj`
+  (Commit `b34a2ef`, siehe „Erledigt") — vorbestehende Hook-Verletzung, blockierte jeden Commit, der diese
+  beiden Dateien berührt, unabhängig von dieser Aufgabe.
+- Tote Markdown-Links in `inventory/tests.md` auf dem **Projekt-Branch** (nicht im Schritt-Feature-Ordner,
+  sondern in `docs/projects/.../inventory/tests.md`) auf nie dauerhaft aufbewahrte Rohprotokoll-Dateien
+  korrigiert (Commit `f46531c` auf dem Projekt-Branch, dort gemergt). Bestand nachweislich bereits vor
+  diesem Lauf (per `git stash` gegen den unveränderten Commit `c0378e2` verifiziert), blockierte aber jeden
+  Commit über die Projekt-Branch-Worktree unabhängig vom eigentlichen Auftrag.
 - **Beobachtung, nicht Teil dieses Auftrags:** Im Arbeitsverzeichnis fehlen 261 bereits committete, mit
   diesem Projekt nicht verwandte Dateien aus abgeschlossenen anderen Projekten (`docs/projects/saisonlisten*`,
   `docs/projects/task/issue-111-...-automatisierter-tvsender/*`, zugehörige `docs/features/task-issue-111-...`-
@@ -620,19 +681,33 @@ Ergebnisse):
   Dateiliste (nicht nur Verzeichnispfad) erneut stagen.
 
 **Tests**
-- In dieser Phase (reine Planung) keine Code-Tests gelaufen. Im Rahmen der Planprüfung hat der Prüfer
-  einzelne Nachweise (ReportGenerator-Lauf mit/ohne Roll-Forward, Laufzeitkonfigurationen) in einem
-  Scratch-Verzeichnis nachgestellt, siehe `plan-check.md`; das ist kein Lauf gegen das eigentliche Repository.
-- Bekannt flackernd (aus der Bestandsaufnahme, Ausgangszustand): `TvSenderOnAirE2ETests.
-  Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, `LiveTvClipBlocksE2ETests.
-  LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`, `TVSenderAdminClipBlocksE2ETests.
-  Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay` — alle drei liefen im Ausgangszustand in drei
-  Wiederholungen grün (siehe `inventory/tests.md`).
+- **Reguläre Lane (Release, ohne E2E/OsInterface-Filter), frisches `--results-directory`:** 2578/2578
+  bestanden, 0 fehlgeschlagen — deckt sich exakt mit dem Ausgangszustand.
+- **OsInterface-Lane (Release, `--filter "Category=OsInterface"`):** 430 bestanden, 2 übersprungen,
+  1 Fehlschlag (`BackupUploadE2ETests.BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack`,
+  Zeitüberschreitung bei der Navigationsprüfung nach dem Upload-Abbruch unter voller Last), 433 gesamt.
+  Einzeln mit eigenem Filter 3× wiederholt: 3/3 bestanden — kein dauerhafter Ausfall, ein neuer, unter
+  Isolation nicht reproduzierbarer Einzelfall. Ehrlich berichtet, nicht deaktiviert.
+- **Drei bekannte instabile Tests** (aus der Bestandsaufnahme), je 5× einzeln wiederholt: alle 5/5 grün
+  (`TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`,
+  `LiveTvClipBlocksE2ETests.LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`,
+  `TVSenderAdminClipBlocksE2ETests.Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay`).
+- **Volle ungefilterte Debug-Suite:** 3007 bestanden, 2 übersprungen, 2 Fehlschläge, 3011 gesamt
+  (`TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
+  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`, beide Zeitüberschreitung unter voller
+  Parallelität). Beide einzeln 3× wiederholt: je 3/3 grün — Last-/Timing-Effekt des Volllaufs, keine
+  Regression. Details siehe Paketmatrix Abschnitt 8.
+- `tools/MarkdownLinkCheck.Tests`: 6/6 bestanden. `tools/SecretScan`: Exit 0 („Secret scan passed.").
+  Linkprüfer (`tools/MarkdownLinkCheck`): „Markdown link check passed".
+- msTools-Belegklassen (alle in Paketmatrix Abschnitt 9 und 9a genannten) liefen in der regulären Lane
+  bzw. im Debug-Volllauf mit, keine davon isoliert fehlgeschlagen.
 
 **Achtung**
-- Vor der Implementierung (Lifecycle-Schritt 6) unbedingt zuerst `plan.md` und `plan-check.md` vollständig
-  lesen, insbesondere die Designentscheidungen zu den 13 Paketen, zur msTools-Beschaffung und zum
-  ReportGenerator-Nachweis — diese enthalten die belegten Begründungen, nicht nur Behauptungen.
-- Die sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf (siehe „Offen" oben)
-  sind keine Pflichtlücken, sollten aber während der Implementierung mit aufgegriffen werden, damit sie nicht
-  erst in einer späteren Review-Runde als Befund zurückkommen.
+- Vor einer erneuten Bearbeitung unbedingt zuerst `plan.md`, `plan-check.md` und
+  `paketmatrix-schritt-2.md` vollständig lesen — letztere enthält alle Lauf-Nachweise mit Befehl, Exit-Code
+  und Zahlen, nicht nur Behauptungen.
+- Der Prüfer sollte den Einzelfehlschlag von `BackupUploadE2ETests.
+  BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` in der OsInterface-Lane im Blick
+  behalten (siehe „Offen").
+- Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf wurden aufgegriffen
+  (siehe „Erledigt"); Hinweis 4 war gegenstandslos mangels Modelländerung.

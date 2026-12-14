@@ -233,14 +233,7 @@
         if (shouldPositionMenu && IsMenuOpen)
         {
             shouldPositionMenu = false;
-            try
-            {
-                await JS.InvokeVoidAsync("mediaContextMenu.position", shellRef, menuRef);
-            }
-            catch (JSDisconnectedException)
-            {
-                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-            }
+            await JS.InvokeVoidIgnoringDisconnectAsync("mediaContextMenu.position", shellRef, menuRef);
         }
 
         if (shouldFocusFirstAction && IsMenuOpen)

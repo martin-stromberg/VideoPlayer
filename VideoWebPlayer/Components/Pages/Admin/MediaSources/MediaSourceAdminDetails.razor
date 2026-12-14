@@ -5,11 +5,9 @@
 @using VideoWebPlayer.Data
 @inject ApplicationDbContext DbContext
 @inject NavigationManager Navigation
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject ILogger<MediaSourceAdminDetails> Logger
 @rendermode InteractiveServer
-@implements IDisposable
 
 <PageTitle>Quelle bearbeiten</PageTitle>
 
@@ -180,11 +178,12 @@
     private string? errorMessage;
     private bool isDeleting;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
+        var user = (await AuthenticationStateTask).User;
 
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
         if (!isAdmin)
@@ -432,7 +431,7 @@
 
         try
         {
-            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var authState = await AuthenticationStateTask;
             await Client.EnsureAuthorizationTokenAsync(authState.User);
             await Client.DeleteSourceAsync(editSource.Id);
             Back();
@@ -446,12 +445,10 @@
         }
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
+    protected override async Task OnParametersSetAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+        var user = (await AuthenticationStateTask).User;
+        isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
     }
 }
 

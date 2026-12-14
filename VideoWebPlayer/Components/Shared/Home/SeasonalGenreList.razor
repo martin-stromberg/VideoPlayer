@@ -2,7 +2,6 @@
 @rendermode InteractiveServer
 @implements IDisposable
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
-@inject AuthenticationStateProvider AuthStateProvider
 @inject TimeProvider Clock
 @inject ILogger<SeasonalGenreList> Logger
 
@@ -28,10 +27,12 @@
     private ITimer? expiryTimer;
     private bool disposed;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         try
         {
@@ -89,13 +90,9 @@
         _ => throw new InvalidOperationException("Unsupported seasonal media type.")
     };
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
     public void Dispose()
     {
         disposed = true;
         expiryTimer?.Dispose();
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

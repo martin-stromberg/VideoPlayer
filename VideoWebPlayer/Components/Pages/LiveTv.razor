@@ -6,7 +6,6 @@
 @using VideoWebPlayer.Components.Playlists
 @using VideoWebPlayer.Services
 @using VideoWebPlayer.ViewModels
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayerClient Client
 @inject IProgramGuideApiClient ProgramGuideClient
 @inject ProgramSettingsService ProgramSettings
@@ -255,10 +254,12 @@ else
 
     private string OffAirImageUrl => AssetVersions.Url("images/live-tv-off-air.png");
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
+        var auth = await AuthenticationStateTask;
         isAuthenticated = auth.User.Identity?.IsAuthenticated == true;
         if (!isAuthenticated)
         {
@@ -312,14 +313,7 @@ else
             streamErrorKind = null;
             unsupportedBrowser = false;
             _attachedSlotId = currentSlotId;
-            try
-            {
-                await JS.InvokeVoidAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
-            }
-            catch (JSDisconnectedException)
-            {
-                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-            }
+            await JS.InvokeVoidIgnoringDisconnectAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
         }
         else
         {
@@ -528,12 +522,13 @@ else
     private static double ProgressPercent(double position, double duration)
         => Math.Clamp(position / duration * 100d, 0d, 100d);
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
+    protected override async Task OnParametersSetAsync()
+    {
+        isAuthenticated = (await AuthenticationStateTask).User.Identity?.IsAuthenticated == true;
+    }
 
     public async ValueTask DisposeAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
         await _cts.CancelAsync();
         _timer?.Dispose();
         if (_pollTask is not null)

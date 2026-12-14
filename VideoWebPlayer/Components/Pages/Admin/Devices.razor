@@ -6,9 +6,7 @@
 @inject IPairingService PairingService
 @inject IDeviceTokenService DeviceTokenService
 @inject UserManager<ApplicationUser> UserManager
-@inject AuthenticationStateProvider AuthStateProvider
 @rendermode InteractiveServer
-@implements IDisposable
 
 <PageTitle>Geraete</PageTitle>
 
@@ -191,17 +189,25 @@ else
     private List<PairedDevice> devices = new();
     private Dictionary<string, string> creatorNames = new();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.HasClaim("IsAdmin", "True");
         if (isAdmin)
         {
             currentUserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             await LoadAsync();
         }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var user = (await AuthenticationStateTask).User;
+        isAdmin = user.HasClaim("IsAdmin", "True");
+        currentUserId = isAdmin ? user.FindFirst(ClaimTypes.NameIdentifier)?.Value : null;
     }
 
     private async Task LoadAsync()
@@ -303,11 +309,4 @@ else
         await LoadAsync();
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
-    {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
-    }
 }

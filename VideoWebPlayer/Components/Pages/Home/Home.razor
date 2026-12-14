@@ -1,8 +1,6 @@
 ﻿@page "/"
 @using VideoWebPlayer.Components.Account.Pages.Shared
 @using VideoWebPlayer.Data
-@implements IDisposable
-@inject AuthenticationStateProvider AuthStateProvider
 @inject RecentEntryService RecentEntryService
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject VideoWebPlayer.Services.ProgramSettingsService SettingsService
@@ -33,12 +31,13 @@
     private string applicationTitle = "Martins Videosammlung";
     private string? heroBackgroundStyle;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = (await AuthenticationStateTask).User;
         applicationTitle = await SettingsService.GetApplicationTitleAsync();
-        var user = authState.User;
         isAuthenticated = user?.Identity?.IsAuthenticated == true;
 
         if (isAuthenticated == true)
@@ -48,12 +47,9 @@
         }
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
+    protected override async Task OnParametersSetAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+        isAuthenticated = (await AuthenticationStateTask).User?.Identity?.IsAuthenticated == true;
     }
 }
 

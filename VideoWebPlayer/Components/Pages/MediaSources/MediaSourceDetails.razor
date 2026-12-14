@@ -37,6 +37,9 @@
     [Parameter]
     public long Id { get; set; }
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     private ElementReference BottomMarker;
     private DotNetObjectReference<MediaSourceDetails>? _dotNetObjectReference;
     private long? _initializedSourceId;
@@ -57,15 +60,7 @@
 
         var newEntries = await Vm.LoadNextPageAsync(sourceId);
 
-        string? selectedIdRaw = null;
-        try
-        {
-            selectedIdRaw = await JS.InvokeAsync<string>("getSelectedMediaItem");
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-        }
+        var selectedIdRaw = await JS.InvokeIgnoringDisconnectAsync<string>("getSelectedMediaItem");
 
         if (!long.TryParse(selectedIdRaw, out var selectedId))
             selectedId = 0;
@@ -78,14 +73,7 @@
 
         if (Vm.ActiveSourceId == sourceId)
         {
-            try
-            {
-                await JS.InvokeVoidAsync("setSelectedMediaItem", "0");
-            }
-            catch (JSDisconnectedException)
-            {
-                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-            }
+            await JS.InvokeVoidIgnoringDisconnectAsync("setSelectedMediaItem", "0");
         }
 
         StateHasChanged();
@@ -93,6 +81,8 @@
 
     protected override async Task OnParametersSetAsync()
     {
+        Vm.IsAuthenticated = (await AuthenticationStateTask).User.Identity?.IsAuthenticated == true;
+
         if (_initializedSourceId == Id)
             return;
 
@@ -137,14 +127,7 @@
         }
 
         // Scrollposition der Medienliste wiederherstellen
-        try
-        {
-            await JS.InvokeVoidAsync("restoreScrollPosition", ".media-grid");
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-        }
+        await JS.InvokeVoidIgnoringDisconnectAsync("restoreScrollPosition", ".media-grid");
     }
 
     private bool IsInitialLoadCurrent(long sourceId, int initialLoadVersion, bool requirePendingLoad = true)
@@ -161,15 +144,8 @@
     private async Task OnMovieSelected(ApiModels.MediaEntryDto movie)
     {
         // Scrollposition speichern
-        try
-        {
-            await JS.InvokeVoidAsync("setSelectedMediaItem", movie.Id.ToString());
-            await JS.InvokeVoidAsync("saveScrollPosition", ".media-grid");
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-        }
+        await JS.InvokeVoidIgnoringDisconnectAsync("setSelectedMediaItem", movie.Id.ToString());
+        await JS.InvokeVoidIgnoringDisconnectAsync("saveScrollPosition", ".media-grid");
         if (!string.IsNullOrEmpty(movie.Url))
             Navigation.NavigateTo(movie.Url);
     }
@@ -179,14 +155,7 @@
         Vm.ResetEntries();
         await LoadNextPageAsync(Id);
         _dotNetObjectReference ??= DotNetObjectReference.Create(this);
-        try
-        {
-            await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-        }
+        await JS.InvokeVoidIgnoringDisconnectAsync("observeBottom", BottomMarker, _dotNetObjectReference);
     }
 
     private async Task OnSearchKeyDown(KeyboardEventArgs e)
@@ -203,14 +172,7 @@
         Vm.ResetEntries();
         await LoadNextPageAsync(Id);
         _dotNetObjectReference ??= DotNetObjectReference.Create(this);
-        try
-        {
-            await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
-        }
-        catch (JSDisconnectedException)
-        {
-            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-        }
+        await JS.InvokeVoidIgnoringDisconnectAsync("observeBottom", BottomMarker, _dotNetObjectReference);
     }
 
     public async ValueTask DisposeAsync()

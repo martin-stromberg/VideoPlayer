@@ -5,7 +5,6 @@
 @using VideoWebPlayer.Data
 @using VideoWebPlayer.Services
 @inject ApplicationDbContext DbContext
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayerClient Client
 @inject ProgramSettingsService ProgramSettings
 @inject ILoginIpBlockService IpBlockService          
@@ -120,12 +119,14 @@
     private bool badgeInitialized;
     private const string LastVisitKey = "security.lastVisitUtc";
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
         currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
         NavigationManager.LocationChanged += OnLocationChanged;
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var state = await AuthStateProvider.GetAuthenticationStateAsync();
+        var state = await AuthenticationStateTask;
         if (state.User.Identity?.IsAuthenticated == true)
         {
             await Client.EnsureAuthorizationTokenSilentlyAsync(state.User);
@@ -150,8 +151,8 @@
     {
         if (firstRender)
         {
-            // Admin-Check über AuthStateProvider
-            var state = await AuthStateProvider.GetAuthenticationStateAsync();
+            // Admin-Check über den kaskadierenden Auth-Status
+            var state = await AuthenticationStateTask;
             if (state.User.HasClaim("IsAdmin", "True"))
                 await LoadSecurityBadgeAsync();
         }
@@ -204,12 +205,8 @@
     private string GetIconUrl(long iconPictureId)
         => $"api/sourceicons/{iconPictureId}?access_token={Client.AuthorizationToken}";
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
     public void Dispose()
     {
         NavigationManager.LocationChanged -= OnLocationChanged;
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

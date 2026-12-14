@@ -2,10 +2,8 @@
 @using VideoWebPlayer.Services
 @using VideoWebPlayer.Data
 @inject ILoginIpBlockService IpBlockService
-@inject AuthenticationStateProvider AuthStateProvider
 @inject IJSRuntime JS
 @rendermode InteractiveServer
-@implements IDisposable
 
 <PageTitle>Sicherheit</PageTitle>
 
@@ -89,14 +87,20 @@ else
     private bool isAdmin;
     private List<BlockedLoginIp> blockedIps = new();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.HasClaim("IsAdmin", "True");
         if (isAdmin)
             Load();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAdmin = (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
     }
 
     private void Load()
@@ -123,22 +127,8 @@ else
     {
         if (firstRender)
         {
-            try
-            {
-                await JS.InvokeVoidAsync("localStorage.setItem", "security.lastVisitUtc", DateTime.UtcNow.ToString("o"));
-            }
-            catch (JSDisconnectedException)
-            {
-                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
-            }
+            await JS.InvokeVoidIgnoringDisconnectAsync("localStorage.setItem", "security.lastVisitUtc", DateTime.UtcNow.ToString("o"));
         }
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
-    {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
-    }
 }

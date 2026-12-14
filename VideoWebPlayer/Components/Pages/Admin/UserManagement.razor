@@ -7,10 +7,8 @@
 @inject UserManager<ApplicationUser> UserManager
 @inject ApplicationDbContext DbContext
 @inject ContinueWatchingService ContinueWatchingService
-@inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
-@implements IDisposable
 
 <PageTitle>Anwender verwalten</PageTitle>
 
@@ -137,11 +135,12 @@
         ? "alert-danger"
         : "alert-success";
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
+        var user = (await AuthenticationStateTask).User;
 
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
         currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -150,6 +149,13 @@
         {
             await LoadUsers();
         }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var user = (await AuthenticationStateTask).User;
+        isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
+        currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     }
 
     private async Task LoadUsers()
@@ -294,11 +300,4 @@
         public string ConfirmPassword { get; set; } = "";
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
-    {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
-    }
 }

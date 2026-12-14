@@ -6,10 +6,8 @@
 @using VideoWebPlayer.Services
 @inject ProgramSettingsService SettingsService
 @inject IProgramScheduleSignal ScheduleSignal
-@inject AuthenticationStateProvider AuthStateProvider
 @inject UserManager<ApplicationUser> UserManager
 @rendermode InteractiveServer
-@implements IDisposable
 
 <PageTitle>Allgemein</PageTitle>
 
@@ -165,11 +163,12 @@ else
     private List<ApplicationUser> users = new();
     private const string SystemUserNormalizedName = "SYSTEM";
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.HasClaim("IsAdmin", "True");
 
         if (!isAdmin)
@@ -199,12 +198,9 @@ else
             model.TvSenderAllowedUserIds.Add(admin.Id);
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
+    protected override async Task OnParametersSetAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+        isAdmin = (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
     }
 
     private void OnTvSenderUserToggled(string userId, bool selected)

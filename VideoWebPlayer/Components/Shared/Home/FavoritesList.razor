@@ -3,9 +3,7 @@
 @using VideoWebPlayer.Events
 @rendermode InteractiveServer
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Services.EventManager EventManager
-@implements IDisposable
 
 @code {
     public List<DtoFavoriteEntry> Favorites { get; set; } = new();
@@ -16,10 +14,12 @@
     private Dictionary<long, string> favImages = new();
     private Dictionary<long, string> favLinks = new();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         await LoadFavoritesAsync();
         await base.OnInitializedAsync();
@@ -134,13 +134,6 @@
         EventManager.Publish(new BackgroundProcessingStatusEvent(message, DateTimeOffset.Now));
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
-    {
-        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
-    }
 }
 
 @if (Favorites.Any())

@@ -4,11 +4,9 @@
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.AspNetCore.Components.Authorization
-@inject AuthenticationStateProvider AuthenticationStateProvider
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject NavigationManager nav
 @rendermode InteractiveServer
-@implements IDisposable
 
 @if (!isAuthenticated)
 {
@@ -247,10 +245,12 @@ else
     private bool showDiscardDialog;
     private Func<Task>? pendingDiscardAction;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
-        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         isAuthenticated = authState.User.Identity?.IsAuthenticated == true;
         isAdmin = isAuthenticated && authState.User.HasClaim("IsAdmin", "True");
 
@@ -756,11 +756,10 @@ else
         resumeSeconds = (long)Math.Floor(seconds);
     }
 
-    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
-        => InvokeAsync(StateHasChanged);
-
-    public void Dispose()
+    protected override async Task OnParametersSetAsync()
     {
-        AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+        var authState = await AuthenticationStateTask;
+        isAuthenticated = authState.User.Identity?.IsAuthenticated == true;
+        isAdmin = isAuthenticated && authState.User.HasClaim("IsAdmin", "True");
     }
 }

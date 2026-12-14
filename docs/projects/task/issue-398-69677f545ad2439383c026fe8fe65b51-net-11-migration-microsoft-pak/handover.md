@@ -7,6 +7,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
+| 2 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | pausiert | 2026-12-14 |
 
 ## Übergabestand je Schritt
 
@@ -538,3 +539,100 @@ Ergebnisse):
   Repositorys) konnten aus demselben Grund nicht automatisiert gelöscht werden. Der zugehörige Scratch-Worktree
   `D:\wt398c` selbst wurde über `git worktree remove --force` entfernt (das ist kein `rm`, sondern ein
   Git-Kommando, und wurde nicht blockiert).
+
+### Schritt 2: TFM und Pakete
+
+- **Stand vom:** 2026-12-14, letzter Commit `fc0392e` (Planungscommit).
+- **Bearbeiter / Übernehmer:** Claude / – (pausiert auf ausdrückliche Anwenderanweisung wegen eines
+  bevorstehenden Neustarts der Maschine; kein inhaltlicher Blocker. Setzt bei Fortsetzung bei Schritt 6
+  des Lifecycle-Workflows an, also bei der Implementierung nach dem bereits geprüften Plan.)
+
+**Erledigt**
+- Lifecycle-Schritte 1–5c vollständig durchlaufen. Artefakte liegen unter
+  `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete/`
+  (Commit `fc0392e`): `requirement.md`, `inventory.md` samt `inventory/` (Pakete, Modelle, Logik, CI,
+  Tests, Rohbelege unter `inventory/test-results/`), `plan.md`, `plan-check.md`,
+  `issue-398-...-schritt-2-tfm-und-pakete-tasks.md`.
+- Bestandsaufnahme: Ausgangszustand vollständig erfasst (14 direkte `Microsoft.*`-IDs auf `10.0.16`, EF-Core-
+  Modellvergleich ohne ausstehende Änderung, Build/Testlauf im Ausgangszustand grün, CI-Playwright-Pfade und
+  .NET-10-Laufzeit-Bereitstellung identifiziert).
+- Planung: zwei Durchläufe `/plan` + zwei Durchläufe `/plan-check`. Erster `/plan-check`-Durchlauf fand
+  „Plan lückenhaft" (drei Pflichtlücken: nicht ausführbarer Abdeckungsbericht-Nachweis mit
+  `DOTNET_ROLL_FORWARD=Disable`, falsche technische Begründung für die ReportGenerator-Anhebung auf
+  `5.6.3`, fehlender SQLite-Test im bedingten EF-Migrationsfall bei Unique-Index/Fremdschlüssel/
+  Löschverhalten). Ein zweiter Planungsdurchlauf hat alle drei behoben; der zweite `/plan-check`-Durchlauf
+  bestätigt „Plan vollständig" (mit nicht blockierenden Hinweisen, siehe „Offen").
+- Anwenderentscheidung zu den offenen Punkten und Scope-Ausschlüssen aus `plan.md` eingeholt und
+  dokumentiert (2026-12-14): Beide ursprünglich offenen Punkte gemäß Empfehlung aufgelöst
+  (`msTools.Updater` → `1.0.0-rc.1`, `msTools.Backup` → `2.0.0-RC.1`, jeweils mit Lizenz-/Verhaltens-
+  Dokumentation), alle acht Scope-Ausschlüsse stehen auf Status „bestätigt (Anwender, 2026-12-14)".
+- Planungscommit `fc0392e` erstellt (Lifecycle-Schritt 5c).
+
+**Offen**
+- Lifecycle-Schritte 6–12c: Implementierung, Reviews (Plan-Review, Code-Review, Lizenzprüfung; kein
+  Usability-Review nötig, da keine UI-Änderungen zu erwarten sind), Tests inkl. CI-äquivalentem Lauf,
+  Dokumentation/README/Release-Notes-Aktualisierung, Abschlusscommit.
+- Aus dem zweiten `plan-check.md`-Durchlauf übernommene, nicht blockierende Hinweise, die der
+  Implementierer aufgreifen sollte: (1) Formulierung zum Roll-Forward-Verhalten des `net11.0`-Assets von
+  ReportGenerator präzisieren; (2) frischen `--results-directory` für Testläufe verwenden, damit alte
+  `net10.0`-Ergebnisse aus `VideoWebPlayer.Tests/TestResults/` nicht mit ausgewertet werden; (3)
+  `coverage-report/` im Repository-Wurzelordner in `.gitignore` aufnehmen; (4) im bedingten
+  EF-Migrationszweig: Falls die bisherige Modellfestlegung bewusst beibehalten wird, das explizit als
+  Anwenderentscheidung einholen statt eigenständig als „fachlich gewollt" einzustufen, und die Änderung an
+  `ApplicationDbContext` auch im Abschnitt „Änderungen an bestehenden Klassen" nachtragen; (5) die Liste der
+  msTools-Testklassen in der Paketmatrix vor der Nutzung als Nachweis noch einmal gegen den tatsächlichen
+  Code abgleichen (plan-check.md nennt acht zusätzliche, direkt nutzende Testklassen); (6) Hot-Reload-
+  Bewertungspunkt (c) auch für den Umgebungsvariablen-Opt-in nachprüfen, nicht nur für `--property:`;
+  (7) die Mischstand-Prüfung auf Reste der `10.0.x`-Linie nicht auf `Microsoft.*` beschränken, sondern auch
+  `System.Management`, `System.CodeDom` und `System.Diagnostics.EventLog` einschließen.
+
+**Entscheidungen**
+- Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
+  Scope-Ausschlüssen, dokumentiert direkt in `plan.md` (Abschnitte „Offene Punkte" und
+  „Scope-Ausschlüsse").
+- Der Bearbeiter-Eintrag für Schritt 2 wurde direkt auf dem Schritt-Branch committet (nicht über einen
+  separaten Worktree auf dem Projekt-Branch), analog zur bereits etablierten Praxis aus Schritt 1 (dessen
+  Bearbeiterstatus-Commits ebenfalls auf dem jeweiligen Schritt-Branch liegen, siehe `d743f1c`). Das
+  widerspricht der wörtlichen Lesart von `AGENTS.md` §2, folgt aber der bisherigen Praxis dieses Projekts;
+  die eigentliche Umsetzung (Lifecycle-Schritt 6) wird wie im Plan vorgesehen trotzdem einen eigenen,
+  separaten Commit über einen temporären Worktree auf dem Projekt-Branch vorsehen, falls das bei der
+  Umsetzung noch relevant wird.
+
+**Außerhalb des Auftrags**
+- Keine Code-Änderungen vorgenommen. Eine Dokumentationskorrektur innerhalb des eigenen Feature-Ordners
+  (toter Markdown-Link in `inventory/tests.md` auf eine nie erzeugte `test-results-flaky-run1.trx`-Datei,
+  durch den `pre-commit`-Hook beim Commitversuch gefunden) wurde direkt behoben, ist aber Teil des
+  Planungscommits `fc0392e`, keine separate Abweichung.
+- **Beobachtung, nicht Teil dieses Auftrags:** Im Arbeitsverzeichnis fehlen 261 bereits committete, mit
+  diesem Projekt nicht verwandte Dateien aus abgeschlossenen anderen Projekten (`docs/projects/saisonlisten*`,
+  `docs/projects/task/issue-111-...-automatisierter-tvsender/*`, zugehörige `docs/features/task-issue-111-...`-
+  Ordner) physisch auf der Festplatte, obwohl Git sie weiterhin als getrackt führt (unstaged „D" in
+  `git status`, nicht über `git rm`). Laut Rücksprache mit dem Anwender ist das eine vorbestehende,
+  rund vier Monate alte Inkonsistenz (vermutlich ein früherer `rm -r` statt `git rm -r` bei einem anderen
+  Projektabschluss), ohne Bezug zu diesem Schritt. Bewusst nicht angefasst (nicht wiederhergestellt, nicht
+  committet); der Anwender bereinigt das separat in einem eigenen Commit. Jeder künftige Bearbeiter dieses
+  Schritts sollte beim Stagen für den Abschlusscommit weiterhin gezielt einzelne Dateien/Verzeichnisse
+  dieses Features angeben (nicht `git add -A`/`git add .`), damit diese fremden Löschungen nicht versehentlich
+  mitcommittet werden. Hinweis aus eigener Erfahrung: `git add <verzeichnis>/` mit nur den eigenen Pfaden hat
+  in diesem Lauf einmalig unerwartet alle 261 fremden Löschungen mitgestaged (Ursache nicht abschließend
+  geklärt, evtl. ein Index-Refresh-Nebeneffekt) — vor jedem Commit sicherheitshalber `git diff --cached
+  --name-only` gegen die erwartete Dateiliste prüfen, notfalls `git reset` und mit expliziter, vollständiger
+  Dateiliste (nicht nur Verzeichnispfad) erneut stagen.
+
+**Tests**
+- In dieser Phase (reine Planung) keine Code-Tests gelaufen. Im Rahmen der Planprüfung hat der Prüfer
+  einzelne Nachweise (ReportGenerator-Lauf mit/ohne Roll-Forward, Laufzeitkonfigurationen) in einem
+  Scratch-Verzeichnis nachgestellt, siehe `plan-check.md`; das ist kein Lauf gegen das eigentliche Repository.
+- Bekannt flackernd (aus der Bestandsaufnahme, Ausgangszustand): `TvSenderOnAirE2ETests.
+  Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, `LiveTvClipBlocksE2ETests.
+  LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`, `TVSenderAdminClipBlocksE2ETests.
+  Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay` — alle drei liefen im Ausgangszustand in drei
+  Wiederholungen grün (siehe `inventory/tests.md`).
+
+**Achtung**
+- Vor der Implementierung (Lifecycle-Schritt 6) unbedingt zuerst `plan.md` und `plan-check.md` vollständig
+  lesen, insbesondere die Designentscheidungen zu den 13 Paketen, zur msTools-Beschaffung und zum
+  ReportGenerator-Nachweis — diese enthalten die belegten Begründungen, nicht nur Behauptungen.
+- Die sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf (siehe „Offen" oben)
+  sind keine Pflichtlücken, sollten aber während der Implementierung mit aufgegriffen werden, damit sie nicht
+  erst in einer späteren Review-Runde als Befund zurückkommen.

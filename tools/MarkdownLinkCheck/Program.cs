@@ -3,8 +3,12 @@ using System.Text.RegularExpressions;
 
 namespace VideoWebPlayer.Tools.MarkdownLinkCheck;
 
+/// <summary>Entry point of the Markdown link check tool.</summary>
 public static partial class Program
 {
+    /// <summary>Runs the Markdown link check against the given repository root.</summary>
+    /// <param name="args">Command-line arguments. Supports <c>--root &lt;path&gt;</c>.</param>
+    /// <returns>0 if all local links are valid, 1 otherwise.</returns>
     public static int Main(string[] args)
     {
         var root = Directory.GetCurrentDirectory();
@@ -33,8 +37,15 @@ public static partial class Program
     }
 }
 
+/// <summary>Result of a Markdown link check run.</summary>
+/// <param name="CheckedFiles">Number of Markdown files that were scanned.</param>
+/// <param name="CheckedLinks">Number of local links that were checked.</param>
+/// <param name="Diagnostics">Human-readable diagnostic lines for every invalid local link found.</param>
+/// <param name="Errors">The subset of <paramref name="Diagnostics"/> that represent actual failures.</param>
+/// <returns>The constructed result instance.</returns>
 public sealed record LinkCheckResult(int CheckedFiles, int CheckedLinks, IReadOnlyList<string> Diagnostics, IReadOnlyList<string> Errors);
 
+/// <summary>Checks that local links in Markdown files point to files/anchors that actually exist.</summary>
 public static partial class MarkdownLinkChecker
 {
     private static readonly string[] IgnoredDirectories =
@@ -48,6 +59,9 @@ public static partial class MarkdownLinkChecker
         "Sub-Repository"
     ];
 
+    /// <summary>Scans every Markdown file under <paramref name="rootDirectory"/> for broken local links.</summary>
+    /// <param name="rootDirectory">The repository root to scan.</param>
+    /// <returns>The aggregated check result.</returns>
     public static LinkCheckResult Check(string rootDirectory)
     {
         var root = Path.GetFullPath(rootDirectory);

@@ -61,6 +61,12 @@ MODIFIER_RE = re.compile(
     r'abstract|async|sealed|extern|partial|new|readonly)\s+'
 )
 PRAGMA_RE = re.compile(r"#\s*pragma\s+warning\s+disable\b(.+)", re.IGNORECASE)
+# A type declaration (class/struct/interface/record/record struct/enum), including a
+# positional record's primary constructor (e.g. "public sealed record Foo(int X);"),
+# has no return value. Without this, get_return_type() misreads the "(...)" parameter
+# list of a positional record as a method's parameter list and the type name as its
+# return type, wrongly demanding a <returns> tag on the type's own XML doc comment.
+TYPE_DECL_RE = re.compile(r'\b(?:class|struct|interface|enum|record)\b')
 
 
 def run(*args):
@@ -242,9 +248,12 @@ def extract_type_param_names(decl):
 def get_return_type(decl):
     """
     Returns the return type, or None if it cannot be determined
-    (e.g. constructor or fewer than two tokens before the parameter list).
+    (e.g. constructor, type declaration, or fewer than two tokens before the
+    parameter list).
     """
     stripped = MODIFIER_RE.sub('', decl).strip()
+    if TYPE_DECL_RE.search(stripped.split('(')[0]):
+        return None
     simplified = _simplify_generics(stripped)
     before_paren = simplified.split('(')[0].strip() if '(' in simplified else ''
     if not before_paren:

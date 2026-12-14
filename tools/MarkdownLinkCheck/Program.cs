@@ -42,7 +42,6 @@ public static partial class Program
 /// <param name="CheckedLinks">Number of local links that were checked.</param>
 /// <param name="Diagnostics">Human-readable diagnostic lines for every invalid local link found.</param>
 /// <param name="Errors">The subset of <paramref name="Diagnostics"/> that represent actual failures.</param>
-/// <returns>The constructed result instance.</returns>
 public sealed record LinkCheckResult(int CheckedFiles, int CheckedLinks, IReadOnlyList<string> Diagnostics, IReadOnlyList<string> Errors);
 
 /// <summary>Checks that local links in Markdown files point to files/anchors that actually exist.</summary>

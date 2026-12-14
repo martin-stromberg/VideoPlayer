@@ -7,11 +7,11 @@
 | 3 | Organisation | Ausgangsgraph `dotnet list VideoPlayer.sln package --include-transitive` vor Änderungen protokollieren | Offen | — |
 | 4 | Organisation | Alt-Datenbank `alt.db` aus dem Ausgangsstand erzeugen (Anwendungsstart mit eigener Verbindungszeichenfolge) | Offen | — |
 | 5 | Pakete – msTools | Releases von `martin-stromberg/msTools.Updater` per `gh release list` ermitteln, höchste SemVer-Version wählen | Offen | — |
-| 6 | Pakete – msTools | Releases von `martin-stromberg/msTools.Backup` per `gh release list` ermitteln, höchste SemVer-Version wählen | Offen | — |
+| 6 | Pakete – msTools | ~~Releases von `martin-stromberg/msTools.Backup` per `gh release list` ermitteln~~ — **entfällt** (Anwenderentscheidung 2026-12-14, Planänderung: `msTools.Backup` bleibt bei `1.1.0-RC.4`, separates Issue für den echten .NET-11-Upgrade mit Major-Wechsel) | Entfällt | — |
 | 7 | Pakete – msTools | Neue nupkg `msTools.Updater` nach `lib/packages` laden, alte nupkg per `git rm` entfernen | Offen | — |
-| 8 | Pakete – msTools | Neue nupkg `msTools.Backup` nach `lib/packages` laden, alte nupkg per `git rm` entfernen | Offen | — |
+| 8 | Pakete – msTools | ~~Neue nupkg `msTools.Backup` nach `lib/packages` laden~~ — **entfällt** (siehe Zeile 6, `msTools.Backup.1.1.0-RC.4.nupkg` bleibt unverändert liegen) | Entfällt | — |
 | 9 | Pakete – msTools | `PackageReference` `msTools.Updater` in `VideoWebPlayer.csproj` und `VideoWebPlayer.Tests.csproj` anheben | Offen | — |
-| 10 | Pakete – msTools | `PackageReference` `msTools.Backup` in `VideoWebPlayer.csproj` anheben | Offen | — |
+| 10 | Pakete – msTools | ~~`PackageReference` `msTools.Backup` in `VideoWebPlayer.csproj` anheben~~ — **entfällt** (siehe Zeile 6, `PackageReference`-Version bleibt `1.1.0-RC.4`) | Entfällt | — |
 | 11 | Zielframework | `VideoWebPlayer/VideoWebPlayer.csproj` auf `net11.0` umstellen (Hot-Reload-Eigenschaft unverändert lassen) | Offen | — |
 | 12 | Zielframework | `VideoWebPlayer.Client/VideoWebPlayer.Client.csproj` auf `net11.0` umstellen | Offen | — |
 | 13 | Zielframework | `VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj` auf `net11.0` umstellen | Offen | — |

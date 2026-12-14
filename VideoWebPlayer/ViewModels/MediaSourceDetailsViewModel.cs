@@ -5,7 +5,7 @@ using ClientModels = VideoWebPlayer.Client.Models;
 
 namespace VideoWebPlayer.ViewModels;
 
-internal sealed class MediaSourceDetailsViewModel
+internal sealed class MediaSourceDetailsViewModel : IDisposable
 {
     private readonly VideoWebPlayerClient _client;
     private readonly AuthenticationStateProvider _authStateProvider;
@@ -15,6 +15,7 @@ internal sealed class MediaSourceDetailsViewModel
     {
         _client = client;
         _authStateProvider = authStateProvider;
+        _authStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
     }
 
     public long? ActiveSourceId { get; private set; }
@@ -135,5 +136,16 @@ internal sealed class MediaSourceDetailsViewModel
         IsLoading = false;
         Page = 0;
         Entries.Clear();
+    }
+
+    // Abonniert, damit IsAuthenticated nicht veraltet zwischengespeichert bleibt; den
+    // tatsaechlich neuen Stand liest der naechste InitializeAsync-Aufruf ohnehin frisch ein.
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+    {
+    }
+
+    public void Dispose()
+    {
+        _authStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

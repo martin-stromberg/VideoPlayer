@@ -1,6 +1,7 @@
 ﻿@page "/"
 @using VideoWebPlayer.Components.Account.Pages.Shared
 @using VideoWebPlayer.Data
+@implements IDisposable
 @inject AuthenticationStateProvider AuthStateProvider
 @inject RecentEntryService RecentEntryService
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
@@ -34,6 +35,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         applicationTitle = await SettingsService.GetApplicationTitleAsync();
         var user = authState.User;
@@ -44,6 +46,14 @@
             await Client.EnsureAuthorizationTokenAsync(user);
             heroBackgroundStyle = $"--home-hero-image: url('api/pictures/hero-background?access_token={Client.AuthorizationToken}');";
         }
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }
 

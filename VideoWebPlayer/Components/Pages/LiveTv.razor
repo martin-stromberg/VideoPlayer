@@ -257,6 +257,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         isAuthenticated = auth.User.Identity?.IsAuthenticated == true;
         if (!isAuthenticated)
@@ -311,7 +312,14 @@ else
             streamErrorKind = null;
             unsupportedBrowser = false;
             _attachedSlotId = currentSlotId;
-            await JS.InvokeVoidAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
+            try
+            {
+                await JS.InvokeVoidAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
+            }
+            catch (JSDisconnectedException)
+            {
+                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+            }
         }
         else
         {
@@ -520,8 +528,12 @@ else
     private static double ProgressPercent(double position, double duration)
         => Math.Clamp(position / duration * 100d, 0d, 100d);
 
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
     public async ValueTask DisposeAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
         await _cts.CancelAsync();
         _timer?.Dispose();
         if (_pollTask is not null)

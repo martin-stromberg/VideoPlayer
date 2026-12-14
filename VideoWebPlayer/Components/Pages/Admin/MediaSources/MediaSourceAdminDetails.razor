@@ -9,6 +9,7 @@
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject ILogger<MediaSourceAdminDetails> Logger
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Quelle bearbeiten</PageTitle>
 
@@ -181,6 +182,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
 
@@ -444,6 +446,13 @@
         }
     }
 
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+    }
 }
 
 <style>

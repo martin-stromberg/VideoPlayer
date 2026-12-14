@@ -9,6 +9,7 @@
 @inject ILogger<MediaSourceAdmin> Logger
 @inject VideoWebPlayer.Services.Backups.IBackgroundProcessingGate BackgroundGate
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Quellen verwalten</PageTitle>
 
@@ -136,6 +137,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
 
@@ -232,6 +234,14 @@
             isFullScanRunning = false;
             await InvokeAsync(StateHasChanged);
         }
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }
 

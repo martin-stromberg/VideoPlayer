@@ -8,6 +8,7 @@
 @inject ILogger<MediaSourceExplorer> Logger
 @inject VideoWebPlayer.Services.Backups.IBackgroundProcessingGate BackgroundGate
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Dateiexplorer</PageTitle>
 
@@ -116,6 +117,11 @@
 
     private bool isRescanRunning;
     private string? rescanStatus;
+
+    protected override void OnInitialized()
+    {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
+    }
 
     protected override async Task OnParametersSetAsync()
     {
@@ -276,5 +282,13 @@
             isRescanRunning = false;
             await InvokeAsync(StateHasChanged);
         }
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

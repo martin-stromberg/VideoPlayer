@@ -2,6 +2,7 @@
 @using VideoWebPlayer.Client
 @using VideoWebPlayer.Client.Models
 @inject VideoWebPlayerClient Client
+@implements IDisposable
 
 @if (isAdmin && Entry is DtoTVShow or DtoMovieCollection)
 {
@@ -68,6 +69,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         isAdmin = authState.User.Identity?.IsAuthenticated == true && authState.User.HasClaim("IsAdmin", "True");
     }
@@ -143,5 +145,13 @@
         {
             isSaving = false;
         }
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

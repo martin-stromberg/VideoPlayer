@@ -1,6 +1,7 @@
 @page "/admin"
 @inject AuthenticationStateProvider AuthStateProvider
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Einrichtung</PageTitle>
 
@@ -72,7 +73,16 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

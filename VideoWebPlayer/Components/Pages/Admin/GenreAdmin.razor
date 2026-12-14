@@ -10,6 +10,7 @@
 @inject AuthenticationStateProvider AuthStateProvider
 @inject IWebHostEnvironment Env
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Genres</PageTitle>
 
@@ -166,10 +167,19 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
         if (isAdmin)
             await ReloadGenres();
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 
     private async Task ReloadGenres()

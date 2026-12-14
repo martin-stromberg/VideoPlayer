@@ -8,6 +8,7 @@
 @inject NavigationManager NavigationManager
 @inject ILogger<PlaylistDetail> Logger
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Playlist</PageTitle>
 
@@ -407,6 +408,7 @@ else if (playlist is not null)
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         // Only decides whether the "oeffentlich" toggle is offered (same claim check as the other admin
         // UI); the server independently verifies administrator status against the user record.
@@ -833,4 +835,12 @@ else if (playlist is not null)
         => selectedEntry is not null && entriesList is not null && IsOwner
             ? entriesList.RemoveEntryAsync(selectedEntry)
             : Task.CompletedTask;
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+    }
 }

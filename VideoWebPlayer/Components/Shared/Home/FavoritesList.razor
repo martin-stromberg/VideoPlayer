@@ -5,6 +5,7 @@
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Services.EventManager EventManager
+@implements IDisposable
 
 @code {
     public List<DtoFavoriteEntry> Favorites { get; set; } = new();
@@ -17,6 +18,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         await LoadFavoritesAsync();
@@ -130,6 +132,14 @@
     private void PublishStatus(string message)
     {
         EventManager.Publish(new BackgroundProcessingStatusEvent(message, DateTimeOffset.Now));
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }
 

@@ -116,7 +116,14 @@
     {
         if (firstRender && RecentEntries.Any())
         {
-            await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".recent-entries-list");
+            try
+            {
+                await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".recent-entries-list");
+            }
+            catch (JSDisconnectedException)
+            {
+                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+            }
         }
     }
 }

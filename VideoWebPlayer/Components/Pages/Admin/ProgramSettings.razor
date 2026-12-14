@@ -9,6 +9,7 @@
 @inject AuthenticationStateProvider AuthStateProvider
 @inject UserManager<ApplicationUser> UserManager
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Allgemein</PageTitle>
 
@@ -166,6 +167,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = auth.User;
         isAdmin = user.HasClaim("IsAdmin", "True");
@@ -195,6 +197,14 @@ else
         // Admin-Haekchen sind deaktiviert, aber trotzdem in der Auswahl repräsentiert.
         foreach (var admin in users.Where(u => u.IsAdmin))
             model.TvSenderAllowedUserIds.Add(admin.Id);
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 
     private void OnTvSenderUserToggled(string userId, bool selected)

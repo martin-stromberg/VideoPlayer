@@ -6,6 +6,7 @@
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Services.EventManager EventManager
+@implements IDisposable
 
 @code {
     private List<ContinueWatchingDto> Items = new();
@@ -24,6 +25,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         await LoadItemsAsync();
@@ -96,7 +98,14 @@
     {
         if (firstRender && Items.Any())
         {
-            await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".continue-watching-list");
+            try
+            {
+                await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".continue-watching-list");
+            }
+            catch (JSDisconnectedException)
+            {
+                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+            }
         }
     }
 
@@ -132,6 +141,14 @@
     private void PublishStatus(string message)
     {
         EventManager.Publish(new BackgroundProcessingStatusEvent(message, DateTimeOffset.Now));
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }
 

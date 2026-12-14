@@ -389,6 +389,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = auth.User;
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
@@ -757,11 +758,15 @@ else
         public long MaxUploadSizeBytes => ToBytes(MaxUploadSize, MaxUploadSizeUnit);
     }
 
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
     public void Dispose()
     {
         stateSubscription.Dispose();
         backupStatusCts?.Cancel();
         backupStatusTimer?.Dispose();
         backupStatusCts?.Dispose();
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

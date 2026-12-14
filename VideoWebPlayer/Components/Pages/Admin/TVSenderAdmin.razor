@@ -1274,6 +1274,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
         if (!isAdmin)
@@ -1879,12 +1880,16 @@ else
         return d.SchedulableCount == 0 ? $"Nicht planbar: {text}" : text;
     }
 
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
     public void Dispose()
     {
         disposed = true;
         refreshCts?.Cancel();
         standbySearchDebounceCts?.Cancel();
         standbySearchDebounceCts?.Dispose();
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 
     // Anzeigename des aktuell gewählten Standby-Clips; ein gelöschtes Medium bleibt als

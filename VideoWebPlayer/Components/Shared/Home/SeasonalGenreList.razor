@@ -30,6 +30,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         try
@@ -88,9 +89,13 @@
         _ => throw new InvalidOperationException("Unsupported seasonal media type.")
     };
 
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
     public void Dispose()
     {
         disposed = true;
         expiryTimer?.Dispose();
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

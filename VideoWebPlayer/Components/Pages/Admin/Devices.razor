@@ -8,6 +8,7 @@
 @inject UserManager<ApplicationUser> UserManager
 @inject AuthenticationStateProvider AuthStateProvider
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>Geraete</PageTitle>
 
@@ -192,6 +193,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        AuthStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
         var auth = await AuthStateProvider.GetAuthenticationStateAsync();
         var user = auth.User;
         isAdmin = user.HasClaim("IsAdmin", "True");
@@ -299,5 +301,13 @@ else
             confirmRevoke = false;
         }
         await LoadAsync();
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+        => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        AuthStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }

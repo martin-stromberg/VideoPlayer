@@ -57,7 +57,17 @@
 
         var newEntries = await Vm.LoadNextPageAsync(sourceId);
 
-        if (!long.TryParse(await JS.InvokeAsync<string>("getSelectedMediaItem"), out var selectedId))
+        string? selectedIdRaw = null;
+        try
+        {
+            selectedIdRaw = await JS.InvokeAsync<string>("getSelectedMediaItem");
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+        }
+
+        if (!long.TryParse(selectedIdRaw, out var selectedId))
             selectedId = 0;
 
         if (Vm.ActiveSourceId == sourceId && selectedId != 0 && newEntries.Count > 0 && !newEntries.Any(e => e.Id == selectedId))
@@ -67,7 +77,16 @@
         }
 
         if (Vm.ActiveSourceId == sourceId)
-            await JS.InvokeVoidAsync("setSelectedMediaItem", "0");
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("setSelectedMediaItem", "0");
+            }
+            catch (JSDisconnectedException)
+            {
+                // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+            }
+        }
 
         StateHasChanged();
     }
@@ -118,7 +137,14 @@
         }
 
         // Scrollposition der Medienliste wiederherstellen
-        await JS.InvokeVoidAsync("restoreScrollPosition", ".media-grid");
+        try
+        {
+            await JS.InvokeVoidAsync("restoreScrollPosition", ".media-grid");
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+        }
     }
 
     private bool IsInitialLoadCurrent(long sourceId, int initialLoadVersion, bool requirePendingLoad = true)
@@ -135,8 +161,15 @@
     private async Task OnMovieSelected(ApiModels.MediaEntryDto movie)
     {
         // Scrollposition speichern
-        await JS.InvokeVoidAsync("setSelectedMediaItem", movie.Id.ToString());
-        await JS.InvokeVoidAsync("saveScrollPosition", ".media-grid");
+        try
+        {
+            await JS.InvokeVoidAsync("setSelectedMediaItem", movie.Id.ToString());
+            await JS.InvokeVoidAsync("saveScrollPosition", ".media-grid");
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+        }
         if (!string.IsNullOrEmpty(movie.Url))
             Navigation.NavigateTo(movie.Url);
     }
@@ -146,7 +179,14 @@
         Vm.ResetEntries();
         await LoadNextPageAsync(Id);
         _dotNetObjectReference ??= DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
+        try
+        {
+            await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+        }
     }
 
     private async Task OnSearchKeyDown(KeyboardEventArgs e)
@@ -163,7 +203,14 @@
         Vm.ResetEntries();
         await LoadNextPageAsync(Id);
         _dotNetObjectReference ??= DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
+        try
+        {
+            await JS.InvokeVoidAsync("observeBottom", BottomMarker, _dotNetObjectReference);
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
+        }
     }
 
     public async ValueTask DisposeAsync()

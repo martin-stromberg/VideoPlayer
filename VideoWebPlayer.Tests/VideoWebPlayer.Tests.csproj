@@ -10,8 +10,26 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="bunit" Version="2.15.2" />
-    <!-- Transitive Festlegung wegen GHSA-rqwp-67g9-2w53 (Quelle: bunit 2.15.2 -> Microsoft.AspNetCore.Components.* 11.0.1). -->
+    <!-- Hebt die ueber bunit 2.15.2 -> Microsoft.AspNetCore.Components.Forms 11.0.0 transitiv bezogene Version
+         auf die einheitliche Microsoft-Paketlinie 11.0.1 an; GHSA-rqwp-67g9-2w53 betrifft nur 10.0.0-10.0.15,
+         nicht 11.0.0 - diese Festlegung dient nur der Versionskonsistenz, nicht einer Sicherheitsluecke. -->
     <PackageReference Include="Microsoft.Extensions.Validation" Version="11.0.1" />
+    <!-- Dieselbe Versionskonsistenz wie bei Microsoft.Extensions.Validation oben: bunit 2.15.2 zieht ueber
+         Microsoft.AspNetCore.Components.Forms/Web 11.0.0 die folgenden elf Pakete transitiv ebenfalls auf
+         11.0.0, waehrend der Rest der Anwendung durchgehend auf 11.0.1 steht. Keine der vier Advisories aus
+         Schritt 1 nennt eines dieser elf Pakete auf 11.0.0; die Festlegung dient ausschliesslich dazu, im
+         gesamten Projekt (inkl. Testprojekt) keine Microsoft-Paketversion unterhalb 11.0.1 zu fuehren. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authorization" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Analyzers" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Forms" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Metadata" Version="11.0.1" />
+    <PackageReference Include="Microsoft.JSInterop" Version="11.0.1" />
+    <PackageReference Include="Microsoft.JSInterop.WebAssembly" Version="11.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="11.0.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
@@ -19,8 +37,9 @@
     <PackageReference Include="Moq" Version="4.21.0" />
     <PackageReference Include="xunit.v3" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
-    <!-- Microsoft.Extensions.Logging.Abstractions entfernt (NU1510): wird unter net11.0 ueber das Shared
-         Framework gekuerzt, siehe handover.md Abschnitt "Fuer den Pruefer: per NU1510 entfernte Eintraege". -->
+    <!-- Microsoft.Extensions.Logging.Abstractions entfernt (NU1510): ist ab net11.0 Teil des Shared Framework
+         Microsoft.NETCore.App und wird deshalb beim Restore gekuerzt. Eine eigene PackageReference darauf
+         loest NU1510 erneut aus. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
     <PackageReference Include="msTools.Updater" Version="1.0.0-rc.1" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />

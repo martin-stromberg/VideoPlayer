@@ -11,8 +11,8 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Microsoft.Extensions.Logging.Abstractions und Microsoft.Extensions.Configuration.Abstractions entfernt (NU1510):
-         beide werden unter net11.0 ueber das Shared Framework gekuerzt, siehe handover.md Abschnitt
-         "Fuer den Pruefer: per NU1510 entfernte Eintraege". -->
+         beide sind ab net11.0 Teil des Shared Framework Microsoft.NETCore.App und werden deshalb beim Restore
+         gekuerzt. Eine eigene PackageReference auf eines der beiden loest NU1510 erneut aus. -->
     <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>

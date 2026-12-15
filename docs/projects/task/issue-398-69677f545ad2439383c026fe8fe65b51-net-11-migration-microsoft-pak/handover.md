@@ -542,15 +542,15 @@ Ergebnisse):
 
 ### Schritt 2: TFM und Pakete
 
-- **Stand vom:** 2026-12-14, Nachbesserung Iteration 3 (dritte und letzte laut `AGENTS.md` §4 erlaubte
-  Nachbesserungsrunde) inhaltlich abgeschlossen. Ursprüngliche Implementierung (Lifecycle-Schritt 6):
-  Commit `a40ae77` ff. Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`):
-  Commits `ed599a0`, `b3f4503`, `49f208f`, `574c582`, `5e45a2b`. Nachbesserung Iteration 3 (Review-Befunde
-  aus den jeweils zweiten Runden derselben Berichte, insbesondere der nicht wirksame BL0013-Fix): siehe
-  „Erledigt (Nachbesserung Iteration 3)" unten.
-- **Bearbeiter / Übernehmer:** Claude (Implementierung und beide Nachbesserungsrunden). Abnahme
-  (Lifecycle-Schritt 7, `AGENTS.md` §4) macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses
-  Implementierers.
+- **Stand vom:** 2026-12-15, Dokumentationsnachzug nach der dritten Nachbesserungsrunde durch Devin auf
+  ausdrücklichen Nutzerauftrag fortgesetzt. Ursprüngliche Implementierung (Lifecycle-Schritt 6): Commit `a40ae77` ff.
+  Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`): Commits `ed599a0`, `b3f4503`,
+  `49f208f`, `574c582`, `5e45a2b`. Nachbesserung Iteration 3 (insbesondere der nicht wirksame BL0013-Fix): siehe
+  „Erledigt (Nachbesserung Iteration 3)" unten. Die vier danach verbliebenen Punkte aus `review.md` waren reine
+  Dokumentationspunkte und sind unter „Erledigt (Dokumentationsnachzug durch Devin, 2026-12-15)" beschrieben.
+- **Bearbeiter / Übernehmer:** Claude (Implementierung und beide Nachbesserungsrunden), Devin (Fortsetzung des
+  unterbrochenen Lifecycle-Zwischenstands ab 2026-12-15, Dokumentationsnachzug). Abnahme (Lifecycle-Schritt 7,
+  `AGENTS.md` §4) macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses Implementierers.
 
 **Für den Prüfer: per NU1510 entfernte Einträge**
 
@@ -608,15 +608,15 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   (`actions/setup-dotnet@v6` jetzt nur noch `11.0.x`), `dotnet-reportgenerator-globaltool` `5.5.11` → `5.6.3`
   (natives `net11.0`-Tool-Asset, Apache-2.0), Playwright-Installationspfad auf
   `VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1`. Alle fünf Dateien als YAML validiert.
-- **CI-äquivalenter Lauf vollständig durchgeführt** (Ablauf E, siehe Paketmatrix Abschnitt 8 für alle
-  Zahlen/Befehle/Exit-Codes): Restore, Build Debug+Release, statische Prüfung (Gate 3,
-  `TreatWarningsAsErrors=true`), Sicherheitsaudit vorher/nachher, reguläre Testsuite (2578/2578), OsInterface-
-  Lane (430/433, 2 übersprungen, 1 Einzelfehlschlag — siehe „Tests"), drei bekannte instabile Tests je 5×
-  einzeln wiederholt (alle stabil), volle ungefilterte Debug-Suite, `MarkdownLinkCheck.Tests` (6/6),
-  `SecretScan` (Exit 0), ReportGenerator 5.6.3 mit `COREHOST_TRACE`-Beleg (natives `net11.0`-Asset, kein
-  Roll-Forward über die Hauptversion, 94,3 % Zeilenabdeckung), Publish `win-x64`/`linux-x64` self-contained
-  (Runtime `11.0.1` in `runtimeconfig.json`/`deps.json`, native Assets, msTools-DLLs vorhanden, kein
-  Hot-Reload-Artefakt).
+- **CI-äquivalenter Lauf vollständig durchgeführt und im Endstand belegt** (Ablauf E, siehe Paketmatrix
+  Abschnitt 8 für alle Zahlen/Befehle/Exit-Codes): Restore, Build Debug+Release, statische Prüfung (Gate 3,
+  `TreatWarningsAsErrors=true`), Sicherheitsaudit vorher/nachher, reguläre Testsuite mit Abdeckung (2578/2578),
+  OsInterface-Lane im Endstand (Erstlauf 428/433 mit drei Last-/Timing-Fehlschlägen, Retry/Einzelwiederholungen ohne
+  dauerhaften Ausfall — siehe „Tests"), drei bekannte instabile Tests je 5× einzeln wiederholt (15/15 stabil), volle
+  ungefilterte Debug-Suite, `MarkdownLinkCheck.Tests` (6/6), `SecretScan` (Exit 0), ReportGenerator 5.6.3 mit
+  `COREHOST_TRACE`-Beleg (natives `net11.0`-Asset, kein Roll-Forward über die Hauptversion, 94,3 % Zeilenabdeckung),
+  Publish `win-x64`/`linux-x64` self-contained (Runtime `11.0.1` in `runtimeconfig.json`/`deps.json`, native Assets,
+  msTools-DLLs vorhanden, kein Hot-Reload-Artefakt).
   **Korrektur (Iteration 2, Prüfbefund):** Die obige Aussage „statische Prüfung (Gate 3) … Exit 0, 0
   Warnungen" war ein Leerlauf-Artefakt eines inkrementellen Builds, kein echter Nachweis. Ein echter, frischer
   Lauf (`dotnet clean`, vollständiges Entfernen von `bin`/`obj`, `dotnet restore`, dann `dotnet build
@@ -736,27 +736,46 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
     instabilen Tests je 3× einzeln). Die falsche Behauptung „`tools/MarkdownLinkCheck.Tests` … aus dem
     regulären Lauf oben enthalten" und der ungültige `-- .`-Aufruf (das Tool kennt nur `--root <Pfad>`,
     siehe `tools/MarkdownLinkCheck/Program.cs`) wurden als Fehler der Iteration-2-Fassung markiert statt
-    stillschweigend ersetzt. Abdeckungsbericht und Publish (E.7/E.10) bewusst **nicht** erneut ausgeführt
-    (aus Zeitgründen in dieser letzten Nachbesserungsrunde zurückgestellt, ehrlich als offen ausgewiesen).
+    stillschweigend ersetzt. Abdeckungsbericht und Publish (E.7/E.10) wurden in dieser Nachbesserungsrunde bewusst **nicht** erneut
+    ausgeführt (aus Zeitgründen zurückgestellt und damals ehrlich als offen ausgewiesen); der später ergänzte
+    Endstandsnachweis in der Paketmatrix schließt diese Lücke.
+
+**Erledigt (Dokumentationsnachzug durch Devin, 2026-12-15)**
+- Auf ausdrücklichen Nutzerauftrag wurde die unterbrochene Arbeit nach der dritten Nachbesserungsrunde fortgesetzt.
+  Die vier verbliebenen Punkte aus `review.md` waren ausschließlich Dokumentationspunkte; Code, Paketdateien und CI
+  wurden dafür nicht geändert.
+- Paketmatrix Abschnitt 8 wurde um den Unterabschnitt „Endstandsnachweis" ergänzt: E.5/E.8/E.9 und die vorgeschriebenen
+  Einzelwiederholungen wurden am 2026-12-15 nachgestellt; E.6/E.7/E.10 wurden aus der unabhängigen dritten Plan-Review
+  auf dem code-relevanten Endstand `0f2e252` übernommen. Ablauf D wurde mit kontrollierten Starts der Release-Ausgabe
+  und `dotnet ef migrations list --connection` ergänzt. Die zuvor falschen oder ungenauen Nachweise zum Playwright-
+  Installationsbefehl, zur Zahl der Linkprüfungsdateien und zu den Instabilitätsläufen wurden korrigiert beziehungsweise
+  als Iterationsstände eingeordnet.
+- Paketmatrix Abschnitte 1/3 wurden korrigiert: vollständige TFM-/Asset-Angaben zu `System.IdentityModel.Tokens.Jwt`,
+  tatsächliche `Microsoft.Extensions.Validation`-Kette (`bunit` → `Components.Web` → `Components.Forms`), sieben statt
+  acht Zellen in der `msTools.Updater`-Zeile samt `VideoWebPlayer.Tests`, und BL0018 ist in der ausgelieferten
+  Analyzer-Version nicht vorhanden (statt „feuert vermutlich aus engeren Bedingungen nicht").
+- `docs/RELEASE_NOTES.md` (EN/DE) nennt jetzt den tatsächlichen Auslöser der Auth-Status-Änderung (Identity-
+  Revalidierung bei geändertem Security-Stamp oder gelöschtem Benutzer, nicht „Abmeldung in einem anderen Tab") und
+  beschreibt ausdrücklich die sichtbare Folge („Nicht autorisiert" beziehungsweise Anmeldehinweis statt veralteter
+  Administrator-Oberfläche).
+- Die Testzahlen und Entscheidungen in diesem Handover wurden auf den Endstand aktualisiert; die sichtbare
+  Verhaltensänderung des echten BL0013-Fixes ist unter „Entscheidungen" dokumentiert.
+- Die im Lifecycle formal fehlenden aktuellen Artefakte `review-code.md`, `review-usability.md` und `test-results.md`
+  wurden ergänzt. Weil keine ausdrückliche Nutzeranweisung zur Nutzung von Subagenten vorlag, sind sie als direkte
+  Endstandskonsolidierung gekennzeichnet und ersetzen nicht die unabhängige Projekt-Abnahme. `test-results.md` meldet
+  ehrlich weiterhin „Fehler vorhanden", weil die vollständig parallelisierte OsInterface-Lane in zwei Endstandsläufen
+  nicht grün war, obwohl alle betroffenen Tests einzeln wiederholt grün liefen.
 
 **Offen**
-- Abnahme (Lifecycle-Schritt 7) durch einen anderen Agenten/Lauf (`AGENTS.md` §4).
-- `BackupUploadE2ETests.BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` zeigte in der
-  vollen, parallelen OsInterface-Lane einen einmaligen Fehlschlag, lief aber einzeln 3/3 grün (siehe „Tests").
-  Nicht als bereits bekannter Flaky-Test eingestuft (`Retry-FlakyTests.ps1` kennt ihn nicht),
-  `Analyze-FlakyTestResults.ps1` stuft ihn als „beobachten" ein. Der Prüfer sollte das im Blick behalten,
-  falls er in künftigen Läufen erneut auffällt.
-- Im vollen, ungefilterten Debug-Volllauf (3011 Tests parallel) traten über mehrere Läufe dieser
-  Nachbesserungsrunde hinweg unterschiedliche Kombinationen aus denselben drei/vier bekannten instabilen
-  E2E-Tests als Einzelfehlschläge auf: `TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
-  `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` und
-  `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest` (alle `System.TimeoutException`), nie alle
-  drei gleichzeitig. Alle drei liefen einzeln mit eigenem Filter 3/3 grün (siehe Paketmatrix Abschnitt 8).
-  Last-/Timing-Effekt der vollen Parallelität des 3011-Test-Volllaufs, keine Regression durch diese
-  Nachbesserungsrunde — weiterhin zur Beobachtung vorgemerkt, falls sie in künftigen Volläufen wiederkehren.
-- Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf sind aufgegriffen
-  (siehe „Erledigt" und Paketmatrix); Hinweis 4 (EF-Migration/`ApplicationDbContext`) war gegenstandslos,
-  da keine Modelländerung aufgetreten ist.
+- **Formale Prozessentscheidung nach der dritten Plan-Review:** `review.md` trägt weiterhin den Status
+  „Offene Aufgaben vorhanden" und ist der abschließende Bericht der dritten Nachbesserungsrunde. Die dort genannten
+  vier Punkte waren reine Dokumentationspunkte und wurden am 2026-12-15 nachgezogen. Das macht den ursprünglichen
+  Review-Bericht aber nicht rückwirkend grün. Der Prozess verlangt daher weiterhin eine ausdrückliche Entscheidung:
+  Annahme mit der dokumentierten Auflage, dass die Dokumentationspunkte nachgezogen wurden, oder formale Blockade
+  (`blocked.md`). Diese Entscheidung darf nicht stillschweigend vom Bearbeiter getroffen werden.
+- Abnahme beziehungsweise projektseitige Prüfung durch einen anderen Agenten/Lauf (`AGENTS.md` §4) mit Bericht
+  `acceptance-schritt-2.md`. Der Implementierer/Dokumentationsnachbearbeiter schreibt diesen Bericht nicht selbst.
+- Kein fachlicher Implementierungspunkt aus `review.md`, `review-code.2.md` oder der Paketmatrix ist mehr offen.
 
 **Entscheidungen**
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
@@ -781,6 +800,13 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   immer mit einem vollständigen Seitenneuaufbau einher, der alle Komponenteninstanzen neu erzeugt — das
   Abonnement greift damit faktisch nie zur Laufzeit eines bestehenden Circuits. Für
   `MediaSourceDetailsViewModel.cs` wurde deshalb bewusst ein No-Op-Handler gewählt.~~
+- **Sichtbare Verhaltensänderung des echten BL0013-Fixes (bewusst dokumentiert):** Ändert sich der
+  Auth-Status in einem laufenden Circuit, zeigen betroffene Seiten jetzt sofort „Nicht autorisiert.“ beziehungsweise
+  den Anmeldehinweis statt der veralteten Administrator-Oberfläche. Praktisch ausgelöst wird das nur durch die
+  Identity-Revalidierung alle 30 Minuten bei geändertem Security-Stamp oder gelöschtem Benutzer, nicht durch eine
+  Abmeldung in einem anderen Browser-Tab. `MediaSourceExplorer` bricht in diesem Fall bereits vor dem Datenladen ab.
+  Das weicht von der ursprünglichen Planformulierung „Fachliches Verhalten ändert sich nicht" ab, ist aber die vom
+  Analyzer geforderte echte Behebung einer veralteten Client-Anzeige; serverseitige Berechtigungen bleiben unverändert.
 - Der Bearbeiter-Eintrag für Schritt 2 „aktiv" wurde wie im Plan vorgesehen über einen temporären
   Worktree auf dem Projekt-Branch committet (nicht direkt auf dem Schritt-Branch, abweichend von der in
   Schritt 1 geübten Praxis) und anschließend in den Schritt-Branch gemergt (Merge-Commit `6e8b676`). Beim
@@ -841,47 +867,44 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Separates Issue empfohlen.
 
 **Tests**
-- **Reguläre Lane (Release, ohne E2E/OsInterface-Filter), frisches `--results-directory`:** 2578/2578
-  bestanden, 0 fehlgeschlagen — deckt sich exakt mit dem Ausgangszustand.
-- **OsInterface-Lane (Release, `--filter "Category=OsInterface"`):** 430 bestanden, 2 übersprungen,
-  1 Fehlschlag (`BackupUploadE2ETests.BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack`,
-  Zeitüberschreitung bei der Navigationsprüfung nach dem Upload-Abbruch unter voller Last), 433 gesamt.
-  Einzeln mit eigenem Filter 3× wiederholt: 3/3 bestanden — kein dauerhafter Ausfall, ein neuer, unter
-  Isolation nicht reproduzierbarer Einzelfall. Ehrlich berichtet, nicht deaktiviert.
-- **Drei bekannte instabile Tests** (aus der Bestandsaufnahme), je 5× einzeln wiederholt: alle 5/5 grün
-  (`TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`,
-  `LiveTvClipBlocksE2ETests.LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`,
-  `TVSenderAdminClipBlocksE2ETests.Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay`).
-- **Volle ungefilterte Debug-Suite, letzter Stand (nach allen Code-Änderungen dieser Nachbesserungsrunde
-  inkl. der 7 nachgezogenen `AuthenticationStateTask`-Umstellungen und der BL0016-Konsolidierung):**
-  3007 bestanden, 2 übersprungen, 2 Fehlschläge, 3011 gesamt
-  (`TvSenderOnAirE2ETests.Admin_TogglesBackOnAir_StreamAndPlayerResume`,
-  `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, beide Zeitüberschreitung
-  unter voller Parallelität). Ein früherer Volllauf in derselben Nachbesserungsrunde zeigte stattdessen
-  `Admin_TogglesBackOnAir_StreamAndPlayerResume` und `PlaylistPlaybackE2ETests.PlaylistSkipLockedEntriesE2ETest`
-  als Fehlschläge — unterschiedliche Kombinationen aus denselben bekannten instabilen E2E-Tests je nach
-  Last beim jeweiligen Lauf, kein reproduzierbares Muster. Alle vier potenziell betroffenen Tests einzeln
-  mit eigenem Filter **je 3×** wiederholt: `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` 3/3,
-  `Admin_TogglesBackOnAir_StreamAndPlayerResume` 3/3, `PlaylistSkipLockedEntriesE2ETest` 3/3 (2 der 3
-  Wiederholungen brachen zunächst mit „Test Run Aborted" ab, Ursache war eine gleichzeitig laufende eigene
-  `dotnet build`/`clean`-Invocation mit Dateisperrkonflikt, kein Testfehlschlag; nach deren Abschluss sauber
-  3/3 grün), `BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` 3/3 — Last-/Timing-Effekt
-  des Volllaufs, keine Regression durch diese Nachbesserungsrunde. Details siehe Paketmatrix Abschnitt 8
-  „Nachbesserung Iteration 3".
-- `tools/MarkdownLinkCheck.Tests`: als eigener, von der Hauptsuite unabhängiger Lauf 6/6 bestanden (die
-  frühere Behauptung, dieser Lauf sei „aus dem regulären Lauf oben enthalten", war falsch und wurde in
-  Paketmatrix Abschnitt 8 korrigiert). `tools/SecretScan`: tatsächlich ausgeführt (nicht nur gebaut) →
-  Exit 0 („Secret scan passed."). Linkprüfer (`tools/MarkdownLinkCheck`), korrigierter Aufruf mit dem
-  tatsächlich unterstützten `--root`-Argument: „Markdown link check passed (270 files, 310 local links)".
-- msTools-Belegklassen (alle in Paketmatrix Abschnitt 9 und 9a genannten) liefen in der regulären Lane
-  bzw. im Debug-Volllauf mit, keine davon isoliert fehlgeschlagen.
+- Der vollständige dauerhafte Nachweis steht in `paketmatrix-schritt-2.md` Abschnitt 8, insbesondere im Unterabschnitt
+  „Endstandsnachweis". Dort sind Befehle, Exit-Codes und Zahlen für E.5–E.10, die Einzelwiederholungen und Ablauf D
+  zusammengeführt.
+- **Reguläre Lane (Release, mit Abdeckung):** 2578/2578 bestanden, 0 fehlgeschlagen (unabhängig auf dem
+  code-relevanten Endstand `0f2e252` nachgestellt). Abdeckungsbericht: ReportGenerator 5.6.3 auf dem nativen
+  `net11.0`-Asset, 94,3 % Zeilenabdeckung.
+- **OsInterface-Lane (Release, Endstand 2026-12-15):** Erstlauf 428 bestanden, 2 übersprungen, 3 Fehlschläge,
+  433 gesamt (`Admin_TogglesBackOnAir_StreamAndPlayerResume`, `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`,
+  `PlaylistSkipLockedEntriesE2ETest`) unter voller Parallelität. `Retry-FlakyTests.ps1` Exit 0 — der einzige
+  `[Flaky]`-markierte Fehlschlag wurde im Retry bestanden. Die beiden übrigen Tests wurden nach dem Testkonzept je 3×
+  einzeln wiederholt und sind 3/3 grün. `Analyze-FlakyTestResults.ps1` Exit 0: 0 Quarantäne-Kandidaten, vier Tests in
+  der Kategorie „beobachten". Ein Kontrolllauf derselben Lane endete ebenfalls mit Exit 1 (429 bestanden,
+  2 übersprungen, 2 Fehlschläge: erneut `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage` und
+  `PlaylistSkipLockedEntriesE2ETest`). Damit gibt es keinen dauerhaften Ausfall eines einzelnen Tests, aber eine
+  wiederkehrende Last-/Timing-Instabilität der parallelisierten Lane. Sie ist ehrlich dokumentiert, nicht deaktiviert
+  oder abgeschwächt.
+- **Drei bekannte instabile Tests (Endstand):** je 5× einzeln in Release wiederholt, insgesamt 15/15 grün
+  (`Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, `LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`,
+  `Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay`).
+- **Volle ungefilterte Debug-Suite auf `0f2e252`:** 3007 bestanden, 2 übersprungen, 2 Fehlschläge, 3011 gesamt
+  (`Admin_TogglesBackOnAir_StreamAndPlayerResume`, `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`) unter voller
+  Parallelität; beide einzeln wiederholt grün. Ebenfalls als Last-/Timing-Effekt dokumentiert.
+- `tools/MarkdownLinkCheck.Tests`: eigener Lauf 6/6 bestanden. `tools/SecretScan`: Exit 0. Linkprüfer: Exit 0 über alle
+  gefundenen lokalen Links; die konkrete Dateianzahl ist arbeitsverzeichnisabhängig und wird nicht mehr als fester
+  Vergleichswert behauptet.
+- msTools-Belegklassen (Paketmatrix Abschnitt 9/9a) liefen in den genannten Lanes grün.
 
 **Achtung**
 - Vor einer erneuten Bearbeitung unbedingt zuerst `plan.md`, `plan-check.md` und
   `paketmatrix-schritt-2.md` vollständig lesen — letztere enthält alle Lauf-Nachweise mit Befehl, Exit-Code
-  und Zahlen, nicht nur Behauptungen.
-- Der Prüfer sollte den Einzelfehlschlag von `BackupUploadE2ETests.
-  BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` in der OsInterface-Lane im Blick
-  behalten (siehe „Offen").
+  und Zahlen, nicht nur Behauptungen. Maßgeblich ist dort der Unterabschnitt „Endstandsnachweis".
+- Beobachtete, nicht dauerhafte E2E-Instabilitäten unter voller Parallelität:
+  `BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack`, `PlaylistSkipLockedEntriesE2ETest`,
+  `Admin_TogglesBackOnAir_StreamAndPlayerResume` und `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`
+  stehen in der Flaky-Analyse auf „beobachten"; es gibt keine Quarantäne-Empfehlung. Kein Test wurde deaktiviert
+  oder abgeschwächt.
+- Beim Start mit einer frischen Datenbank protokolliert die Anwendung den vorbestehenden Befund
+  `UX_Setups_SingleRow` beim parallelen Anlegen der Setup-Zeile. Das ist in beiden Versionen (net10/net11)
+  reproduzierbar, nicht durch diesen Schritt verursacht und gehört in einen separaten Auftrag.
 - Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf wurden aufgegriffen
   (siehe „Erledigt"); Hinweis 4 war gegenstandslos mangels Modelländerung.

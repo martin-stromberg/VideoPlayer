@@ -26,3 +26,11 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 | [ ] | 12c | Release Notes aktualisieren (Unteragent) | `docs/RELEASE_NOTES.md` |
 | [ ] | – | Feature-Verzeichnis löschen | – |
 | [ ] | – | Commit durchführen | – |
+
+## Hinweis zur Fortsetzung am 2026-12-15
+
+Devin hat den unterbrochenen Stand auf ausdrücklichen Nutzerauftrag direkt fortgesetzt. In dieser Devin-CLI-Umgebung
+dürfen Subagenten nur bei ausdrücklicher Nutzeranweisung gestartet werden; eine solche Anweisung lag nicht vor. Die
+aktuellen Endstandsartefakte `review-code.md`, `review-usability.md` und `test-results.md` sind deshalb als direkte
+Konsolidierung gekennzeichnet und ersetzen nicht die unabhängige Projekt-Abnahme nach `AGENTS.md` §4. Die formale
+Entscheidung zur dritten Plan-Review und zur nicht grünen parallelisierten OsInterface-Lane ist noch nicht getroffen.

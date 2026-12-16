@@ -7,7 +7,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
-| 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | aktiv | 2026-12-15 |
+| 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
 
 ## Übergabestand je Schritt
 
@@ -543,17 +543,17 @@ Ergebnisse):
 
 ### Schritt 2: TFM und Pakete
 
-- **Stand vom:** 2026-12-16, Untersuchung und Stabilisierung der parallelen OsInterface-Tests nach
-  Nutzeroption 3 durch Devin. Dokumentationsnachzug nach der dritten Nachbesserungsrunde wurde am 2026-12-15
-  abgeschlossen. Ursprüngliche Implementierung (Lifecycle-Schritt 6): Commit `a40ae77` ff.
-  Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`): Commits `ed599a0`, `b3f4503`,
-  `49f208f`, `574c582`, `5e45a2b`. Nachbesserung Iteration 3 (insbesondere der nicht wirksame BL0013-Fix): siehe
-  „Erledigt (Nachbesserung Iteration 3)" unten. Die vier danach verbliebenen Punkte aus `review.md` waren reine
-  Dokumentationspunkte und sind unter „Erledigt (Dokumentationsnachzug durch Devin, 2026-12-15)" beschrieben.
+- **Stand vom:** 2026-12-16, vollständig abgeschlossen und in den Projekt-Basisbranch gemergt
+  (Merge-Commit `d9edfde`). Die unabhängige Abnahme steht in `acceptance-schritt-2.md` und endet mit
+  **Anforderung vollständig erfüllt**. Der integrierte Schritt-Branch wurde nach ausdrücklicher
+  Anwenderbestätigung gelöscht. Implementierungshistorie: ursprüngliche Implementierung (Lifecycle-Schritt 6)
+  ab Commit `a40ae77`; Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`):
+  Commits `ed599a0`, `b3f4503`, `49f208f`, `574c582`, `5e45a2b`; Nachbesserung Iteration 3 und
+  Dokumentationsnachzug siehe die jeweiligen „Erledigt"-Abschnitte unten; Teststabilisierung in `43cebcb`.
 - **Bearbeiter / Übernehmer:** Claude (Implementierung und beide Nachbesserungsrunden), Devin (Fortsetzung des
-  unterbrochenen Lifecycle-Zwischenstands ab 2026-12-15, Dokumentationsnachzug und Teststabilisierung).
-  Abnahme (Lifecycle-Schritt 7, `AGENTS.md` §4) macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses
-  Implementierers.
+  unterbrochenen Lifecycle-Zwischenstands ab 2026-12-15, Dokumentationsnachzug, Teststabilisierung und
+  Projekt-Merge). Die Abnahme nach `AGENTS.md` §4 erfolgte durch einen ausdrücklich autorisierten frischen
+  Prüf-Subagenten ohne Implementiererkontext. Schritt fertig, kein Übernehmer nötig.
 
 **Für den Prüfer: per NU1510 entfernte Einträge**
 
@@ -822,11 +822,22 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   nicht unabhängig erstellt, der große Fremd-Lifecycle-Löschcommit `23806fb` erhöht den Reviewumfang, und additive
   Release-Notes-Korrekturen bleiben bewusst als Nachtrag statt Umschreiben bestehen.
 
+**Erledigt (Merge und Statussicherung, 2026-12-16)**
+- Abnahmebericht und Nutzerentscheidung wurden zunächst auf dem Schritt-Branch als Commit `45b10f2` gesichert.
+- Der Schritt-Branch wurde mit `git merge --no-ff` in den Projekt-Basisbranch gemergt (Merge-Commit `d9edfde`).
+  Es gab keine Basisänderungen seit dem Branchpunkt und keine Merge-Konflikte. Der Vergleich des gemergten Baums mit
+  dem abgenommenen Schritt-Branch war leer; die unabhängigen Build-, Test-, Publish- und Startnachweise gelten daher
+  unverändert für den Merge-Baum. Eine zusätzliche Integrationsprobe mit fremdem Code war nicht erforderlich.
+- Der vollständig integrierte lokale Schritt-Branch wurde nach ausdrücklicher Anwenderbestätigung mit
+  `git branch -d` gelöscht (letzter Stand `45b10f2`).
+- `steps.md`, diese Bearbeiter-Tabelle und die abgeleitete `status.html` werden mit dem Statussicherungscommit auf
+  `Fertig` nachgezogen.
+
 **Offen**
-- Merge dieses Schritt-Branches in den Projekt-Basisbranch, Integrationsprüfung, Statusumschaltung auf `Fertig` und
-  anschließende Löschung des integrierten Schritt-Branches gemäß project-Skill §6.4.
-- Kein fachlicher Implementierungspunkt aus `review.md`, `review-code.2.md`, der Paketmatrix oder
-  `acceptance-schritt-2.md` ist mehr offen.
+- Nichts in diesem Schritt.
+- Nächster ausführbarer Projektschritt gemäß `steps.md`: Schritt 3 „Logging auf der 11er-Linie absichern". Mit dem
+  Abschluss von Schritt 2 sind außerdem die Schritte 4 und 5 abhängigkeitsfrei; der Projektprozess wählt ohne andere
+  Anweisung den ersten offenen ausführbaren Schritt.
 
 **Entscheidungen**
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht

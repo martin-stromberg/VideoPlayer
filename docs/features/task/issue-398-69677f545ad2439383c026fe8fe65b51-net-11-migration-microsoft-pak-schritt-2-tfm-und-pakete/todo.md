@@ -32,5 +32,9 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 Devin hat den unterbrochenen Stand auf ausdrücklichen Nutzerauftrag direkt fortgesetzt. In dieser Devin-CLI-Umgebung
 dürfen Subagenten nur bei ausdrücklicher Nutzeranweisung gestartet werden; eine solche Anweisung lag nicht vor. Die
 aktuellen Endstandsartefakte `review-code.md`, `review-usability.md` und `test-results.md` sind deshalb als direkte
-Konsolidierung gekennzeichnet und ersetzen nicht die unabhängige Projekt-Abnahme nach `AGENTS.md` §4. Die formale
-Entscheidung zur dritten Plan-Review und zur nicht grünen parallelisierten OsInterface-Lane ist noch nicht getroffen.
+Konsolidierung gekennzeichnet und ersetzen nicht die unabhängige Projekt-Abnahme nach `AGENTS.md` §4.
+
+Nachtrag 2026-12-16: Die vom Anwender gewählte Untersuchung der parallelen OsInterface-Instabilität ist abgeschlossen.
+Die finale OsInterface-Release-Lane (431/2/0 von 433) und der vollständige Debug-Gesamtlauf (3009/2/0 von 3011) sind
+grün; Details stehen in `test-results.md`. Die formale Entscheidung zur dritten Plan-Review beziehungsweise zur
+Abnahme ist weiterhin nicht getroffen.

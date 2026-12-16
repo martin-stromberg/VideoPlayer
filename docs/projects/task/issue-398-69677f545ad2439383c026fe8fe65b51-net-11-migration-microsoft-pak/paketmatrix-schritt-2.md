@@ -407,6 +407,43 @@ Codestand nachgestellt.
   Microsoft.Extensions.Validation` → Exit 0 und bestätigt die Kette `bunit 2.15.2` →
   `Microsoft.AspNetCore.Components.Web` → `Microsoft.AspNetCore.Components.Forms` → `Microsoft.Extensions.Validation`.
 
+## 8a. Nachtrag 2026-12-16: parallele OsInterface-Stabilisierung
+
+Nach der Nutzerentscheidung für Option 3 wurde die wiederholt nicht grüne parallele OsInterface-Lane untersucht.
+Die dabei geänderten Dateien sind Test- und Diagnoseartefakte, kein Produktionscode:
+
+- `VideoWebPlayer.Tests/Helpers/PlaylistsE2ETestBase.cs`: zustandsgetriebene Mehrfachauswahl statt einmaliger
+  Klicks im Blazor-Circuit-Handover.
+- `VideoWebPlayer.Tests/PlaylistDetailInteractionE2ETests.cs`: gleiche Härtung für Kachelklicks, Enter-Auswahl
+  und das Öffnen des Cover-Panels.
+- `VideoWebPlayer.Tests/TvSenderOnAirE2ETests.cs`: Schutz der regellos geseedeten laufenden Slots vor der
+  Jugendschutz-Nachtsperre des asynchronen Sendeplan-Workers durch ausdrücklich `Unrestricted` gesetzten
+  Unknown-Rating-Modus sowie Warten auf die tatsächlich decodierte Off-Air-Bildantwort. Der Worker läuft im
+  Testhost weiter; die Running-Slot-Schutzregel der Produktion bleibt Teil der Ausführung.
+- `VideoWebPlayer.Tests/BackupUploadE2ETests.cs`: der künstlich angehaltene Upload wird erst freigegeben,
+  nachdem die Navigation das Upload-Element wirklich entfernt hat.
+- `docs/help/stabilitaet/os-interface-tests.md`: Ursachen, Grenzen und Wiederholnachweise.
+
+Die Gegenprobe ist testseitig belastbar: Ohne einen laufenden Slot scheitern die On-Air-Tests am erwarteten
+`GET /api/tv-sender/on-air`-Status 404 oder am fehlenden Cover. Damit wird nicht lediglich eine träge UI
+bestätigt. Die `Unrestricted`-Alterseinstufung ist dabei nur ein Testdaten-Setup, damit die produktive
+Running-Slot-Schutzregel überhaupt greifen kann; die Produktion bleibt unverändert.
+
+Lane-Nachweise:
+
+- Erste parallele Nachweislane nach den Härtungen: **430 bestanden, 2 übersprungen, 1 fehlgeschlagen, 433
+  gesamt, Exit 1**. Die vier ursprünglichen Flaky-Tests (`TvSenderOnAir` zweimal, `PlaylistSkipLockedEntries`,
+  `BackupUpload_NavigatingAwayDuringUpload`) waren darin bestanden; neu fiel nur
+  `CoverPanel_InvalidFile_ShowsTheServerValidationMessageInThePanel` beim noch nicht bereiten Upload-Eingabefeld.
+- Daraufhin wurde auch das Cover-Panel zustandsgetrieben gehärtet. Die finale vollständige parallele Lane lief am
+  2026-12-16 mit **431 bestanden, 2 übersprungen, 0 fehlgeschlagen, 433 gesamt, Exit 0** (Dauer 7 min 23 s). Darin
+  bestanden ausdrücklich `Admin_TogglesBackOnAir_StreamAndPlayerResume`,
+  `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, `PlaylistSkipLockedEntriesE2ETest`,
+  `BackupUpload_NavigatingAwayDuringUpload_AbortsWithoutRedirectBack` und
+  `CoverPanel_InvalidFile_ShowsTheServerValidationMessageInThePanel`. Der zusätzliche ungefilterte
+  Debug-Gesamtlauf lief ebenfalls grün: **3009 bestanden, 2 übersprungen, 0 fehlgeschlagen, 3011 gesamt, Exit 0**
+  (Dauer 8 min 24 s). Details und TRX-Zähler stehen in `test-results.md` des Schritts.
+
 ## 9. msTools-Kompatibilitätsnachweis
 
 - `msTools.Updater` 1.0.0-rc.1 unter `net11.0`: Anwendung erreicht gegen `alt.db` (vorhandene,

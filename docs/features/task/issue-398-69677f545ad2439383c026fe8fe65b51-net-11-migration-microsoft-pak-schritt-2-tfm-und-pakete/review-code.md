@@ -40,6 +40,18 @@ projektseitige unabhängige Abnahme nach `AGENTS.md` §4. Die fachlich unabhäng
 
 Keine neuen Befunde im Scope dieses Schritts.
 
+## Nachtrag 2026-12-16: Testinfrastruktur nach Nutzeroption 3
+
+Nach der Nutzerentscheidung für Option 3 wurde die wiederholte parallele OsInterface-Instabilität untersucht.
+Die Änderungen sind ausschließlich Test-/Diagnoseartefakte; Produktionscode wurde nicht geändert. Direkt geprüft
+wurden die vier betroffenen Testdateien, die Hilfsbasisklasse und die Stabilitätsdokumentation. Die Ursachen sind
+nicht migrationsbedingt, sondern zeit-/lastabhängige Testinfrastrukturprobleme: verlorene Klicks im
+Blazor-Circuit-Handover, durch den gehosteten Sendeplan-Worker verdrängte regellose Probedaten und ein zu früh
+freigegebener Upload-Gate beim Backup-Navigationstest. Die Gegenprobe ist belastbar: Zieltests liefen nach der
+Härtung wiederholt grün. Die vollständig parallele OsInterface-Endlane lief danach einmal vollständig grün
+(431 bestanden, 2 übersprungen, 0 fehlgeschlagen, 433 gesamt, Exit 0); der zusätzliche Debug-Gesamtlauf ist in
+`test-results.md` dokumentiert.
+
 ## Hinweise außerhalb des Scopes
 
 - `VideoPlayer.razor` deklariert `DisposeAsync()` ohne `@implements IAsyncDisposable`. Das ist vorbestehend,

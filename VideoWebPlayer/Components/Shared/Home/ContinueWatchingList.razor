@@ -4,7 +4,6 @@
 @rendermode InteractiveServer
 @inject IJSRuntime JS
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Services.EventManager EventManager
 
 @code {
@@ -22,9 +21,12 @@
 
     private ElementReference listRef;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         await LoadItemsAsync();
         await base.OnInitializedAsync();
@@ -96,7 +98,7 @@
     {
         if (firstRender && Items.Any())
         {
-            await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".continue-watching-list");
+            await JS.InvokeVoidIgnoringDisconnectAsync("enableHorizontalWheelScroll", ".continue-watching-list");
         }
     }
 
@@ -133,6 +135,7 @@
     {
         EventManager.Publish(new BackgroundProcessingStatusEvent(message, DateTimeOffset.Now));
     }
+
 }
 
 @if (Items.Any())

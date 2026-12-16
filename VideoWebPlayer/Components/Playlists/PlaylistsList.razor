@@ -4,7 +4,6 @@
 @using VideoWebPlayer.Client.Models
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject VideoWebPlayer.Client.IPlaylistApiClient PlaylistClient
-@inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 @implements IDisposable
@@ -192,6 +191,9 @@
         return null;
     }
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
         filter = FilterForLocation(NavigationManager.Uri) ?? filter;
@@ -200,7 +202,7 @@
         // reuses this component instance, so OnInitializedAsync does not run again: follow the location.
         NavigationManager.LocationChanged += OnLocationChanged;
 
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenSilentlyAsync(authState.User);
         genreOptions = await Client.RequestGenreOptionsAsync();
         await LoadPlaylistsAsync();

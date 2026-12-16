@@ -383,6 +383,8 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
         await _page.EvaluateAsync(
             "() => { const link = [...document.querySelectorAll('a.nav-link')].find(a => a.textContent.includes('Startseite')); if (link) link.click(); }");
         await Expect(_page).ToHaveURLAsync($"{_serverUrl}/");
+        await _page.Locator("input[type=file]").WaitForAsync(
+            new LocatorWaitForOptions { State = WaitForSelectorState.Detached, Timeout = 30_000 });
 
         chunkGate.SetResult();
         await _page.WaitForTimeoutAsync(2_000);

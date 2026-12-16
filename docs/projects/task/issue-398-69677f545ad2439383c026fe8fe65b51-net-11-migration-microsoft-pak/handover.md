@@ -7,7 +7,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
-| 2 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | aktiv | 2026-12-14 |
+| 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | aktiv | 2026-12-15 |
 
 ## Übergabestand je Schritt
 
@@ -76,6 +76,7 @@ unter `docs/features/task/issue-398-...-schritt-1-sdk-festlegen/` (Commit `cccba
   einen Hinweis zum Debug-Hot-Reload-Opt-in ergänzt. `README.md` und `docs/help/` geprüft: keine Änderung
   nötig (keine Treffer für Paketversionen oder Hot-Reload-Begriffe). Commit `2cd6f88`.
 - Vollständige Nachweiskette aus `plan.md` (Schritte 1–8) selbst durchlaufen, siehe „Tests" unten.
+
 
 **Offen**
 - Nichts im Rahmen dieses Schritts. Projektschritt 2 ist der nächste Schritt im Projekt (siehe den Punkt
@@ -539,3 +540,423 @@ Ergebnisse):
   Repositorys) konnten aus demselben Grund nicht automatisiert gelöscht werden. Der zugehörige Scratch-Worktree
   `D:\wt398c` selbst wurde über `git worktree remove --force` entfernt (das ist kein `rm`, sondern ein
   Git-Kommando, und wurde nicht blockiert).
+
+### Schritt 2: TFM und Pakete
+
+- **Stand vom:** 2026-12-16, Untersuchung und Stabilisierung der parallelen OsInterface-Tests nach
+  Nutzeroption 3 durch Devin. Dokumentationsnachzug nach der dritten Nachbesserungsrunde wurde am 2026-12-15
+  abgeschlossen. Ursprüngliche Implementierung (Lifecycle-Schritt 6): Commit `a40ae77` ff.
+  Nachbesserung Iteration 2 (Review-Befunde aus `review.2.md`/`review-code.2.md`): Commits `ed599a0`, `b3f4503`,
+  `49f208f`, `574c582`, `5e45a2b`. Nachbesserung Iteration 3 (insbesondere der nicht wirksame BL0013-Fix): siehe
+  „Erledigt (Nachbesserung Iteration 3)" unten. Die vier danach verbliebenen Punkte aus `review.md` waren reine
+  Dokumentationspunkte und sind unter „Erledigt (Dokumentationsnachzug durch Devin, 2026-12-15)" beschrieben.
+- **Bearbeiter / Übernehmer:** Claude (Implementierung und beide Nachbesserungsrunden), Devin (Fortsetzung des
+  unterbrochenen Lifecycle-Zwischenstands ab 2026-12-15, Dokumentationsnachzug und Teststabilisierung).
+  Abnahme (Lifecycle-Schritt 7, `AGENTS.md` §4) macht laut Vorgabe ein anderer Agent/Lauf ohne Kontext dieses
+  Implementierers.
+
+**Für den Prüfer: per NU1510 entfernte Einträge**
+
+Drei der 13 direkten Microsoft-`PackageReference`-Einträge wurden unter `net11.0` vom Shared Framework
+gekürzt (NU1510) und deshalb entfernt statt unterdrückt (Designentscheidung aus `plan.md`):
+
+| Projekt | Paket-ID | alte Version | NU1510-Meldung | liefert jetzt |
+|---|---|---|---|---|
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Logging.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Tests` | `Microsoft.Extensions.Logging.Abstractions` | 10.0.16 | dieselbe Meldung | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
+| `VideoWebPlayer.Client` | `Microsoft.Extensions.Configuration.Abstractions` | 10.0.16 | „PackageReference Microsoft.Extensions.Configuration.Abstractions wird nicht gekürzt. Dieses Paket ist automatisch verfügbar und muss nicht explizit referenziert werden. Entfernen Sie das PackageReference-Element." | `Microsoft.NETCore.App` 11.0.1 (Shared Framework) |
+
+Rohbeleg: `dotnet restore` nach der ersten Versionsanhebung (vor Entfernung) schlug mit genau diesen drei
+NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln` ohne `NU`-Warnungen.
+
+**Erledigt**
+- Lifecycle-Schritte 1–5c vollständig durchlaufen. Artefakte liegen unter
+  `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete/`
+  (Commit `fc0392e`): `requirement.md`, `inventory.md` samt `inventory/` (Pakete, Modelle, Logik, CI,
+  Tests, Rohbelege unter `inventory/test-results/`), `plan.md`, `plan-check.md`,
+  `issue-398-...-schritt-2-tfm-und-pakete-tasks.md`.
+- Bestandsaufnahme: Ausgangszustand vollständig erfasst (14 direkte `Microsoft.*`-IDs auf `10.0.16`, EF-Core-
+  Modellvergleich ohne ausstehende Änderung, Build/Testlauf im Ausgangszustand grün, CI-Playwright-Pfade und
+  .NET-10-Laufzeit-Bereitstellung identifiziert).
+- Planung: zwei Durchläufe `/plan` + zwei Durchläufe `/plan-check`. Erster `/plan-check`-Durchlauf fand
+  „Plan lückenhaft" (drei Pflichtlücken: nicht ausführbarer Abdeckungsbericht-Nachweis mit
+  `DOTNET_ROLL_FORWARD=Disable`, falsche technische Begründung für die ReportGenerator-Anhebung auf
+  `5.6.3`, fehlender SQLite-Test im bedingten EF-Migrationsfall bei Unique-Index/Fremdschlüssel/
+  Löschverhalten). Ein zweiter Planungsdurchlauf hat alle drei behoben; der zweite `/plan-check`-Durchlauf
+  bestätigt „Plan vollständig" (mit nicht blockierenden Hinweisen, siehe „Offen").
+- Anwenderentscheidung zu den offenen Punkten und Scope-Ausschlüssen aus `plan.md` eingeholt und
+  dokumentiert (2026-12-14): Beide ursprünglich offenen Punkte gemäß Empfehlung aufgelöst
+  (`msTools.Updater` → `1.0.0-rc.1` mit Lizenz-/Verhaltens-Dokumentation; `msTools.Backup` zunächst gemäß
+  Empfehlung auf `2.0.0-RC.1` vorgesehen, dann durch die unten beschriebene Mid-Task-Planänderung auf
+  unverändert `1.1.0-RC.4` revidiert), alle acht Scope-Ausschlüsse stehen auf Status „bestätigt (Anwender,
+  2026-12-14)".
+- Planungscommit `fc0392e` erstellt (Lifecycle-Schritt 5c).
+- **Mid-Task-Planänderung (2026-12-14):** Eine parallel laufende Agenten-Session hat `plan.md` noch während
+  der Implementierung live editiert: `msTools.Backup` bleibt in diesem Schritt bei `1.1.0-RC.4`
+  (unverändert), nur `msTools.Updater` wird auf `1.0.0-rc.1` angehoben. Übernommen mit Commit `1862e2a`
+  (plan.md) und `7e66a92` (zugehöriger Aufgaben-Tracker im Feature-Ordner). Zum Zeitpunkt der Nachricht war
+  `msTools.Backup` in diesem Lauf noch nicht angefasst, es war also nichts rückgängig zu machen.
+- **TFM/Paketanhebung (Commit `a40ae77`):** Alle sechs Projekte auf `net11.0`. 13 direkte
+  Microsoft-`PackageReference`-Einträge plus zwei transitive Festlegungen (`Microsoft.Bcl.Cryptography`,
+  `Microsoft.Extensions.Validation`) auf `11.0.1`. Drei Einträge per NU1510 entfernt (siehe Abschnitt oben).
+  `msTools.Updater` auf `1.0.0-rc.1` (neues nupkg aus `martin-stromberg/msTools.Updater` v1.0.0-rc.1 bezogen,
+  altes `0.11.0-rc.6`-nupkg per `git rm` entfernt). `msTools.Backup` unverändert `1.1.0-RC.4`.
+- **Eigenständiger Fix (Commit `b34a2ef`):** `tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj` und
+  `tools/SecretScan/SecretScan.csproj` (beide Nicht-Test-Projekte) hatten keine
+  `GenerateDocumentationFile`/`WarningsAsErrors=CS1591`-Einstellung, was der `csproj-xmldoc-check.py`-Hook
+  bei jedem Commit mit diesen Dateien blockierte (die Ausnahme des Hooks gilt nur für `.Tests`-Pfade). Vor
+  der eigentlichen TFM-Anhebung in einem eigenen Commit nachgezogen, inkl. XML-Dokumentation in
+  `tools/MarkdownLinkCheck/Program.cs` (`Program`, `Main`, `LinkCheckResult`, `MarkdownLinkChecker`, `Check`).
+- **CI-Workflows (Commit `33ca2b4`):** Übergangs-.NET-10-Laufzeit aus allen fünf CI-Dateien entfernt
+  (`actions/setup-dotnet@v6` jetzt nur noch `11.0.x`), `dotnet-reportgenerator-globaltool` `5.5.11` → `5.6.3`
+  (natives `net11.0`-Tool-Asset, Apache-2.0), Playwright-Installationspfad auf
+  `VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1`. Alle fünf Dateien als YAML validiert.
+- **CI-äquivalenter Lauf vollständig durchgeführt und im Endstand belegt** (Ablauf E, siehe Paketmatrix
+  Abschnitt 8 für alle Zahlen/Befehle/Exit-Codes): Restore, Build Debug+Release, statische Prüfung (Gate 3,
+  `TreatWarningsAsErrors=true`), Sicherheitsaudit vorher/nachher, reguläre Testsuite mit Abdeckung (2578/2578),
+  OsInterface-Lane im Endstand (Erstlauf 428/433 mit drei Last-/Timing-Fehlschlägen, Retry/Einzelwiederholungen ohne
+  dauerhaften Ausfall — siehe „Tests"), drei bekannte instabile Tests je 5× einzeln wiederholt (15/15 stabil), volle
+  ungefilterte Debug-Suite, `MarkdownLinkCheck.Tests` (6/6), `SecretScan` (Exit 0), ReportGenerator 5.6.3 mit
+  `COREHOST_TRACE`-Beleg (natives `net11.0`-Asset, kein Roll-Forward über die Hauptversion, 94,3 % Zeilenabdeckung),
+  Publish `win-x64`/`linux-x64` self-contained (Runtime `11.0.1` in `runtimeconfig.json`/`deps.json`, native Assets,
+  msTools-DLLs vorhanden, kein Hot-Reload-Artefakt).
+  **Korrektur (Iteration 2, Prüfbefund):** Die obige Aussage „statische Prüfung (Gate 3) … Exit 0, 0
+  Warnungen" war ein Leerlauf-Artefakt eines inkrementellen Builds, kein echter Nachweis. Ein echter, frischer
+  Lauf (`dotnet clean`, vollständiges Entfernen von `bin`/`obj`, `dotnet restore`, dann `dotnet build
+  VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` mit der unveränderten
+  `WarningsNotAsErrors`-Liste) fand 46 echte Fehler: `CS0618` ×2 (`EditContext.Validate()` veraltet, siehe
+  Designentscheidung unten), `BL0012` ×3 (überflüssiges `StateHasChanged()` nach Event-Handlern), `BL0013`
+  ×24 (`GetAuthenticationStateAsync()` ohne Abonnement von `AuthenticationStateChanged`, 23 Razor-Dateien plus
+  `MediaSourceDetailsViewModel.cs`), `BL0016` ×17 (JS-Interop-Aufrufe ohne `try`/`catch`). Alle 46 behoben,
+  ohne neue `WarningsNotAsErrors`-Ausnahme; derselbe frische Build läuft danach mit 0 Fehlern und den
+  erwarteten 139 Warnungen (unverändert gegenüber dem Ausgangszustand, siehe `inventory/pakete.md:138`).
+- EF-Core-Modellvergleich (`dotnet ef migrations has-pending-model-changes`, Werkzeug auf `11.0.1`
+  angehoben): keine ausstehende Änderung → keine Migration, kein Backup-Tabellen-/Spalten-Eintrag, kein
+  Regressionstest nötig.
+- Anwendungsstart gegen `alt.db` (Altstand) und frische `neu.db` geprüft: keine
+  `PendingModelChangesWarning`, keine ausstehenden Migrationen.
+- Hot-Reload-Bewertung (a)-(c) vollständig, inkl. Umgebungsvariablen-Opt-in zusätzlich zu `--property:`
+  (Hinweis 6).
+- Paketmatrix-Dokument `paketmatrix-schritt-2.md` neu erzeugt (alle neun Punkte aus der Designentscheidung).
+- README.md, `docs/GUIDE_Installation.md`, `docs/RELEASE_NOTES.md` (EN+DE) aktualisiert.
+- `.gitignore`: `coverage-report/` ergänzt (Hinweis 3).
+- Abgleich der msTools-Belegklassen gegen den Code durchgeführt (Hinweis 5): neun zusätzliche Klassen
+  gefunden, siehe Paketmatrix Abschnitt 9a.
+
+**Erledigt (Nachbesserung Iteration 2)**
+- Zwölf Paket-Festlegungsentscheidungen aus `review.2.md`/`review-code.2.md` umgesetzt (Commit `49f208f`):
+  elf über `bunit 2.15.2` transitiv auf `11.0.0` aufgelöste `Microsoft.AspNetCore.Components*`/
+  `Microsoft.JSInterop*`-Pakete in `VideoWebPlayer.Tests.csproj` explizit auf `11.0.1` gepinnt
+  (Versionskonsistenz, keine Advisory betrifft sie auf `11.0.0`), plus die neue direkte `PackageReference`
+  `Microsoft.IdentityModel.Protocols.OpenIdConnect` `8.23.0` in `VideoWebPlayer.csproj` (vereinheitlicht die
+  `Microsoft.IdentityModel.*`-Familie, siehe Korrektur oben bei „Entscheidungen"). Dazu sachlich korrigierte
+  Begründungskommentare (`Microsoft.Bcl.Cryptography`-Pin wegen GHSA-jhxf-6qff-p2jg, nicht wegen einer
+  `>= 11.0.1`-Anforderung der nuspec; `Microsoft.Extensions.Validation`-Pin dient der Versionskonsistenz,
+  nicht der Sicherheit) und von toten `handover.md`-Abschnittsverweisen befreite NU1510-Kommentare.
+- Ein echter, frischer Gate-3-Lauf fand 46 Analyzer-Befunde (`CS0618` ×2, `BL0012` ×3, `BL0013` ×24,
+  `BL0016` ×17), die ein vorheriger inkrementeller Leerlauf-Build fälschlich nicht zeigte; alle 46 behoben
+  (Commit `b3f4503`), derselbe frische Build danach wieder bei 0 Fehlern/139 Warnungen. **Der BL0013-Teil
+  dieses Commits war jedoch wirkungslos — siehe die Korrektur unter „Entscheidungen" und den echten Fix
+  unten unter Iteration 3.**
+- Tote Markdown-Links, Paketmatrix-Lücken und Release-Notes-Korrekturen aus `review.2.md` (Commit `574c582`).
+- `.githooks/csproj-xmldoc-check.py`: Heuristik verlangte fälschlich ein `<returns>`-Tag auch bei reinen
+  Typ-Deklarationskommentaren (Commit `5e45a2b`, siehe „Außerhalb des Auftrags").
+
+**Erledigt (Nachbesserung Iteration 3)**
+- **Echter BL0013-Fix (Befund 1+2 aus `review-code.2.md`, zweite Runde):** Der Iteration-2-Fix (Commit
+  `b3f4503`) abonnierte zwar `AuthenticationStateChanged`, der Handler rief aber nur
+  `InvokeAsync(StateHasChanged)` auf, ohne `isAdmin`/den Auth-Status neu zu lesen — faktisch wirkungslos
+  (belegt durch einen bUnit-Test des Prüfers: `AdminIndex` zeigte nach Logout weiterhin das Admin-Dashboard).
+  Ersetzt für alle 24 betroffenen Dateien (23 Razor-Komponenten plus `MediaSourceDetailsViewModel.cs`) durch
+  das Blazor-idiomatische Muster `[CascadingParameter] Task<AuthenticationState> AuthenticationStateTask`
+  (nutzt die bereits registrierte `AddCascadingAuthenticationState()`,
+  `ServiceCollectionExtensions.cs:66`) mit Neuberechnung der auth-abhängigen Felder (z. B. `isAdmin`) in
+  `OnParametersSetAsync`, das Blazor bei jeder Änderung des kaskadierenden Auth-Status erneut aufruft.
+  Komponenten, deren einzige Nutzung des Auth-Status ein einmaliger Token-Abruf beim Start war (kein
+  live-abhängiges UI-Feld), verloren das sinnlose Abonnement ersatzlos, statt es zu ersetzen.
+  `MediaSourceDetailsViewModel.cs` (kein `IComponent`, kann kein `[CascadingParameter]` selbst empfangen)
+  bekam stattdessen eine öffentlich setzbare `IsAuthenticated`-Eigenschaft, die die konsumierende Komponente
+  `MediaSourceDetails.razor` in ihrem eigenen `OnParametersSetAsync` setzt. Serverseitige Rechteprüfung war
+  nie betroffen — reines Client-Anzeige-Problem.
+- Sieben weitere, durch die Entfernung der Abonnements neu aufgedeckte BL0013-Fundstellen (Komponenten mit
+  einem verbleibenden, bewusst beibehaltenen On-Demand-`GetAuthenticationStateAsync()`-Aufruf, z. B. für den
+  Löschen-Button in `MediaSourceAdmin(Details).razor` oder den Token-Abruf in `NavMenu.razor`/
+  `ContinueWatchingList.razor`/`FavoritesList.razor`/`SeasonalGenreList.razor`/`PlaylistsList.razor`) ebenfalls
+  auf die kaskadierende `Task<AuthenticationState>` statt auf direkten `AuthenticationStateProvider`-Zugriff
+  umgestellt, damit kein `@inject AuthenticationStateProvider` ohne Abonnement mehr übrig bleibt.
+- Ein wirklich frischer Gate-3-Lauf (`dotnet clean`, `dotnet restore`, `dotnet build
+  VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true` mit unveränderter
+  `WarningsNotAsErrors`-Liste) bestätigt Exit 0, 0 Fehler, 139 Warnungen — unverändert gegenüber dem
+  Referenzwert.
+- **IdentityModel-Versionslinkung (Befund 4 aus `review-code.2.md`):** Neue MSBuild-Eigenschaft
+  `IdentityModelVersion` (`8.23.0`) in `VideoWebPlayer.csproj`, von `System.IdentityModel.Tokens.Jwt` und
+  `Microsoft.IdentityModel.Protocols.OpenIdConnect` gemeinsam referenziert, mit Entfernungskriterium im
+  Kommentar. `VideoWebPlayer.Tests.csproj`: Kommentar zum `Microsoft.Extensions.Validation`-Pin, der auf
+  „Schritt 1" verwies (nach Projektabschluss nicht mehr nachvollziehbar), durch die vier konkreten
+  GHSA-IDs und eine präzisere Abhängigkeitskette-Beschreibung plus Entfernungskriterium ersetzt.
+- **BL0016-Konsolidierung (Befund 3 aus `review-code.2.md`):** Neue
+  `VideoWebPlayer/Extensions/JSRuntimeExtensions.cs` mit `InvokeVoidIgnoringDisconnectAsync`/
+  `InvokeIgnoringDisconnectAsync<T>`. 12 der 13 fast identischen `try`/`catch (JSDisconnectedException)`-
+  Blöcke aus Iteration 2 (in `Actors.razor`, `Admin/Security.razor`, `LiveTv.razor`,
+  `MediaSources/MediaSourceDetails.razor` ×6, `Shared/Home/ContinueWatchingList.razor`,
+  `Shared/Home/RecentEntriesList.razor`, `Shared/Media/MediaBox.razor`) darauf umgestellt. Der dreizehnte
+  Block, in `Shared/Media/VideoPlayer.razor`, umfasst vier JS-Aufrufe mit dazwischenliegenden
+  Statusänderungen (nicht nur einen einzelnen Aufruf) und blieb bewusst unverändert, weil eine Umstellung
+  auf die neuen Helfer das Fehlerpfad-Verhalten geändert hätte (spätere Statusänderungen würden auch bei
+  getrenntem Circuit noch ausgeführt).
+- `docs/RELEASE_NOTES.md` (EN+DE) korrigiert: `Microsoft.IdentityModel.Protocols.OpenIdConnect` war fälschlich
+  als auf `11.0.1` „aus demselben [Sicherheits-]Grund" gepinnt beschrieben (tatsächlich `8.23.0`, reine
+  Versionskonsistenz); Dateizahl der Gate-3-Analyzerbefunde von „26" auf die tatsächliche Zahl „29" korrigiert
+  (per `git show --stat b3f4503`); der nicht wirksame BL0013-Fix sowie die BL0016-Konsolidierung als
+  Nachtrag ergänzt, ohne den ursprünglichen Eintrag rückwirkend umzuschreiben.
+- `handover.md` (diese Datei): siehe diesen Abschnitt sowie die Korrekturen unter „Entscheidungen".
+- **Paketmatrix (`paketmatrix-schritt-2.md`), Dokumentationsbefunde aus `review.2.md`/`review-code.2.md`,
+  die Commit `574c582` noch nicht vollständig behoben hatte:**
+  - Abschnitt 3 (Ersatz-API-Liste): Spalte „Quelle (Link oder Leitfaden-Abschnitt)" ergänzt, pro
+    Diagnose-Code recherchiert und mit `WebSearch`/`WebFetch` verifiziert (`CS0618` → offizielle
+    `EditContext.Validate`-API-Referenz mit dem genauen `[Obsolete(...)]`-Text; `BL0012`/`BL0013`/`BL0016`
+    → `source.dot.net`-Quellcode-Browser der `Microsoft.AspNetCore.Components.Analyzers`-Assembly, da diese
+    Blazor-Analyzer-Diagnosen keine eigene Seite auf `learn.microsoft.com` haben). Dabei nebenbei entdeckt:
+    `BL0018` (`ComponentHasDisposeAsyncWithoutIAsyncDisposable`) existiert als Analyzer-Regel, feuert aber
+    nachweislich nicht für `VideoPlayer.razor` (eigener Gate-3-Testlauf ohne `BL0018`-Meldung) — die bereits
+    unten dokumentierte Empfehlung zu dieser Datei bleibt dadurch unverändert gültig, nur die Analyzer-Lücke
+    selbst ist neu vermerkt.
+  - Abschnitt 1a/1b: Spalten „Verwendetes Asset für net11.0", „Entscheidung/Begründung" und „Neue
+    Hauptversion?" ergänzt; `Microsoft.Extensions.Validation` von 1a nach 1b verschoben (gehört dort als
+    transitive Festlegung hin); `msTools.Updater`-Zeile (bisher nur Prosa in Abschnitt 2) in Tabelle 1c
+    ergänzt; „Release-Build fehlerfrei"/„CI-Skripte geprüft"-Belege für die Microsoft-`11.0.1`-Pakete und
+    `msTools.Updater` ergänzt; unvollständige TFM-Liste von `Microsoft.IdentityModel.Protocols.OpenIdConnect`
+    korrigiert (tatsächlich `net462/net472/net6.0/net8.0/net9.0/net10.0/netstandard2.0`, verifiziert über
+    den lokalen NuGet-Cache, nicht nur vier der sieben Ordner); `dotnet-reportgenerator-globaltool`-Zeile
+    korrigiert (tatsächliche `tools/`-Ordner `net8.0/net9.0/net10.0/net11.0`, fehlendes `net10.0` ergänzt;
+    „Patch-Anhebung" zu „Minor-Anhebung" korrigiert, da `5.5.11` → `5.6.3` die Minor-Version ändert — verifiziert
+    durch lokale Installation von `dotnet-reportgenerator-globaltool 5.6.3` und Inspektion des Tool-Stores).
+  - Abschnitt 8 (Lauf-Nachweise): neuer Unterabschnitt „Nachbesserung Iteration 3" mit echten, frischen
+    Neuläufen (Gate 3, Release-Build, Format-Prüfung, EF-Migrationsliste/`has-pending-model-changes`,
+    `dotnet list package --vulnerable`, Linkprüfer mit korrigiertem `--root`-Argument,
+    `tools/MarkdownLinkCheck.Tests` als eigenständiger Lauf, tatsächliche Ausführung von
+    `tools/SecretScan` statt nur dessen Build, volle Debug-Testsuite, alle vier potenziell betroffenen
+    instabilen Tests je 3× einzeln). Die falsche Behauptung „`tools/MarkdownLinkCheck.Tests` … aus dem
+    regulären Lauf oben enthalten" und der ungültige `-- .`-Aufruf (das Tool kennt nur `--root <Pfad>`,
+    siehe `tools/MarkdownLinkCheck/Program.cs`) wurden als Fehler der Iteration-2-Fassung markiert statt
+    stillschweigend ersetzt. Abdeckungsbericht und Publish (E.7/E.10) wurden in dieser Nachbesserungsrunde bewusst **nicht** erneut
+    ausgeführt (aus Zeitgründen zurückgestellt und damals ehrlich als offen ausgewiesen); der später ergänzte
+    Endstandsnachweis in der Paketmatrix schließt diese Lücke.
+
+**Erledigt (Dokumentationsnachzug durch Devin, 2026-12-15)**
+- Auf ausdrücklichen Nutzerauftrag wurde die unterbrochene Arbeit nach der dritten Nachbesserungsrunde fortgesetzt.
+  Die vier verbliebenen Punkte aus `review.md` waren ausschließlich Dokumentationspunkte; Code, Paketdateien und CI
+  wurden dafür nicht geändert.
+- Paketmatrix Abschnitt 8 wurde um den Unterabschnitt „Endstandsnachweis" ergänzt: E.5/E.8/E.9 und die vorgeschriebenen
+  Einzelwiederholungen wurden am 2026-12-15 nachgestellt; E.6/E.7/E.10 wurden aus der unabhängigen dritten Plan-Review
+  auf dem code-relevanten Endstand `0f2e252` übernommen. Ablauf D wurde mit kontrollierten Starts der Release-Ausgabe
+  und `dotnet ef migrations list --connection` ergänzt. Die zuvor falschen oder ungenauen Nachweise zum Playwright-
+  Installationsbefehl, zur Zahl der Linkprüfungsdateien und zu den Instabilitätsläufen wurden korrigiert beziehungsweise
+  als Iterationsstände eingeordnet.
+- Paketmatrix Abschnitte 1/3 wurden korrigiert: vollständige TFM-/Asset-Angaben zu `System.IdentityModel.Tokens.Jwt`,
+  tatsächliche `Microsoft.Extensions.Validation`-Kette (`bunit` → `Components.Web` → `Components.Forms`), sieben statt
+  acht Zellen in der `msTools.Updater`-Zeile samt `VideoWebPlayer.Tests`, und BL0018 ist in der ausgelieferten
+  Analyzer-Version nicht vorhanden (statt „feuert vermutlich aus engeren Bedingungen nicht").
+- `docs/RELEASE_NOTES.md` (EN/DE) nennt jetzt den tatsächlichen Auslöser der Auth-Status-Änderung (Identity-
+  Revalidierung bei geändertem Security-Stamp oder gelöschtem Benutzer, nicht „Abmeldung in einem anderen Tab") und
+  beschreibt ausdrücklich die sichtbare Folge („Nicht autorisiert" beziehungsweise Anmeldehinweis statt veralteter
+  Administrator-Oberfläche).
+- Die Testzahlen und Entscheidungen in diesem Handover wurden auf den Endstand aktualisiert; die sichtbare
+  Verhaltensänderung des echten BL0013-Fixes ist unter „Entscheidungen" dokumentiert.
+- Die im Lifecycle formal fehlenden aktuellen Artefakte `review-code.md`, `review-usability.md` und `test-results.md`
+  wurden ergänzt. Weil keine ausdrückliche Nutzeranweisung zur Nutzung von Subagenten vorlag, sind sie als direkte
+  Endstandskonsolidierung gekennzeichnet und ersetzen nicht die unabhängige Projekt-Abnahme. `test-results.md` meldete
+  am 2026-12-15 zunächst ehrlich „Fehler vorhanden", weil die vollständig parallelisierte OsInterface-Lane in zwei
+  Endstandsläufen nicht grün war, obwohl alle betroffenen Tests einzeln wiederholt grün liefen. Nach der unten
+  beschriebenen Stabilisierung meldet derselbe Endstandsbericht jetzt „Keine Fehler" und dokumentiert die früheren
+  Ausfälle als historische Ursachennachweise.
+
+**Erledigt (Teststabilisierung nach Nutzeroption 3, 2026-12-16)**
+- Der Anwender wählte nach dem Dokumentationsnachzug ausdrücklich Option 3: Die wiederholt nicht grüne parallele
+  OsInterface-Lane wurde vor der Abnahmeentscheidung untersucht. Geändert wurden ausschließlich Test-/Diagnoseartefakte
+  (`VideoWebPlayer.Tests/*`, `docs/help/stabilitaet/os-interface-tests.md`); Produktionscode wurde nicht geändert.
+- Playlist- und Cover-Panel-Interaktionen sind zustandsgetrieben gehärtet: Erste Klicks oder Tastaturbefehle konnten
+  im Handover von Blazors vorgerendertem HTML zum verbundenen Circuit verloren gehen. Die Tests wiederholen den
+  auslösenden Schritt jetzt nur, solange der beobachtbare Endzustand ausbleibt, und scheitern spätestens nach
+  60 Sekunden mit dem echten Playwright-Fehler. Das schwächt keine Assertion ab.
+- On-Air-Ursache präzise eingegrenzt: Die Tests seeden Slots ohne produzierende Regel. Beim ersten Hintergrundlauf des
+  `ProgramScheduleWorker` nach etwa 15 Sekunden wären solche Slots grundsätzlich `RuleMissing`-invalid; die produktive
+  Running-Slot-Schutzregel schont sie nur, wenn ihr Inhalt zum Slot-Start altersmäßig erlaubt ist. Weil das Filmmaterial
+  unbewertet ist und der Standardmodus unbewertetes Material auf das Nachtfenster beschränkt, war der Schutz tagsüber
+  nicht wirksam und der Worker konnte den laufenden Slot verdrängen. Die Tests setzen den orthogonalen
+  Unknown-Rating-Modus jetzt ausdrücklich auf `Unrestricted`. Der Worker läuft im Testhost weiter; die produktive
+  Running-Slot-Logik bleibt Teil der Ausführung.
+- Der Backup-Upload-Test wartet nach der Navigation jetzt darauf, dass das Upload-Element wirklich aus dem DOM
+  entfernt wurde, bevor der künstlich blockierte Chunk freigegeben wird. Der On-Air-Test wartet für das Off-Air-Bild
+  auf `naturalWidth > 0` statt auf den ersten Sichtbarkeitszeitpunkt.
+- Zwischenstand ehrlich dokumentiert: Die erste parallele Nachweislane nach den ersten Härtungen endete mit 430/433
+  bestanden und nur noch `CoverPanel_InvalidFile_ShowsTheServerValidationMessageInThePanel` als neuem Handover-Flake.
+  Nach der Cover-Panel-Härtung lief die vollständig parallelisierte OsInterface-Release-Lane grün: **431 bestanden,
+  2 übersprungen, 0 fehlgeschlagen, 433 gesamt, Exit 0**, Dauer 7 min 23 s.
+- Zusätzlicher Gesamtnachweis: Der vollständige ungefilterte Debug-Lauf lief grün: **3009 bestanden, 2 übersprungen,
+  0 fehlgeschlagen, 3011 gesamt, Exit 0**, Dauer 8 min 24 s. In beiden Läufen bestanden ausdrücklich die fünf zuletzt
+  relevanten Tests (`TvSenderOnAir` zweimal, `PlaylistSkipLockedEntries`, `BackupUpload_NavigatingAwayDuringUpload`,
+  `CoverPanel_InvalidFile`). Details stehen in `test-results.md` und in Paketmatrix §8a.
+- `docs/help/stabilitaet/os-interface-tests.md` beschreibt die Ursachen und Grenzen. `[Flaky]` wurde nicht entfernt:
+  ein grüner Volllauf ist noch nicht das Re-Entry-Kriterium von zehn aufeinanderfolgenden stabilen Ausführungen.
+
+**Erledigt (Nutzerentscheidung und unabhängige Abnahme, 2026-12-16)**
+- Der Anwender wählte nach Abschluss der Teststabilisierung ausdrücklich Option 1: fachlich akzeptieren mit der
+  dokumentierten Auflage, dass die Endstandsartefakte `review-code.md`, `review-usability.md` und `test-results.md`
+  direkt und nicht durch frische Subagenten konsolidiert wurden. `review.md` bleibt damit als historischer Bericht der
+  dritten Review-Runde formal unverändert; die vier dort genannten Dokumentationspunkte sind nachgewiesen nachgezogen.
+- Der Anwender erlaubte ausdrücklich den Start eines separaten Prüf-Subagenten. Dieser frische Lauf ohne
+  Implementiererkontext erstellte `acceptance-schritt-2.md` selbst. Ergebnis: **Anforderung vollständig erfüllt**,
+  keine fachlichen Abweichungen.
+- Der Prüfer verließ sich nicht auf den Selbstbericht: Er prüfte den Diff gegen den Projekt-Basisbranch, die
+  Projektdateien, den transitiven Paketgraph, CI-Dateien, EF-Migrationsstand und Teststabilisierung selbst. Er baute
+  in artefaktfreien Archivkopien Debug und Release jeweils fehlerfrei, führte den vollständigen ungefilterten
+  Debug-Testlauf selbst aus (**3009 bestanden, 2 übersprungen, 0 fehlgeschlagen, 3011 gesamt, Exit 0**), die
+  CI-nahe reguläre Release-Lane mit Coverage (**2578/2578**, 94,3 % Zeilenabdeckung), Publish für Windows und Linux
+  sowie einen kontrollierten Produktivstart mit frischer SQLite-Datenbank (HTTP 200, 87 angewendete Migrationen).
+- Die test-only Stabilisierung wurde vom Prüfer kritisch eingeordnet: keine Assertions abgeschwächt, keine Tests
+  deaktiviert, endliche Wiederholzeiten und weiterhin produktive Running-Slot-/Jugendschutzlogik. Der bekannte
+  `UX_Setups_SingleRow`-Altbestand im frischen Start wurde als vorbestehender, separat dokumentierter Befund gewertet,
+  nicht als Abweichung dieses Migrationsschritts.
+- Verbleibende Hinweise des Prüfers sind Prozessrisiken, keine fachlichen Abweichungen: Die Endstandsartefakte waren
+  nicht unabhängig erstellt, der große Fremd-Lifecycle-Löschcommit `23806fb` erhöht den Reviewumfang, und additive
+  Release-Notes-Korrekturen bleiben bewusst als Nachtrag statt Umschreiben bestehen.
+
+**Offen**
+- Merge dieses Schritt-Branches in den Projekt-Basisbranch, Integrationsprüfung, Statusumschaltung auf `Fertig` und
+  anschließende Löschung des integrierten Schritt-Branches gemäß project-Skill §6.4.
+- Kein fachlicher Implementierungspunkt aus `review.md`, `review-code.2.md`, der Paketmatrix oder
+  `acceptance-schritt-2.md` ist mehr offen.
+
+**Entscheidungen**
+- Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht
+  Scope-Ausschlüssen, dokumentiert direkt in `plan.md` (Abschnitte „Offene Punkte" und
+  „Scope-Ausschlüsse"), plus die Mid-Task-Revision zu `msTools.Backup`.
+- **BL0013-Fix als verhaltensneutral eingestuft (Iteration 2) — widerlegt und ersetzt (Iteration 3):** Die
+  Iteration-2-Begründung unten (jetzt durchgestrichen dokumentiert, nicht gelöscht, damit der Irrtum
+  nachvollziehbar bleibt) behauptete, es existiere **keine** `AddCascadingAuthenticationState()`-Einrichtung
+  und das Abonnement greife deshalb ohnehin nie. Beides war falsch: `AddCascadingAuthenticationState()` ist
+  in `VideoWebPlayer/Extensions/ServiceCollectionExtensions.cs:66` registriert, und der Iteration-2-Fix
+  (Commit `b3f4503`) war zudem tatsächlich wirkungslos, nicht nur „theoretisch überflüssig" — der
+  Event-Handler rief nur `InvokeAsync(StateHasChanged)` auf, ohne `isAdmin`/den Auth-Status neu zu lesen; ein
+  bUnit-Test des Prüfers zeigte, dass `AdminIndex` nach einem Logout weiterhin das Admin-Dashboard anzeigte.
+  Das war damit eine unbelegte, faktisch wirkungslose Analyzer-Unterdrückung, keine echte Behebung. Siehe
+  „Erledigt (Nachbesserung Iteration 3)" für den echten Fix.
+  Ursprüngliche (fehlerhafte) Iteration-2-Begründung, zur Nachvollziehbarkeit belassen: ~~Der Standard-Fix
+  (Komponente/ViewModel abonniert `AuthenticationStateChanged`, löst `InvokeAsync(StateHasChanged)` aus,
+  meldet in `Dispose()` ab) ändert in dieser Anwendung kein fachliches Verhalten: Login/Logout laufen
+  ausschließlich über klassisches POST+Redirect, nicht über SignalR-interaktive Anmeldung, und es existiert
+  keine `CascadingAuthenticationState`/`AddCascadingAuthenticationState()`-Einrichtung in
+  `Program.cs`/`App.razor`/`Routes.razor` (geprüft per Grep). Ein Auth-Statuswechsel geht in dieser App also
+  immer mit einem vollständigen Seitenneuaufbau einher, der alle Komponenteninstanzen neu erzeugt — das
+  Abonnement greift damit faktisch nie zur Laufzeit eines bestehenden Circuits. Für
+  `MediaSourceDetailsViewModel.cs` wurde deshalb bewusst ein No-Op-Handler gewählt.~~
+- **Sichtbare Verhaltensänderung des echten BL0013-Fixes (bewusst dokumentiert):** Ändert sich der
+  Auth-Status in einem laufenden Circuit, zeigen betroffene Seiten jetzt sofort „Nicht autorisiert.“ beziehungsweise
+  den Anmeldehinweis statt der veralteten Administrator-Oberfläche. Praktisch ausgelöst wird das nur durch die
+  Identity-Revalidierung alle 30 Minuten bei geändertem Security-Stamp oder gelöschtem Benutzer, nicht durch eine
+  Abmeldung in einem anderen Browser-Tab. `MediaSourceExplorer` bricht in diesem Fall bereits vor dem Datenladen ab.
+  Das weicht von der ursprünglichen Planformulierung „Fachliches Verhalten ändert sich nicht" ab, ist aber die vom
+  Analyzer geforderte echte Behebung einer veralteten Client-Anzeige; serverseitige Berechtigungen bleiben unverändert.
+- Der Bearbeiter-Eintrag für Schritt 2 „aktiv" wurde wie im Plan vorgesehen über einen temporären
+  Worktree auf dem Projekt-Branch committet (nicht direkt auf dem Schritt-Branch, abweichend von der in
+  Schritt 1 geübten Praxis) und anschließend in den Schritt-Branch gemergt (Merge-Commit `6e8b676`). Beim
+  Merge kollidierte die Tabellenzeile mit einem bereits auf dem Schritt-Branch vorhandenen „pausiert"-Eintrag
+  (Commit `31c11e0`, außerhalb der Projekt-Branch-Worktree-Praxis entstanden) — aufgelöst zugunsten „aktiv".
+- `System.IdentityModel.Tokens.Jwt` bleibt bei `8.23.0` (nicht angehoben). **Überholt (Nachbesserung
+  Iteration 2, Commit `49f208f`):** Der ursprünglich hier beschriebene Versions-Split zwischen
+  `Microsoft.IdentityModel.Protocols`/`Protocols.OpenIdConnect` (`8.19.2`) und den übrigen
+  IdentityModel-Paketen (`8.23.0`) existiert **nicht mehr** — `Microsoft.IdentityModel.Protocols.OpenIdConnect`
+  wurde in Iteration 2 als neue direkte `PackageReference` auf `8.23.0` hinzugefügt, wodurch die gesamte
+  `Microsoft.IdentityModel.*`-Familie wieder auf einer Version steht. Beide Pins teilen sich seit Iteration 3
+  (Commit, siehe „Erledigt (Nachbesserung Iteration 3)") die gemeinsame MSBuild-Eigenschaft
+  `IdentityModelVersion` in `VideoWebPlayer.csproj`, damit sie nicht mehr unabhängig auseinanderlaufen können.
+
+**Außerhalb des Auftrags**
+- Dokumentationskorrektur innerhalb des eigenen Feature-Ordners (toter Markdown-Link in
+  `inventory/tests.md`, Planungscommit `fc0392e`).
+- Eigenständiger XML-Dokumentationsfix in `tools/MarkdownLinkCheck.csproj`/`tools/SecretScan.csproj`
+  (Commit `b34a2ef`, siehe „Erledigt") — vorbestehende Hook-Verletzung, blockierte jeden Commit, der diese
+  beiden Dateien berührt, unabhängig von dieser Aufgabe.
+- Tote Markdown-Links in `inventory/tests.md` auf dem **Projekt-Branch** (nicht im Schritt-Feature-Ordner,
+  sondern in `docs/projects/.../inventory/tests.md`) auf nie dauerhaft aufbewahrte Rohprotokoll-Dateien
+  korrigiert (Commit `f46531c` auf dem Projekt-Branch, dort gemergt). Bestand nachweislich bereits vor
+  diesem Lauf (per `git stash` gegen den unveränderten Commit `c0378e2` verifiziert), blockierte aber jeden
+  Commit über die Projekt-Branch-Worktree unabhängig vom eigentlichen Auftrag.
+- **Commit `23806fb` („chore: verwaiste Feature-Ordner abgeschlossener Projekte aus Git entfernt"), nicht Teil
+  dieses Auftrags:** 261 Dateien (43.236 Zeilen) aus abgeschlossenen, mit diesem Projekt nicht verwandten
+  Projekten (`docs/projects/saisonlisten*`, `docs/projects/task/issue-111-...-automatisierter-tvsender/*`,
+  zugehörige `docs/features/task-issue-111-...`-Ordner) waren bei früheren Projektabschlüssen bereits auf der
+  Festplatte entfernt worden (vermutlich ein früherer `rm -r` statt `git rm -r`), blieben aber bis dahin im
+  Git-Index als getrackt stehen (unstaged „D" in `git status`). Commit `23806fb` gleicht den Git-Stand an die
+  Festplatte an und entfernt diese 261 Dateien aus Git. Der Commit liegt auf diesem Schritt-Branch (`git
+  branch --contains 23806fb` zeigt ihn) und ist **nicht** Teil des Auftrags dieses Schritts — er behebt eine
+  rund vier Monate alte, vorbestehende Inkonsistenz ohne Bezug zu TFM/Paketen. Beim Merge dieses
+  Schritt-Branches auf den Projekt-Branch kommen diese Löschungen deshalb absichtlich mit; das ist erwartet
+  und in Ordnung, keine versehentliche Nebenwirkung. Jeder künftige Bearbeiter sollte beim Stagen für eigene
+  Commits weiterhin gezielt einzelne Dateien/Verzeichnisse dieses Features angeben (nicht `git add -A`/
+  `git add .`), um nicht versehentlich weitere fremde Änderungen mitzucommitten. Hinweis aus eigener
+  Erfahrung: `git add <verzeichnis>/` mit nur den eigenen Pfaden hat in einem früheren Lauf einmalig
+  unerwartet alle 261 fremden Löschungen mitgestaged (Ursache nicht abschließend geklärt, evtl. ein
+  Index-Refresh-Nebeneffekt) — vor jedem Commit sicherheitshalber `git diff --cached --name-only` gegen die
+  erwartete Dateiliste prüfen, notfalls `git reset` und mit expliziter, vollständiger Dateiliste (nicht nur
+  Verzeichnispfad) erneut stagen.
+- **`.githooks/csproj-xmldoc-check.py` (Commit `5e45a2b`, Nachbesserung Iteration 2):** Die Heuristik
+  verlangte bislang bei jedem XML-Dokumentationskommentar ein `<returns>`-Tag, auch bei reinen
+  Typ-Deklarationen (Klassen/Interfaces), die naturgemäß nichts zurückgeben. Das blockierte Commits an
+  Dateien, die solche Kommentare enthalten, unabhängig von diesem Auftrag. Korrigiert, damit `<returns>` nur
+  noch bei Methoden mit Rückgabewert verlangt wird.
+
+**Empfehlung für einen künftigen, separaten Auftrag (kein Scope dieses Schritts)**
+- `VideoWebPlayer/Components/Shared/Media/VideoPlayer.razor` deklariert `public async ValueTask
+  DisposeAsync()`, implementiert aber nicht `@implements IAsyncDisposable` — Blazor ruft `DisposeAsync()`
+  deshalb nie automatisch auf, wenn die Komponente entfernt wird (nur `IDisposable.Dispose()` bzw.
+  `IAsyncDisposable.DisposeAsync()` werden vom Framework erkannt). Entdeckt beim Durchgehen der
+  JSDisconnectedException-Blöcke in dieser Datei (Nachbesserung Iteration 3), nicht behoben, da außerhalb
+  des Auftrags dieses Schritts und potenziell mit Verhaltensänderung verbunden (die Aufräumlogik in
+  `DisposeAsync()` würde dann tatsächlich beim Entfernen der Komponente laufen, was aktuell nie passiert).
+  Separates Issue empfohlen.
+
+**Tests**
+- Der vollständige dauerhafte Nachweis steht in `paketmatrix-schritt-2.md` Abschnitt 8, insbesondere im Unterabschnitt
+  „Endstandsnachweis". Dort sind Befehle, Exit-Codes und Zahlen für E.5–E.10, die Einzelwiederholungen und Ablauf D
+  zusammengeführt.
+- **Reguläre Lane (Release, mit Abdeckung):** 2578/2578 bestanden, 0 fehlgeschlagen (unabhängig auf dem
+  code-relevanten Endstand `0f2e252` nachgestellt). Abdeckungsbericht: ReportGenerator 5.6.3 auf dem nativen
+  `net11.0`-Asset, 94,3 % Zeilenabdeckung.
+- **OsInterface-Lane (Release, Endstand nach Teststabilisierung 2026-12-16):** Vollständig parallelisierte Lane
+  grün: 431 bestanden, 2 übersprungen, 0 fehlgeschlagen, 433 gesamt, Exit 0, Dauer 7 min 23 s. Historisch bleiben die
+  beiden vorherigen Läufe vom 2026-12-15 dokumentiert (428/433 mit drei Last-/Timing-Fehlschlägen beziehungsweise
+  429/433 mit zwei Fehlschlägen); sie waren der Anlass der Teststabilisierung und sind in `test-results.md` als
+  historische Fehlschläge eingeordnet. `Retry-FlakyTests.ps1` und `Analyze-FlakyTestResults.ps1` waren vor der
+  Stabilisierung ohne Quarantäne-Kandidaten beziehungsweise mit vier Beobachtungskandidaten gelaufen.
+- **Vollständiger ungefilterter Debug-Gesamtlauf nach Teststabilisierung (2026-12-16):** 3009 bestanden,
+  2 übersprungen, 0 fehlgeschlagen, 3011 gesamt, Exit 0, Dauer 8 min 24 s. Darin liefen reguläre Tests, E2E-Tests und
+  OsInterface-Tests gemeinsam.
+- **Drei bekannte instabile Tests (Endstand):** je 5× einzeln in Release wiederholt, insgesamt 15/15 grün
+  (`Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`, `LiveTv_ClipRun_RendersAggregatedBlockRow_WithInlineDetail`,
+  `Sendeplan_ClipFillBlock_ShowsBlockCardAndDetailOverlay`).
+- **Volle ungefilterte Debug-Suite auf `0f2e252` vor der Stabilisierung (historisch):** 3007 bestanden,
+  2 übersprungen, 2 Fehlschläge, 3011 gesamt (`Admin_TogglesBackOnAir_StreamAndPlayerResume`,
+  `Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`) unter voller Parallelität; beide einzeln wiederholt grün.
+  Diese beiden Fehlschläge waren die später analysierten On-Air-Flakes. Der aktuelle Debug-Gesamtlauf nach der
+  Stabilisierung steht im eigenen Punkt oben.
+- `tools/MarkdownLinkCheck.Tests`: eigener Lauf 6/6 bestanden. `tools/SecretScan`: Exit 0. Linkprüfer: Exit 0 über alle
+  gefundenen lokalen Links; die konkrete Dateianzahl ist arbeitsverzeichnisabhängig und wird nicht mehr als fester
+  Vergleichswert behauptet.
+- msTools-Belegklassen (Paketmatrix Abschnitt 9/9a) liefen in den genannten Lanes grün.
+
+**Achtung**
+- Vor einer erneuten Bearbeitung unbedingt zuerst `plan.md`, `plan-check.md` und
+  `paketmatrix-schritt-2.md` vollständig lesen — letztere enthält alle Lauf-Nachweise mit Befehl, Exit-Code
+  und Zahlen, nicht nur Behauptungen. Maßgeblich ist dort der Unterabschnitt „Endstandsnachweis".
+- Die früher beobachteten E2E-Instabilitäten unter voller Parallelität (`BackupUpload_NavigatingAwayDuringUpload`,
+  `PlaylistSkipLockedEntries`, beide `TvSenderOnAir`-Tests) sind testseitig analysiert und gehärtet; der finale
+  Release-OsInterface-Lauf und der vollständige Debug-Gesamtlauf waren grün. `Admin_TogglesOffAir...` bleibt dennoch
+  vorerst `[Flaky]`, bis das statistische Re-Entry-Kriterium erreicht ist. Kein Test wurde deaktiviert oder
+  abgeschwächt.
+- Beim Start mit einer frischen Datenbank protokolliert die Anwendung den vorbestehenden Befund
+  `UX_Setups_SingleRow` beim parallelen Anlegen der Setup-Zeile. Das ist in beiden Versionen (net10/net11)
+  reproduzierbar, nicht durch diesen Schritt verursacht und gehört in einen separaten Auftrag.
+- Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf wurden aufgegriffen
+  (siehe „Erledigt"); Hinweis 4 war gegenstandslos mangels Modelländerung.

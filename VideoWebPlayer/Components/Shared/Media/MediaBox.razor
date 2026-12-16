@@ -233,7 +233,7 @@
         if (shouldPositionMenu && IsMenuOpen)
         {
             shouldPositionMenu = false;
-            await JS.InvokeVoidAsync("mediaContextMenu.position", shellRef, menuRef);
+            await JS.InvokeVoidIgnoringDisconnectAsync("mediaContextMenu.position", shellRef, menuRef);
         }
 
         if (shouldFocusFirstAction && IsMenuOpen)

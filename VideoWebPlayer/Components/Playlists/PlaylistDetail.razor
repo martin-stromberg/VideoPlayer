@@ -4,7 +4,6 @@
 @using VideoWebPlayer.ViewModels
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject VideoWebPlayer.Client.IPlaylistApiClient PlaylistClient
-@inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @inject ILogger<PlaylistDetail> Logger
 @rendermode InteractiveServer
@@ -405,9 +404,12 @@ else if (playlist is not null)
         isAddMode = addMode;
     }
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         // Only decides whether the "oeffentlich" toggle is offered (same claim check as the other admin
         // UI); the server independently verifies administrator status against the user record.
         isAdmin = authState.User.HasClaim("IsAdmin", "True");
@@ -833,4 +835,9 @@ else if (playlist is not null)
         => selectedEntry is not null && entriesList is not null && IsOwner
             ? entriesList.RemoveEntryAsync(selectedEntry)
             : Task.CompletedTask;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAdmin = (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
+    }
 }

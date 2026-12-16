@@ -1,0 +1,57 @@
+  Wiederherzustellende Projekte werden ermittelt...
+  Alle Projekte sind für die Wiederherstellung auf dem neuesten Stand.
+
+Die folgenden Quellen wurden verwendet:
+   https://api.nuget.org/v3/index.json
+   D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\lib\packages
+
+Für das Projekt "VideoWebPlayer" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net10.0]: 
+   Paket oberster Ebene                                        Angefordert   Aufgelöst     Neueste                      
+   > Microsoft.AspNetCore.Authentication.JwtBearer             10.0.16       10.0.16       11.0.1                       
+   > Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore      10.0.16       10.0.16       11.0.1                       
+   > Microsoft.AspNetCore.Identity.EntityFrameworkCore         10.0.16       10.0.16       11.0.1                       
+   > Microsoft.Bcl.Cryptography                                10.0.16       10.0.16       11.0.1                       
+   > Microsoft.EntityFrameworkCore.Design                      10.0.16       10.0.16       11.0.1                       
+   > Microsoft.EntityFrameworkCore.Sqlite                      10.0.16       10.0.16       11.0.1                       
+   > Microsoft.EntityFrameworkCore.Tools                       10.0.16       10.0.16       11.0.1                       
+   > msTools.Backup                                            1.1.0-RC.4    1.1.0-RC.4    Nicht in den Quellen gefunden
+   > msTools.Updater                                           0.11.0-rc.6   0.11.0-rc.6   Nicht in den Quellen gefunden
+   > Serilog.AspNetCore                                        10.0.0        10.0.0        11.0.1                       
+   > Serilog.Settings.Configuration                            10.0.1        10.0.1        11.0.1                       
+   > Serilog.Sinks.Console                                     6.1.1         6.1.1         6.1.2                        
+   > Serilog.Sinks.File                                        7.0.0         7.0.0         8.0.0                        
+   > SkiaSharp                                                 4.158.0       4.158.0       4.159.0                      
+   > SkiaSharp.NativeAssets.Linux.NoDependencies               4.158.0       4.158.0       4.159.0                      
+   > System.IdentityModel.Tokens.Jwt                           8.23.0        8.23.0        8.25.0                       
+
+Für das Projekt "VideoWebPlayer.Client" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net10.0]: 
+   Paket oberster Ebene                                   Angefordert   Aufgelöst   Neueste
+   > Microsoft.Extensions.Configuration.Abstractions      10.0.16       10.0.16     11.0.1 
+   > Microsoft.Extensions.Http                            10.0.16       10.0.16     11.0.1 
+   > Microsoft.Extensions.Logging.Abstractions            10.0.16       10.0.16     11.0.1 
+
+Für das Projekt "VideoWebPlayer.Tests" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net10.0]: 
+   Paket oberster Ebene                             Angefordert   Aufgelöst     Neueste                      
+   > Microsoft.AspNetCore.Mvc.Testing               10.0.16       10.0.16       11.0.1                       
+   > Microsoft.EntityFrameworkCore.InMemory         10.0.16       10.0.16       11.0.1                       
+   > Microsoft.EntityFrameworkCore.Sqlite           10.0.16       10.0.16       11.0.1                       
+   > Microsoft.Extensions.Logging.Abstractions      10.0.16       10.0.16       11.0.1                       
+   > Microsoft.Extensions.Validation                10.0.16       10.0.16       11.0.1                       
+   > Microsoft.NET.Test.Sdk                         18.12.0       18.12.0       18.13.0                      
+   > Microsoft.Playwright                           1.65.1        1.65.1        1.66.0                       
+   > msTools.Updater                                0.11.0-rc.6   0.11.0-rc.6   Nicht in den Quellen gefunden
+   > xunit.runner.visualstudio                      3.1.5         3.1.5         4.0.2                        
+   > xunit.v3                                       3.2.2         3.2.2         4.0.4                        
+
+Für das angegebene Projekt "MarkdownLinkCheck" liegen gemäß den aktuellen Quellen keine Updates vor.
+Für das Projekt "MarkdownLinkCheck.Tests" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net10.0]: 
+   Paket oberster Ebene             Angefordert   Aufgelöst   Neueste
+   > Microsoft.NET.Test.Sdk         18.12.0       18.12.0     18.13.0
+   > xunit.runner.visualstudio      3.1.5         3.1.5       4.0.2  
+   > xunit.v3                       3.2.2         3.2.2       4.0.4  
+
+Für das angegebene Projekt "SecretScan" liegen gemäß den aktuellen Quellen keine Updates vor.

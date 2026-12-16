@@ -116,7 +116,7 @@
     {
         if (firstRender && RecentEntries.Any())
         {
-            await JS.InvokeVoidAsync("enableHorizontalWheelScroll", ".recent-entries-list");
+            await JS.InvokeVoidIgnoringDisconnectAsync("enableHorizontalWheelScroll", ".recent-entries-list");
         }
     }
 }

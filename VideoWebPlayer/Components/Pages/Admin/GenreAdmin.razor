@@ -7,7 +7,6 @@
 @using VideoWebPlayer.Services
 @inject ApplicationDbContext DbContext
 @inject IGenreService GenreService
-@inject AuthenticationStateProvider AuthStateProvider
 @inject IWebHostEnvironment Env
 @rendermode InteractiveServer
 
@@ -164,12 +163,21 @@ else
     private byte[]? pendingIconBytes;
     private string? pendingIconContentType;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
+        var auth = await AuthenticationStateTask;
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
         if (isAdmin)
             await ReloadGenres();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var auth = await AuthenticationStateTask;
+        isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
     }
 
     private async Task ReloadGenres()

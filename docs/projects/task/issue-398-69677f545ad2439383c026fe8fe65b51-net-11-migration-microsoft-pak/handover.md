@@ -8,6 +8,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 |---------|------------|--------|--------|------|
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
 | 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
+| 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | aktiv | 2026-12-16 |
 
 ## Übergabestand je Schritt
 
@@ -971,3 +972,38 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   reproduzierbar, nicht durch diesen Schritt verursacht und gehört in einen separaten Auftrag.
 - Alle sieben nicht blockierenden Hinweise aus dem zweiten `plan-check.md`-Durchlauf wurden aufgegriffen
   (siehe „Erledigt"); Hinweis 4 war gegenstandslos mangels Modelländerung.
+
+### Schritt 3: Logging auf der 11er-Linie absichern
+
+- **Stand vom:** 2026-12-16, Schritt auf dem Projekt-Basisbranch nach Commit `6d5c1f1` begonnen; noch kein
+  fachlicher Commit auf dem Schritt-Branch.
+- **Bearbeiter / Übernehmer:** Devin / offen
+
+**Erledigt**
+- Noch nichts in diesem Schritt. Ausgangspunkt ist der gemergte, unabhängig abgenommene Stand von Schritt 2
+  (`net11.0`, Microsoft-Paketlinie `11.0.1`, vollständige Testsuite zuletzt grün).
+
+**Offen**
+- Vollständiger Lifecycle für Schritt 3: Anforderungsübersetzung, Bestandsaufnahme, Planung samt Planprüfung,
+  Scope-/Nutzerklärung, Implementierung, Lizenzprüfung, Tests, Reviews, Dokumentation, Abschlusscommit und danach
+  unabhängige projektseitige Abnahme.
+- Fachlich insbesondere: Serilog-Paketentscheidung nachweisen, plattformunabhängige Tests für Konsolen- und
+  Dateilogging mit Mindestleveln ergänzen, CI-äquivalente Pflichtläufe lokal ausführen.
+
+**Entscheidungen**
+- Devin darf Subagenten nur nach ausdrücklicher Nutzeranweisung starten. Für diese Lifecycle-Bearbeitung liegt keine
+  allgemeine Subagentenfreigabe vor; die inhaltlichen Lifecycle-Schritte werden deshalb unmittelbar im Hauptlauf
+  ausgeführt und diese Abweichung in den Artefakten dokumentiert. Für die spätere unabhängige projektseitige Abnahme
+  ist erneut eine ausdrückliche Freigabe oder ein anderer Agentenlauf erforderlich.
+
+**Außerhalb des Auftrags**
+- Noch keine.
+
+**Tests**
+- Noch kein eigener Lauf in diesem Schritt. Vererbter Ausgangsnachweis aus der unabhängigen Schritt-2-Abnahme:
+  vollständige Debug-Suite 3009/3011 bestanden, 2 übersprungen, 0 fehlgeschlagen; reguläre Release-Lane 2578/2578.
+
+**Achtung**
+- Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
+  ist fremd und darf nicht verändert oder committet werden.
+- Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.

@@ -800,16 +800,33 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - `docs/help/stabilitaet/os-interface-tests.md` beschreibt die Ursachen und Grenzen. `[Flaky]` wurde nicht entfernt:
   ein grüner Volllauf ist noch nicht das Re-Entry-Kriterium von zehn aufeinanderfolgenden stabilen Ausführungen.
 
+**Erledigt (Nutzerentscheidung und unabhängige Abnahme, 2026-12-16)**
+- Der Anwender wählte nach Abschluss der Teststabilisierung ausdrücklich Option 1: fachlich akzeptieren mit der
+  dokumentierten Auflage, dass die Endstandsartefakte `review-code.md`, `review-usability.md` und `test-results.md`
+  direkt und nicht durch frische Subagenten konsolidiert wurden. `review.md` bleibt damit als historischer Bericht der
+  dritten Review-Runde formal unverändert; die vier dort genannten Dokumentationspunkte sind nachgewiesen nachgezogen.
+- Der Anwender erlaubte ausdrücklich den Start eines separaten Prüf-Subagenten. Dieser frische Lauf ohne
+  Implementiererkontext erstellte `acceptance-schritt-2.md` selbst. Ergebnis: **Anforderung vollständig erfüllt**,
+  keine fachlichen Abweichungen.
+- Der Prüfer verließ sich nicht auf den Selbstbericht: Er prüfte den Diff gegen den Projekt-Basisbranch, die
+  Projektdateien, den transitiven Paketgraph, CI-Dateien, EF-Migrationsstand und Teststabilisierung selbst. Er baute
+  in artefaktfreien Archivkopien Debug und Release jeweils fehlerfrei, führte den vollständigen ungefilterten
+  Debug-Testlauf selbst aus (**3009 bestanden, 2 übersprungen, 0 fehlgeschlagen, 3011 gesamt, Exit 0**), die
+  CI-nahe reguläre Release-Lane mit Coverage (**2578/2578**, 94,3 % Zeilenabdeckung), Publish für Windows und Linux
+  sowie einen kontrollierten Produktivstart mit frischer SQLite-Datenbank (HTTP 200, 87 angewendete Migrationen).
+- Die test-only Stabilisierung wurde vom Prüfer kritisch eingeordnet: keine Assertions abgeschwächt, keine Tests
+  deaktiviert, endliche Wiederholzeiten und weiterhin produktive Running-Slot-/Jugendschutzlogik. Der bekannte
+  `UX_Setups_SingleRow`-Altbestand im frischen Start wurde als vorbestehender, separat dokumentierter Befund gewertet,
+  nicht als Abweichung dieses Migrationsschritts.
+- Verbleibende Hinweise des Prüfers sind Prozessrisiken, keine fachlichen Abweichungen: Die Endstandsartefakte waren
+  nicht unabhängig erstellt, der große Fremd-Lifecycle-Löschcommit `23806fb` erhöht den Reviewumfang, und additive
+  Release-Notes-Korrekturen bleiben bewusst als Nachtrag statt Umschreiben bestehen.
+
 **Offen**
-- **Formale Prozessentscheidung nach der dritten Plan-Review:** `review.md` trägt weiterhin den Status
-  „Offene Aufgaben vorhanden" und ist der abschließende Bericht der dritten Nachbesserungsrunde. Die dort genannten
-  vier Punkte waren reine Dokumentationspunkte und wurden am 2026-12-15 nachgezogen. Das macht den ursprünglichen
-  Review-Bericht aber nicht rückwirkend grün. Der Prozess verlangt daher weiterhin eine ausdrückliche Entscheidung:
-  Annahme mit der dokumentierten Auflage, dass die Dokumentationspunkte nachgezogen wurden, oder formale Blockade
-  (`blocked.md`). Diese Entscheidung darf nicht stillschweigend vom Bearbeiter getroffen werden.
-- Abnahme beziehungsweise projektseitige Prüfung durch einen anderen Agenten/Lauf (`AGENTS.md` §4) mit Bericht
-  `acceptance-schritt-2.md`. Der Implementierer/Dokumentationsnachbearbeiter schreibt diesen Bericht nicht selbst.
-- Kein fachlicher Implementierungspunkt aus `review.md`, `review-code.2.md` oder der Paketmatrix ist mehr offen.
+- Merge dieses Schritt-Branches in den Projekt-Basisbranch, Integrationsprüfung, Statusumschaltung auf `Fertig` und
+  anschließende Löschung des integrierten Schritt-Branches gemäß project-Skill §6.4.
+- Kein fachlicher Implementierungspunkt aus `review.md`, `review-code.2.md`, der Paketmatrix oder
+  `acceptance-schritt-2.md` ist mehr offen.
 
 **Entscheidungen**
 - Siehe oben unter „Erledigt": Anwenderentscheidung zu den zwei offenen Punkten und acht

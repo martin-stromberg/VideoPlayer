@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http.Extensions;
@@ -39,9 +40,9 @@ namespace Microsoft.AspNetCore.Routing
 
                 var properties = signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
                 return TypedResults.Challenge(properties, [provider]);
-            }).DisableAntiforgery();
+            }).WithMetadata(new RequireAntiforgeryTokenAttribute());
 
-            // Login endpoint - no antiforgery required
+            // Login endpoint - token validation is authoritative because the app uses the antiforgery middleware
             accountGroup.MapPost("/LoginProcess", async (
                 HttpContext context,
                 [FromServices] SignInManager<ApplicationUser> signInManager,
@@ -88,9 +89,9 @@ namespace Microsoft.AspNetCore.Routing
                     var errorQuery = QueryString.Create("error", "Invalid login attempt.");
                     return TypedResults.LocalRedirect($"~/Account/Login{errorQuery}");
                 }
-            }).DisableAntiforgery();
+            }).WithMetadata(new RequireAntiforgeryTokenAttribute());
 
-            // Logout - no antiforgery required
+            // Logout - token validation is authoritative because the app uses the antiforgery middleware
             accountGroup.MapPost("/Logout", async (
                 ClaimsPrincipal user,
                 SignInManager<ApplicationUser> signInManager,
@@ -101,7 +102,7 @@ namespace Microsoft.AspNetCore.Routing
                     ? "Account/Login"
                     : returnUrl.TrimStart('/');
                 return TypedResults.LocalRedirect($"~/{target}");
-            }).DisableAntiforgery();
+            }).WithMetadata(new RequireAntiforgeryTokenAttribute());
 
             var manageGroup = accountGroup.MapGroup("/Manage").RequireAuthorization();
 
@@ -120,7 +121,7 @@ namespace Microsoft.AspNetCore.Routing
 
                 var properties = signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl, signInManager.UserManager.GetUserId(context.User));
                 return TypedResults.Challenge(properties, [provider]);
-            }).DisableAntiforgery();
+            }).WithMetadata(new RequireAntiforgeryTokenAttribute());
 
             var loggerFactory = endpoints.ServiceProvider.GetRequiredService<ILoggerFactory>();
             var downloadLogger = loggerFactory.CreateLogger("DownloadPersonalData");
@@ -128,7 +129,8 @@ namespace Microsoft.AspNetCore.Routing
             manageGroup.MapPost("/DownloadPersonalData", async (
                 HttpContext context,
                 [FromServices] UserManager<ApplicationUser> userManager,
-                [FromServices] AuthenticationStateProvider authenticationStateProvider) =>
+                [FromServices] AuthenticationStateProvider authenticationStateProvider,
+                [FromForm(Name = "__RequestVerificationToken")] string? antiforgeryToken) =>
             {
                 var user = await userManager.GetUserAsync(context.User);
                 if (user is null)
@@ -159,7 +161,7 @@ namespace Microsoft.AspNetCore.Routing
 
                 context.Response.Headers.TryAdd("Content-Disposition", "attachment; filename=PersonalData.json");
                 return TypedResults.File(fileBytes, contentType: "application/json", fileDownloadName: "PersonalData.json");
-            }).DisableAntiforgery();
+            }).WithMetadata(new RequireAntiforgeryTokenAttribute());
 
             return accountGroup;
         }

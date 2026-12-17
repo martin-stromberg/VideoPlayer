@@ -1055,9 +1055,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 4: Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren
 
-- **Stand vom:** 2026-12-17, Lifecycle fachlich abgeschlossen und abschlussreif; der Implementierungs-/Nachweisstand
-  ist noch nicht committed. Der Projekt-Schritt ist erst nach der unabhängigen projektseitigen Abnahme,
-  dem Merge und der Statusaktualisierung fertig. Bearbeiterstatus bleibt vorerst „aktiv".
+- **Stand vom:** 2026-12-17, Lifecycle vollständig abgeschlossen und committed. Die unabhängige projektseitige
+  Abnahme nach `AGENTS.md` §4 ist gestartet, aber noch nicht abgeschlossen. Der Projekt-Schritt ist erst nach
+  dieser Abnahme, dem Merge und der Statusaktualisierung fertig. Bearbeiterstatus bleibt vorerst „aktiv".
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1089,11 +1089,14 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   `changes.log` enthält den Schritt-4-Eintrag.
 - Temporäre CI-/Coverage-/TRX-/Log-/Publish-Artefakte, unabhängige Testartefakte und EF-Quellenkopien wurden nach
   Dokumentation entfernt. `VideoWebPlayer.Tests/TestResults` blieb unangetastet.
+- Der Lifecycle-Abschluss ist in drei Commits gesichert: `19419fb` (Implementierung und vollständige
+  Nachweis-/Reviewartefakte), `48ea151` (final abgeschlossene `todo.md`) und `c79b381` (prozessgemäße Löschung
+  des Feature-Verzeichnisses). Die gelöschten Lifecycle-Artefakte sind über `48ea151` in der Historie lesbar.
 
 **Offen**
-- Lifecycle-Abschlusscommit, prozessgemäße Löschung des Feature-Verzeichnisses und finaler `feat:`-Commit.
-- Unabhängige projektseitige Abnahme mit eigenem Gegenbeispiel/Mutationstest nach `AGENTS.md` §4.
-- Merge in den Projekt-Basisbranch, `acceptance-schritt-4.md`, Statusaktualisierung und Branch-Löschung.
+- Unabhängige projektseitige Abnahme mit eigenem Gegenbeispiel/Mutationstest nach `AGENTS.md` §4 abschließen;
+  `acceptance-schritt-4.md` liegt noch nicht vor.
+- Merge in den Projekt-Basisbranch, Statusaktualisierung und Branch-Löschung.
 
 **Entscheidungen**
 - Keine Produktivanpassung und keine Migration, weil kein EF-11-Bruch nachgewiesen wurde. Die alte
@@ -1128,9 +1131,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 **Achtung / Prozesshinweise**
 - Der Planungscommit `4016082` enthält eine inkonsistente Zwischenfassung von `plan.md`, weil Planung und
-  Orchestrierung zeitweise parallel liefen. Die anschließend geprüfte und vollständige Plan-/Tasks-Fassung liegt im
-  aktuellen Arbeitsstand vor und wird mit dem Implementierungs-/Nachweiscommit gesichert; die formale
-  `plan-check.md` mit **Plan vollständig** bezieht sich auf diese reparierte Fassung.
+  Orchestrierung zeitweise parallel liefen. Die anschließend geprüfte und vollständige Plan-/Tasks-Fassung wurde
+  mit `19419fb` gesichert; die formale `plan-check.md` mit **Plan vollständig** bezieht sich auf diese reparierte
+  Fassung.
 - Die erste Code-Review führte zu fünf fachlich wirksamen Testkorrekturen; die folgenden Reviewrunden enthielten
   nur noch dokumentarische Befunde. Der Endstandsbericht `review-code.md` hat **Keine Befunde**. Die Zwischenstände
   sind als `review-code.1.md`, `review-code.2.md` und `review-code.3.md` archiviert.

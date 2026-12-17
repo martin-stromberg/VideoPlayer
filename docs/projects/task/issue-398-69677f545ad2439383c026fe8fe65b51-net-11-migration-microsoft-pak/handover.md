@@ -975,9 +975,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 3: Logging auf der 11er-Linie absichern
 
-- **Stand vom:** 2026-12-17, Lifecycle fachlich abgeschlossen und abschlussreif; der eigentliche
-  Implementierungs-/Abschlusscommit folgt unmittelbar. Planungscommit auf dem Schritt-Branch: `a10474c`.
-  Dieser Abschnitt ist noch **keine** projektseitige unabhängige Abnahme.
+- **Stand vom:** 2026-12-17, Lifecycle abgeschlossen und unabhängige projektseitige Abnahme erfolgreich.
+  Commits auf dem Schritt-Branch: Planung `a10474c`, Implementierung/Nachweise `317987b`, Lifecycle-Abschluss
+  mit prozessgemäßer Löschung des Feature-Verzeichnisses `a6733d4`. Abnahmebericht: `acceptance-schritt-3.md`.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1003,10 +1003,14 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Unteragenten gegen Diff, Paketgraph, Quellcode und Testartefakte geprüft und ist sachlich korrekt.
 - Dauerhafter Projektbeleg: `serilog-paketmatrix-schritt-3.md` enthält Paketmatrix, TFM-/Abhängigkeitsnachweise,
   Mutationsproben, reale Prozessabnahme, Laufzahlen und Entscheidungsbegründungen.
+- Unabhängige projektseitige Abnahme durch einen frischen Prüf-Subagenten: **Anforderung vollständig erfüllt,
+  0 Abweichungen**. Der Prüfer hat Debug-/Release-Builds, alle 20 Serilog-Tests, die vollständige Debug-Suite
+  (3031 gesamt, 3029 bestanden, 0 fehlgeschlagen, 2 bekannte Skips), Format-/Security-/statische Prüfungen sowie
+  eine eigene Mindestlevel-Mutation selbst ausgeführt.
 
 **Offen**
-- Prozessmechanisch noch offen in diesem Moment: Lifecycle-Abschlusscommit, anschließend die projektseitige
-  unabhängige Abnahme durch einen frischen Prüfer und erst danach Merge auf den Projekt-Basisbranch.
+- Prozessmechanisch noch offen: Merge des abgenommenen Schritt-Branches auf den Projekt-Basisbranch,
+  anschließende Statusmarkierung und Branch-Löschung.
 - Fachlich innerhalb des Schritts nichts.
 
 **Entscheidungen**

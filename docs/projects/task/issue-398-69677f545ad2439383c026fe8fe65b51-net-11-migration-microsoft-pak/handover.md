@@ -9,6 +9,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
 | 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
 | 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
+| 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | aktiv | 2026-12-17 |
 
 ## Übergabestand je Schritt
 
@@ -1051,3 +1052,34 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
 - Das Schritt-3-Feature-Verzeichnis wird prozessgemäß beim Lifecycle-Abschluss entfernt. Planungsartefakte bleiben
   über `a10474c` in der Historie; der dauerhafte fachliche Endbeleg steht in `serilog-paketmatrix-schritt-3.md`.
+
+### Schritt 4: Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren
+
+- **Stand vom:** 2026-12-17, Schritt nach Abschluss und Merge von Schritt 3 begonnen; noch kein fachlicher
+  Commit auf dem Schritt-Branch.
+- **Bearbeiter / Übernehmer:** Devin / offen
+
+**Erledigt**
+- Noch nichts in diesem Schritt. Ausgangspunkt ist der gemergte, unabhängig abgenommene Stand von Schritt 3
+  (`net11.0`, Microsoft-Paketlinie `11.0.1`, Serilog-11-Linie mit nachgewiesenen Logging-Tests).
+
+**Offen**
+- Vollständiger Lifecycle für Schritt 4: Anforderungsübersetzung, Bestandsaufnahme, Planung samt Planprüfung,
+  Implementierung/Verifikation, Lizenzprüfung, Tests, Reviews, Dokumentation, Abschlusscommit und danach
+  unabhängige projektseitige Abnahme.
+
+**Entscheidungen**
+- Der Anwender hat am 2026-12-16 ausdrücklich angeordnet, Unteragenten zu nutzen. Schritt 4 wird deshalb
+  ordnungsgemäß mit frischen Unteragenten je Lifecycle-Schritt bearbeitet.
+
+**Außerhalb des Auftrags**
+- Noch keine.
+
+**Tests**
+- Noch kein eigener Lauf in diesem Schritt. Vererbter Ausgangsnachweis aus der unabhängigen Schritt-3-Abnahme:
+  vollständige Debug-Suite 3031 gesamt, 3029 bestanden, 0 fehlgeschlagen, 2 bekannte Skips.
+
+**Achtung**
+- Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
+  ist fremd und darf nicht verändert oder committet werden.
+- Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.

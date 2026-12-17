@@ -9,7 +9,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
 | 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
 | 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
-| 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | aktiv | 2026-12-17 |
+| 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | fertig | 2026-12-17 |
 
 ## Übergabestand je Schritt
 
@@ -1055,10 +1055,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 4: Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren
 
-- **Stand vom:** 2026-12-17, Lifecycle vollständig abgeschlossen und committed. Die unabhängige projektseitige
-  Abnahme nach `AGENTS.md` §4 ist gestartet, aber noch nicht abgeschlossen. Der Projekt-Schritt ist erst nach
-  dieser Abnahme, dem Merge und der Statusaktualisierung fertig. Bearbeiterstatus bleibt vorerst „aktiv".
-- **Bearbeiter / Übernehmer:** Devin / offen
+- **Stand vom:** 2026-12-17, Schritt vollständig abgeschlossen: Lifecycle committed, unabhängige Abnahme grün,
+  Merge in den Projekt-Basisbranch erfolgt (`34e5787`). Bearbeiterstatus ist „fertig".
+- **Bearbeiter / Übernehmer:** Devin / – (Schritt fertig, kein Übernehmer nötig)
 
 **Erledigt**
 - Anforderung, Bestandsaufnahme, Planung und formale Plan-Gegenprüfung liegen vor. `plan-check.md` endet mit
@@ -1092,11 +1091,15 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Der Lifecycle-Abschluss ist in drei Commits gesichert: `19419fb` (Implementierung und vollständige
   Nachweis-/Reviewartefakte), `48ea151` (final abgeschlossene `todo.md`) und `c79b381` (prozessgemäße Löschung
   des Feature-Verzeichnisses). Die gelöschten Lifecycle-Artefakte sind über `48ea151` in der Historie lesbar.
+- Die unabhängige projektseitige Abnahme (`acceptance-schritt-4.md`) endet mit **Anforderung vollständig
+  erfüllt** und keiner Abweichung. Sie umfasst eigene Builds/Tests und eine eigene Mutationsprobe am gefilterten
+  Unique-Index; Details stehen im Abnahmebericht.
+- Der Schritt-Branch wurde mit `34e5787` in den Projekt-Basisbranch gemergt; der gemergte Baum ist
+  datei-identisch mit dem abgenommenen Schritt-Branch (`git diff <schritt-branch>..HEAD` leer).
 
 **Offen**
-- Unabhängige projektseitige Abnahme mit eigenem Gegenbeispiel/Mutationstest nach `AGENTS.md` §4 abschließen;
-  `acceptance-schritt-4.md` liegt noch nicht vor.
-- Merge in den Projekt-Basisbranch, Statusaktualisierung und Branch-Löschung.
+- Nichts in diesem Schritt. Nächster ausführbarer Projektschritt ist Schritt 5 (Anmeldung, Berechtigungen und
+  Oberfläche auf Breaking Changes prüfen).
 
 **Entscheidungen**
 - Keine Produktivanpassung und keine Migration, weil kein EF-11-Bruch nachgewiesen wurde. Die alte

@@ -8,7 +8,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 |---------|------------|--------|--------|------|
 | 1 | Claude | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen` | fertig | 2026-12-13 |
 | 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
-| 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | aktiv | 2026-12-16 |
+| 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
 
 ## Übergabestand je Schritt
 
@@ -975,9 +975,11 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 3: Logging auf der 11er-Linie absichern
 
-- **Stand vom:** 2026-12-17, Lifecycle abgeschlossen und unabhängige projektseitige Abnahme erfolgreich.
+- **Stand vom:** 2026-12-17, Schritt vollständig abgeschlossen und in den Projekt-Basisbranch gemergt.
   Commits auf dem Schritt-Branch: Planung `a10474c`, Implementierung/Nachweise `317987b`, Lifecycle-Abschluss
-  mit prozessgemäßer Löschung des Feature-Verzeichnisses `a6733d4`. Abnahmebericht: `acceptance-schritt-3.md`.
+  mit prozessgemäßer Löschung des Feature-Verzeichnisses `a6733d4`, Abnahme/Handover `be41aba`.
+  Merge auf den Projekt-Basisbranch: `987a03a`; der gemergte Baum ist datei-identisch mit dem abgenommenen
+  Schritt-Branch (`git diff <schritt-branch>..HEAD` leer). Abnahmebericht: `acceptance-schritt-3.md`.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1009,9 +1011,8 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   eine eigene Mindestlevel-Mutation selbst ausgeführt.
 
 **Offen**
-- Prozessmechanisch noch offen: Merge des abgenommenen Schritt-Branches auf den Projekt-Basisbranch,
-  anschließende Statusmarkierung und Branch-Löschung.
-- Fachlich innerhalb des Schritts nichts.
+- Nichts in diesem Schritt. Nächster ausführbarer Projektschritt ist Schritt 4
+  (Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren).
 
 **Entscheidungen**
 - Der Anwender hat am 2026-12-16 ausdrücklich angeordnet, Unteragenten zu nutzen. Schritt 3 wurde deshalb mit

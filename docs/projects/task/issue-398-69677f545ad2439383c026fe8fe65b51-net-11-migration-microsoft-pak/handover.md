@@ -1055,31 +1055,93 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 4: Datenbankverhalten und Backup-Wiederherstellung unter EF Core 11 verifizieren
 
-- **Stand vom:** 2026-12-17, Schritt nach Abschluss und Merge von Schritt 3 begonnen; noch kein fachlicher
-  Commit auf dem Schritt-Branch.
+- **Stand vom:** 2026-12-17, Lifecycle vollständig abgeschlossen und committed. Die unabhängige projektseitige
+  Abnahme nach `AGENTS.md` §4 ist gestartet, aber noch nicht abgeschlossen. Der Projekt-Schritt ist erst nach
+  dieser Abnahme, dem Merge und der Statusaktualisierung fertig. Bearbeiterstatus bleibt vorerst „aktiv".
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
-- Noch nichts in diesem Schritt. Ausgangspunkt ist der gemergte, unabhängig abgenommene Stand von Schritt 3
-  (`net11.0`, Microsoft-Paketlinie `11.0.1`, Serilog-11-Linie mit nachgewiesenen Logging-Tests).
+- Anforderung, Bestandsaufnahme, Planung und formale Plan-Gegenprüfung liegen vor. `plan-check.md` endet mit
+  **Plan vollständig**.
+- Die EF-Core-11-Verhaltensmatrix wurde gegen die offiziellen Microsoft-Quellen und alle Fundstellen der
+  Querschnittsinventarliste ausgewertet. Ergebnis: kein nachgewiesener EF-11-Verhaltensbruch im SQLite-Verhalten.
+- Produktivcode und EF-Modell sind bewusst unverändert. Es wurde keine neue Migration erzeugt; die Nichtentstehung
+  ist im dauerhaften Beleg `ef-core-11-verhalten-schritt-4.md` begründet.
+- Neue bzw. geschärfte Tests:
+  - `VideoWebPlayer.Tests/ProgramClipGroupServiceTests_CandidateSearch.cs` (2 Tests)
+  - `VideoWebPlayer.Tests/Services/Backups/VideoWebPlayerBackupDataTests_CurrentRoundtrip.cs` (2 Tests)
+  - `VideoWebPlayer.Tests/Extensions/WebApplicationExtensionsTests_MigrateDatabase.cs` (1 Test)
+  - `VideoWebPlayer.Tests/ProgramClipGroupTests.cs` wurde so geschärft, dass die Cascade-Prüfung nach
+    `ChangeTracker.Clear()` und `PRAGMA foreign_keys = ON` über parametrisiertes rohes SQL datenbankseitig wirkt.
+- Der aktuelle Backup-Roundtrip ist kausal: Nach dem Export werden alle exportierten Modelltabellen nachweisbar
+  geleert und erst danach aus dem Archiv wiederhergestellt.
+- Die klassifizierte Gegenprobe der Clip-Kandidatensuche trägt den Suchtext im verknüpften Medium und ist damit
+  wirksam.
+- Drei Mutationsproben zu Unique-Index, Fremdschlüssel und datenbankseitigem Cascade-Löschverhalten wurden
+  ausgeführt, schlugen mutiert wie erwartet fehl, wurden exakt revertiert und sind anschließend grün. Der gezielte
+  Diff auf die drei Konfigurationsdateien ist leer.
+- Die Reviews sind abgeschlossen: Plan-Review **Vollständig umgesetzt**, Usability **Keine Befunde**/nicht
+  anwendbar, Code-Review-Endstand **Keine Befunde**, Lizenzprüfung **Keine Unstimmigkeiten**.
+- Die unabhängige Testdokumentation liegt vor und endet mit **Keine Fehler**. Sie ersetzt nicht die noch
+  ausstehende projektseitige Abnahme nach `AGENTS.md` §4.
+- `docs/help/`, `README.md` und `docs/RELEASE_NOTES.md` wurden jeweils durch frische Unteragenten geprüft; keine
+  Änderung nötig, weil keine Bedien-, Betriebs-, Setup- oder sichtbare Verhaltensänderung entstanden ist.
+  `changes.log` enthält den Schritt-4-Eintrag.
+- Temporäre CI-/Coverage-/TRX-/Log-/Publish-Artefakte, unabhängige Testartefakte und EF-Quellenkopien wurden nach
+  Dokumentation entfernt. `VideoWebPlayer.Tests/TestResults` blieb unangetastet.
+- Der Lifecycle-Abschluss ist in drei Commits gesichert: `19419fb` (Implementierung und vollständige
+  Nachweis-/Reviewartefakte), `48ea151` (final abgeschlossene `todo.md`) und `c79b381` (prozessgemäße Löschung
+  des Feature-Verzeichnisses). Die gelöschten Lifecycle-Artefakte sind über `48ea151` in der Historie lesbar.
 
 **Offen**
-- Vollständiger Lifecycle für Schritt 4: Anforderungsübersetzung, Bestandsaufnahme, Planung samt Planprüfung,
-  Implementierung/Verifikation, Lizenzprüfung, Tests, Reviews, Dokumentation, Abschlusscommit und danach
-  unabhängige projektseitige Abnahme.
+- Unabhängige projektseitige Abnahme mit eigenem Gegenbeispiel/Mutationstest nach `AGENTS.md` §4 abschließen;
+  `acceptance-schritt-4.md` liegt noch nicht vor.
+- Merge in den Projekt-Basisbranch, Statusaktualisierung und Branch-Löschung.
 
 **Entscheidungen**
-- Der Anwender hat am 2026-12-16 ausdrücklich angeordnet, Unteragenten zu nutzen. Schritt 4 wird deshalb
-  ordnungsgemäß mit frischen Unteragenten je Lifecycle-Schritt bearbeitet.
+- Keine Produktivanpassung und keine Migration, weil kein EF-11-Bruch nachgewiesen wurde. Die alte
+  Snapshot-`ProductVersion` `10.0.12` allein rechtfertigt keine leere Migration.
+- Der Startnachweis ruft die echte Produktivmethode `app.MigrateDatabase()` auf einer shared-cache
+  SQLite-Datenbank auf, die zunächst auf `20261028185914_AddProgramRuleValidity` steht. Projektseitig wurde diese
+  automatisierte reale SQLite-Abnahme als ausreichend festgelegt; eine manuelle UI-Abnahme ist nicht erforderlich.
+- SQL-Textform wird nicht als Vertrag behandelt; EF-11-SQL-Formänderungen werden über semantische Ergebnis- und
+  Persistenztests abgesichert.
+- `docs/help/`, `README.md` und `docs/RELEASE_NOTES.md` bleiben unverändert, weil es keine anwender- oder
+  betreiberrelevante Änderung gibt.
 
 **Außerhalb des Auftrags**
-- Noch keine.
+- Keine fachlichen Zusatzänderungen. Die bestehende Testdatei `ProgramClipGroupTests.cs` wurde nur geschärft,
+  damit die geplante Cascade-Mutationsprobe wirklich die datenbankseitige SQLite-Kaskade trifft; das gehört zum
+  Verifikationsauftrag.
 
 **Tests**
-- Noch kein eigener Lauf in diesem Schritt. Vererbter Ausgangsnachweis aus der unabhängigen Schritt-3-Abnahme:
-  vollständige Debug-Suite 3031 gesamt, 3029 bestanden, 0 fehlgeschlagen, 2 bekannte Skips.
+- Gefilterte neue Tests: 5/5 bestanden.
+- Backupdaten-Filterlauf: 56/56 bestanden, davon 54 Alt-Backup-Regressionstests und 2 neue aktuelle
+  Roundtrip-Tests.
+- Selbst wiederholter Start-Migrationstest: 1/1 bestanden.
+- Reguläre Release-Lane: 2602/2602 bestanden.
+- Coverage: 94,3 % Line Coverage, Schwelle 70 % erfüllt.
+- OsInterface-Lane des Implementierungsnachweises: 432 bestanden, 2 übersprungen, 0 fehlgeschlagen.
+- Volle ungefilterte Debug-Suite: **3034 bestanden, 2 übersprungen, 0 fehlgeschlagen, 3036 gesamt**.
+- `MarkdownLinkCheck.Tests`: 6/6 bestanden; MarkdownLinkCheck final grün (zuletzt 299 Dateien/318 lokale Links).
+- Debug- und Release-Build der vollständigen Solution: jeweils Exit 0, 0 Fehler.
+- Windows-/Linux-Publish im Implementierungsnachweis erfolgreich (nur cross-erzeugt; keine Linux-Abnahme).
+- Kein Test wurde deaktiviert oder abgeschwächt. Die beiden Skips sind die bereits bekannten
+  plattform-/markierungsbedingten Skips.
 
-**Achtung**
+**Achtung / Prozesshinweise**
+- Der Planungscommit `4016082` enthält eine inkonsistente Zwischenfassung von `plan.md`, weil Planung und
+  Orchestrierung zeitweise parallel liefen. Die anschließend geprüfte und vollständige Plan-/Tasks-Fassung wurde
+  mit `19419fb` gesichert; die formale `plan-check.md` mit **Plan vollständig** bezieht sich auf diese reparierte
+  Fassung.
+- Die erste Code-Review führte zu fünf fachlich wirksamen Testkorrekturen; die folgenden Reviewrunden enthielten
+  nur noch dokumentarische Befunde. Der Endstandsbericht `review-code.md` hat **Keine Befunde**. Die Zwischenstände
+  sind als `review-code.1.md`, `review-code.2.md` und `review-code.3.md` archiviert.
+- Ein erster unabhängiger Test-Unteragent führte die Läufe aus, blieb aber vor dem Bericht hängen. Ein frischer
+  Test-Unteragent prüfte diese unabhängigen TRX-/Coverage-Artefakte forensisch, wiederholte Schlüsselläufe selbst,
+  führte fehlende Nachweise nach und schrieb die finale `test-results.md`. Die implementierungsseitige frühere
+  `test-results.md` wurde vollständig ersetzt.
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
-  ist fremd und darf nicht verändert oder committet werden.
+  ist fremd und wurde nicht gelesen, verändert oder committet.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
+- `artifacts/ci-local/` ist ein alter/fremder Bestand und wurde absichtlich nicht entfernt.

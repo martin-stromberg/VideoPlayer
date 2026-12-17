@@ -1,9 +1,0 @@
-   > Serilog.AspNetCore                                           11.0.1        11.0.1    
-   > Serilog.Settings.Configuration                               11.0.1        11.0.1    
-   > Serilog.Sinks.Console                                        6.1.2         6.1.2     
-   > Serilog.Sinks.File                                           7.0.0         7.0.0     
-   > Serilog                                         4.4.2           
-   > Serilog.Extensions.Hosting                      11.0.1          
-   > Serilog.Extensions.Logging                      11.0.1          
-   > Serilog.Formatting.Compact                      3.1.0           
-   > Serilog.Sinks.Debug                             3.0.1           

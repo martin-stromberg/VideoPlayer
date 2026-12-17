@@ -1,0 +1,45 @@
+# Plan-Review
+
+## Ergebnis
+
+**Status:** Offene Aufgaben vorhanden
+
+## Umgesetzte Planelemente
+
+- [x] `ProgramClipGroupServiceTests_CandidateSearch` (Testklasse) — angelegt in `VideoWebPlayer.Tests/ProgramClipGroupServiceTests_CandidateSearch.cs`; nutzt `ProgramScheduleTestDb` gegen echtes SQLite
+- [x] Test `GetClipCandidatesAsync_SearchWithSubstring_ReturnsOnlyMatchingUnclassifiedVideos` — vorhanden (Zeile 18), prüft Substring-Filterung und Ausschluss klassifizierter Medien
+- [x] Test `GetClipCandidatesAsync_SearchWithLikeWildcards_TreatsThemAsLiterals` — vorhanden (Zeile 40), prüft `%` und `_` als Literale in beiden Richtungen
+- [x] `VideoWebPlayerBackupDataTests_CurrentRoundtrip` (Testklasse) — angelegt in `VideoWebPlayer.Tests/Services/Backups/VideoWebPlayerBackupDataTests_CurrentRoundtrip.cs`; echtes SQLite (`mode=memory&cache=shared`), kein Binärfixture
+- [x] Private Seeding-Hilfsmethode `SeedRepresentativeDataAsync` — vorhanden (Zeile 127) mit `TimeOnly`, `DateOnly`, `TimeSpan`, UTC-/Nicht-UTC-`DateTime`, Enums und Kerntabellen-Beziehungen (Setup, MediaSource/Collection/Item, Movie, TVChannel, ProgramRule, Cursor, Clip-Gruppen, Playlist)
+- [x] Test `WriteToAndReadFromAsync_CurrentArchive_RestoresAllExportedTableRowCounts` — vorhanden (Zeile 31), prüft Modelltabellen-Abdeckung im `index.json` und Zeilenanzahl je Tabelle
+- [x] Test `WriteToAndReadFromAsync_CurrentArchive_PreservesRepresentativeValuesAndRelationships` — vorhanden (Zeile 60), prüft skalare Werte, `DateTimeKind` und Beziehungs-Ids
+- [x] `WebApplicationExtensionsTests_MigrateDatabase` (Testklasse) — angelegt in `VideoWebPlayer.Tests/Extensions/WebApplicationExtensionsTests_MigrateDatabase.cs`; shared-cache SQLite mit Keeper-Connection, Vorgängerstand `20261028185914_AddProgramRuleValidity`, Roh-SQL-Seeding ohne `TvSenderOnAir`, minimales `WebApplication`-Setup mit `UseSqlite`/`EventManager`
+- [x] Testseitiger Logging-Provider `RecordingLoggerProvider`/`RecordingLogger` (privat, innenliegend) — vorhanden (Zeilen 133–161), zeichnet `EventId`s auf
+- [x] Test `MigrateDatabase_PreMigrationDatabase_AppliesPendingMigrationPreservesDataAndLogsNoModelWarning` — vorhanden (Zeile 28); ruft die echte Produktivmethode `app.MigrateDatabase()` auf (verifiziert: `WebApplicationExtensions.MigrateDatabase` führt `db.Database.Migrate()` aus), prüft angewendete Migration `20261108204836_AddSetupTvSenderOnAir`, Migrationsdefault `TvSenderOnAir = true` (verifiziert in der Migrationsdatei, `defaultValue: true`), erhaltene Alt-Daten und Abwesenheit beider Modellwarnungen
+- [x] Gefilterte Ausführung aller 5 neuen Tests — im Review selbst wiederholt: `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --filter "FullyQualifiedName~ProgramClipGroupServiceTests_CandidateSearch|FullyQualifiedName~VideoWebPlayerBackupDataTests_CurrentRoundtrip|FullyQualifiedName~WebApplicationExtensionsTests_MigrateDatabase"` → Exit 0, 5/5 bestanden
+- [x] Keine Produktivänderung — verifiziert über `git status`: außer den drei neuen Testdateien und Dokumentationsartenfakten ist keine Produktivdatei verändert; Begründung (kein EF-11-Bruch) im Themenbeleg dokumentiert
+- [x] Keine neue Migration — verifiziert: letzte Migration ist weiterhin `20261108204836_AddSetupTvSenderOnAir`; Nichtentstehung im Themenbeleg ausdrücklich begründet (inkl. Abgrenzung zur Snapshot-`ProductVersion` 10.0.12 und Schritt-2-Beleg)
+- [x] Bedingte Migration-Nachweispflichten (OptionalRestoreTables/OptionalRestoreColumns, Alt-Backup-Regressionstest, Starttest-Verschiebung) — entfallen korrekt, da keine Migration erzeugt wurde
+- [x] Mutationsproben durchgeführt und vollständig revertiert — verifiziert: `git diff` auf `ProgramRuleCursorConfiguration.cs`, `TvSenderUserAccessConfiguration.cs`, `ProgramClipGroupItemConfiguration.cs` ist leer, die Dateien erscheinen nicht in `git status`; Fehlschlag-/Revert-Ergebnisse mit Exit-Codes und Log-Auszügen im Themenbeleg dokumentiert
+- [x] Dauerhafter Themenbeleg `docs/projects/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak/ef-core-11-verhalten-schritt-4.md` — vorhanden mit Quellenlage inkl. Abrufdatum der drei offiziellen Microsoft-Learn-Quellen, Themenmatrix mit betroffen ja/nein, Breaking-Change-Bewertung aller geforderten Punkte (`MigrationsNotFound`, `OldMigrationVersionWarning`/Snapshot-`ProductVersion`, Migrationsscaffolding, `Property` vs. primitive Collections, Split-Query-Concurrency, Owned-Instanzen, `EFOptimizeContext`, EF-Tools/Design, SQLitePCLRaw)
+- [x] Cosmos-/SQL-Server-/SqlVector-Punkte einzeln als providerfremd abgehakt und begründet — verifiziert u. a. durch eigene Suche: kein `UseCosmos`/`UseSqlServer`/`AsSplitQuery`/`OwnsOne`/`OwnsMany`/`EFOptimizeContext` im Produktivcode
+- [x] GroupBy-/LINQ-Abfrageformen kartiert mit dokumentierter Entscheidung (kein Zusatztest nötig) — Themenbeleg Zeilen 41/46
+- [x] CI-äquivalente lokale Pflichtläufe — im Themenbeleg mit Exit-Codes, Test-/Warnzahlen, Coverage (94,3 % ≥ 70 %) und einbezogenen Cobertura-Pfaden dokumentiert; Plausibilitätsprüfungen stimmig (Gesamtzahl 3036 = 3031 Ausgangsbestand + 5 neue Tests; 54 Alt-Backup-Tests = 56 `[Fact]`/`[Theory]` in den Backup-Testdateien minus 2 neue; `ItemsControllerTests_Search` zählt 31 Tests)
+- [x] Lauffrisch isolierte Artefakt-Ablage und Aufräumen — verifiziert: `artifacts/ci-schritt4` und `publish/` sind entfernt (unter `artifacts/` verblieb nur der fremde Bestand `ci-local`); keine TRX-/Cobertura-/Binärartefakte im Arbeitsbaum; `VideoWebPlayer.Tests/TestResults` unangetastet
+- [x] CI-Glob-Abweichung mit einbezogenen Cobertura-Dateipfaden und leer begonnenem Laufverzeichnis im Themenbeleg dokumentiert
+- [x] Linux-Publish nur erzeugt und auf Inhalt geprüft, ausdrücklich nicht gestartet, keine Linux-Abnahme behauptet
+- [x] `docs/help/`, `README.md`, `docs/RELEASE_NOTES.md` auf Änderungsbedarf geprüft und Entscheidung dokumentiert (in `test-results.md`, Abschnitt „Dokumentationsprüfung"); keine dieser Dateien verändert
+- [x] `changes.log`-Eintrag — vorhanden (Eintrag vom 2026-12-17 mit Verweis auf den Themenbeleg)
+- [x] Keine Testabschwächung/-deaktivierung — verifiziert: keine bestehende Testdatei ist verändert (`git status` zeigt nur drei neue Testdateien)
+- [x] Testklassenstruktur `{TestedClass}Tests_{Topic}` eingehalten; keine neuen Produktivklassen, keine neuen Abhängigkeiten
+
+## Offene Aufgaben
+
+- [ ] Querschnittsliste „jede Fundstelle" (Tasks 9 und 31) — teilweise umgesetzt: Die Massen-DML-Fundstellen (`ExecuteDeleteAsync`/`ExecuteUpdateAsync`) aus `inventory/querschnitt.md` fehlen vollständig im Themenbeleg. Weder die Themenmatrix noch die Tabelle „Querschnittsbefunde zu den Projektfundstellen" erwähnt `ExecuteDelete`/`ExecuteUpdate` oder die zehn betroffenen Fundstellen (`ApplicationDbContext.DeleteMediaSourceAsync` mit 21 Aufrufen sowie `ProgramScheduleService`, `RefreshTokenService`, `MediaDurationProbeService`, `PlaylistEntryReorderService`, `DataUpgradeManager`, `PairingBootstrapService`, `PairingService`, `PlaylistBackfillCoordinator`, `PlaylistBackfillService`). Der Plan verlangt, dass **jede** Querschnittsfundstelle mit Entscheidung und Testnachweis verknüpft wird (Plan-Abschnitt „Querschnittsliste", Zeilen für die zehn Massen-DML-Fundstellen). Da das Feature-Verzeichnis am Lebensende entfernt wird, ist diese Verknüpfung ohne Nachtrag im dauerhaften Beleg verloren.
+- [ ] Mutationsproben-Dokumentation „exakter Befehl" (Tasks 23, 25, 27, 32) — teilweise umgesetzt: Der Plan verlangt pro Probe in der Themen-Dokumentation „mindestens: mutierte Datei/Eigenschaft, **exakter Befehl**, Exit-Code, kurzer Fehlschlagauszug, Rücknahmebestätigung und Exit-Code des grünen Rücklaufs". Im Themenbeleg (Abschnitt „Mutationsproben") sind Datei/Eigenschaft, Testname, Exit-Codes, Fehlschlagauszüge und Revert-Nachweis dokumentiert, aber kein einziger Testausführungsbefehl. Da die kanonischen Befehle nur in der `plan.md` stehen und das Feature-Verzeichnis am Lebensende entfernt wird, steht der dauerhafte Beleg in diesem Punkt nicht für sich allein.
+
+## Hinweise
+
+- Beide Lücken sind reine Dokumentationsergänzungen im Themenbeleg `ef-core-11-verhalten-schritt-4.md`; Code und Tests müssen nicht angefasst werden. Die Massen-DML-Zeilen können mit derselben Begründung wie im Plan gefüllt werden (kein EF-11-Breaking Change für `ExecuteDeleteAsync`/`ExecuteUpdateAsync`, „bewusst unverändert" plus Testnachweis je Fundstelle).
+- Formale Beobachtung ohne Offenheitswirkung: In der Pflichtlauf-Tabelle des Themenbelegs sind einzelne Läufe (reguläre Release-Lane, OsInterface-Lane, Publishes, statische Analyse) als komprimierte Befehlsbeschreibung statt als vollständig verbatim Befehl festgehalten; die entscheidenden Parameter (Filter, Coverage, Ergebnisverzeichnisse, Warnungsliste, Runtime/Version) sind jedoch jeweils benannt, sodass die Nachvollziehbarkeit gegeben ist.
+- Die implementierungsseitige `test-results.md` wurde wie vorgegeben nur als Implementierungsnachweis gelesen; die Bewertung stützt sich auf die eigene Prüfung der Dateien, des Git-Stands und den selbst ausgeführten gefilterten Testlauf (5/5 grün).

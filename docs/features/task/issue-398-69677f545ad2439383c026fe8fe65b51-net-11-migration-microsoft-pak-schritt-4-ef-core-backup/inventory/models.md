@@ -85,10 +85,10 @@ Datei: `VideoWebPlayer/Data/UtcDateTimeConverters.cs`
 | `UtcDateTimeConverter` | `ValueConverter<DateTime, DateTime>` | Schreibseite Identität (`v => v`), Leseseite `DateTime.SpecifyKind(v, Utc)` |
 | `UtcNullableDateTimeConverter` | `ValueConverter<DateTime?, DateTime?>` | Nullable-Variante (EF wendet den nicht-nullable Konverter nicht auf `DateTime?` an) |
 
-## `Data/Configurations/` — 42 `IEntityTypeConfiguration`-Klassen
+## `Data/Configurations/` — 43 `IEntityTypeConfiguration`-Klassen
 
-Verzeichnis: `VideoWebPlayer/Data/Configurations/` (42 Dateien; die requirement.md-Angabe
-„43" ist gerundet). Registrierung über `ApplyConfigurationsFromAssembly`.
+Verzeichnis: `VideoWebPlayer/Data/Configurations/` (43 Dateien; die requirement.md-Angabe
+„43" ist exakt). Registrierung über `ApplyConfigurationsFromAssembly`.
 
 | Konfiguration | Schlüssel | Indizes (unique/filtered) | DeleteBehavior / Sonstiges |
 |---------------|-----------|---------------------------|----------------------------|
@@ -136,10 +136,11 @@ Verzeichnis: `VideoWebPlayer/Data/Configurations/` (42 Dateien; die requirement.
 | `UpdateSettingsConfiguration` | `Id` | – | `ServiceName` max 200; `UpdateBackupPath` max 1024 required |
 | `WatchedEntryConfiguration` | konv. | unique `(UserId,MovieId)` filtered `[MovieId] IS NOT NULL`; unique `(UserId,TVShowEpisodeId)` filtered `[TVShowEpisodeId] IS NOT NULL`; `HasIndex(UserId)` | Check-Constraint `CK_WatchedEntries_ExactlyOneTitle` (genau eine der beiden FKs); `User`,`Movie`,`TVShowEpisode`→Cascade |
 
-**Summen:** 6 gefilterte Unique-Indizes (NULL-Semantik-Umgehungen), 1 Check-Constraint,
+**Summen:** 7 gefilterte Unique-Indizes (NULL-Semantik-Umgehungen; ContinueWatchingEntry 4,
+ProgramRuleCursor 1, WatchedEntry 2), 1 Check-Constraint,
 8 `HasDefaultValue`, 4 `UseCollation("NOCASE")`-Namenspalten (Playlist, ProgramClipGroup,
 ProgramRule, TVChannel — case-insensitive Eindeutigkeit/Vergleiche auf SQLite),
-18 UTC-Opt-out-Spalten in 6 Konfigurationen (Genre 2, MovieCollection 3,
+18 UTC-Opt-out-Spalten in 7 Konfigurationen (Genre 2, MovieCollection 3,
 Movie 3, TVShow 3, TVShowSeason 3, TVShowEpisode 3, RecentEntry 1). Explizite `OnDelete`:
 Cascade (Standard, weit verbreitet), `Restrict` (`MediaCollection.ParentMediaCollection`),
 `SetNull` (`ContinueWatchingEntry.Playlist`).

@@ -51,8 +51,10 @@ public sealed class ProgramClipGroupTests
             ProgramRuleRecurrence.Daily, new TimeOnly(20, 0), ProgramRuleMaterialType.Movie, movie.Id,
             slotDuration: TimeSpan.FromHours(2), clipGroupIds: [g.Id]);
 
-        f.Db.ProgramClipGroups.Remove(g);
-        await f.Db.SaveChangesAsync(ct);
+        f.Db.ChangeTracker.Clear();
+        await f.Db.Database.ExecuteSqlRawAsync("PRAGMA foreign_keys = ON", ct);
+        await f.Db.Database.ExecuteSqlAsync(
+            $"DELETE FROM ProgramClipGroups WHERE Id = {g.Id}", ct);
 
         Assert.False(await f.Db.ProgramClipGroupItems.AnyAsync(ct));
         Assert.False(await f.Db.ProgramRuleClipGroups.AnyAsync(ct));

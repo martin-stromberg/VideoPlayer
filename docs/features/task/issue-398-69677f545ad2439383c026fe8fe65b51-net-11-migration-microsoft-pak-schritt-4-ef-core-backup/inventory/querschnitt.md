@@ -8,7 +8,7 @@ nur an den namentlich genannten Klassen, sondern an allen Stellen, die provider-
 
 ## Massen-DML ohne ChangeTracker (`ExecuteDeleteAsync`/`ExecuteUpdateAsync`)
 
-40 Aufrufe in 10 Dateien — übersetzen LINQ-Filter in `DELETE`/`UPDATE`-SQL. Je Datei:
+38 Aufrufe in 10 Dateien — übersetzen LINQ-Filter in `DELETE`/`UPDATE`-SQL. Je Datei:
 
 | Datei | Aufrufe | Funktion |
 |-------|---------|----------|
@@ -67,7 +67,7 @@ auf SQLite-Ebene.
 | Fundstelle | Umsetzung |
 |------------|-----------|
 | `ApplicationDbContext.ConfigureConventions` (~Zeile 700) | Globale `HaveConversion` für `DateTime`/`DateTime?` (`UtcDateTimeConverter`, `UtcNullableDateTimeConverter` in `Data/UtcDateTimeConverters.cs`) |
-| Opt-outs in 6 Konfigurationen | `HasConversion((ValueConverter?)null)` auf 18 Spalten: `Genre.StartDate/EndDate`, `MovieCollection.ReleaseDate/PremieredAt/EndedAt`, `Movie.ReleaseDate/PremieredAt/EndedAt`, `TVShow.*` (3), `TVShowSeason.*` (3), `TVShowEpisode.*` (3), `RecentEntry.PublishedAt` — abgesichert durch `DateTimeKindUtcTests` (18 auditierte Nicht-UTC-Spalten) |
+| Opt-outs in 7 Konfigurationen | `HasConversion((ValueConverter?)null)` auf 18 Spalten: `Genre.StartDate/EndDate`, `MovieCollection.ReleaseDate/PremieredAt/EndedAt`, `Movie.ReleaseDate/PremieredAt/EndedAt`, `TVShow.*` (3), `TVShowSeason.*` (3), `TVShowEpisode.*` (3), `RecentEntry.PublishedAt` — abgesichert durch `DateTimeKindUtcTests` (18 auditierte Nicht-UTC-Spalten) |
 
 ## Benutzerdefinierte Datenbankfunktion
 

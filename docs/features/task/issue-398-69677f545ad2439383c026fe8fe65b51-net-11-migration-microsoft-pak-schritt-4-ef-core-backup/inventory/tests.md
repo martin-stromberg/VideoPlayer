@@ -110,7 +110,7 @@ schreiben → archivseitig auf Alt-Stand zurückschreiben (`RemoveTablesAsync`,
 - `ApplicationDbContextTests` (12, eigener `DeleteTestContext` auf `SqliteConnection`) —
   `DeleteMediaSourceAsync`-Löschverhalten inkl. Events, `Update`-Kopien,
   `MediaSource`-Default `Sftp`
-- `PlaylistServiceTests_*` (22 Dateien, 233 Tests, via `PlaylistServiceTestBase` auf
+- `PlaylistServiceTests_*` (21 Dateien, 233 Tests, via `PlaylistServiceTestBase` auf
   `UseSqlite` + `EnsureCreated`) — u. a. `_DeleteWithConflictResolution`, `_Exclusion`,
   `_RemoveMediaWithContinueWatching` (FK-/Löschbezüge)
 - `PlaylistBackfillMarkerHookTests` (16) — SaveChanges-Marker-Hook; enthält bewusst auch den

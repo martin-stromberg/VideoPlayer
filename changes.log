@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-17 — EF-Core-/SQLite-Datenhaltung und Backup-Wiederherstellung unter .NET 11 verifiziert (Issue #398, Schritt 4)
+
+- Reine Verifikation ohne Produktivcode- oder Modelländerung: Die EF-Core-11-Quellen wurden gegen die SQLite-Datenhaltung ausgewertet; es ergab sich kein nachgewiesener Verhaltensbruch und keine neue Migration.
+- Neue SQLite-Tests belegen die Kandidatensuche der Clip-Gruppen, einen vollständigen aktuellen Backup-Export/-Restore mit repräsentativen Typen und Beziehungen sowie den Start einer Bestandsdatenbank über den echten `MigrateDatabase()`-Pfad mit ausstehender Migration.
+- Die Absicherung von Unique-Index, Fremdschlüssel und Cascade-Löschverhalten wurde durch drei vollständig revertierte Mutationsproben nachgewiesen. Vollständige lokale CI-äquivalente Läufe, die volle Debug-Testsuite (3034 erfolgreich, 2 übersprungen, 0 Fehler) sowie Windows-/Linux-Publishes waren erfolgreich; Linux wurde dabei nur cross-erzeugt und nicht gestartet.
+- Beleg: `docs/projects/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak/ef-core-11-verhalten-schritt-4.md`.
+
 ## 2026-12-17 — Serilog-Logging auf der 11.x-Linie abgesichert (Issue #398, Schritt 3)
 
 - Reine Wartung ohne Verhaltensänderung: `Serilog.AspNetCore` 10.0.0 → 11.0.1 und `Serilog.Settings.Configuration` 10.0.1 → 11.0.1 (neueste stabile 11.x-Releases mit exaktem `net11.0`-Asset, Apache-2.0); `Serilog.Sinks.Console` 6.1.1 → 6.1.2 als kleinster kohärenter Patch, weil `Serilog.AspNetCore 11.0.1` selbst `>= 6.1.2` verlangt; `Serilog.Sinks.File` bleibt evidenzbasiert auf 7.0.0.

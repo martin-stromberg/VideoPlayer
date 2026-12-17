@@ -1152,34 +1152,59 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 5: Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen
 
-- **Stand vom:** 2026-12-17, Schritt vorbereitet und als aktiv eingetragen; der Schritt-Branch wird unmittelbar
-  nach diesem Statuscommit angelegt. Noch keine Lifecycle-Artefakte vorhanden.
+- **Stand vom:** 2026-12-17, Planung abgeschlossen und durch eine frische zweite Gegenprüfung als
+  `Plan vollständig` bewertet. Die erste Gegenprüfung war `Plan lückenhaft`; ihre Punkte wurden in zwei
+  Planrevisionsrunden geschlossen. Der Planungscommit wird unmittelbar im Anschluss erstellt. Noch keine
+  Produktivcodeänderung.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
 - Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen,
   Stakeholder-Übersicht aktualisiert.
+- Schritt-Branch `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` angelegt.
+- Lifecycle-Verzeichnis `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes/`
+  mit `requirement.md`, `inventory.md` und Inventur-Detaildateien vorbereitet.
+- Erste Umsetzungsplanung (`plan.md` plus nummerierte Tasks-Datei) durch einen frischen Copilot-Unteragenten
+  erstellt. Die Planung enthält bereits eine Einzelmatrix für 22 ASP.NET-Core-/Blazor- und 9
+  Microsoft-Extensions-Breaking-Changes, eine Migrationsleitfaden-Checkliste, HTTP-Negativtests und die
+  lokale CI-Nachstellung unter `artifacts/ci-schritt5`.
+- Erste frische Plan-Gegenprüfung (archiviert als `plan-check.1.md`) ausgeführt. Ergebnis: `Plan lückenhaft`;
+  Hauptlücken waren die nicht vollständig zugeordneten Querschnittsfundstellen, nicht konkret genug geplante
+  BL0008-/Analysewarnungen sowie zu allgemeine UI- und HTTP-E2E-Festlegungen.
+- Plan in Revisionsrunden konkretisiert: vollständige Querschnittsliste, diagnoseweise Warnungsmatrix,
+  bedingte BL0008-Umstellung, Workflow-Ausnahme-Entscheidung, konkrete Loopback-HTTP-Verträge
+  (401/ProblemDetails, 401/Login-Location, 302-Login und 403/AccessDenied-Location) und konkrete
+  Playwright-Registrierungsabnahme mit Screenshots/Bounding-Prüfung.
+- Zweite frische Plan-Gegenprüfung (`plan-check.md`) ausgeführt. Ergebnis: `Plan vollständig`.
 
 **Offen**
-- Schritt-Branch `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` anlegen.
-- Lifecycle vollständig durch frische Unteragenten durchführen: Anforderung, Bestandsaufnahme, Planung,
-  Planprüfung, Planungscommit, Implementierung, Reviews, Tests, Dokumentation und Abschluss.
+- Planungscommit erstellen und anschließend mit der Implementierung beginnen.
+- Implementierung, Reviews, vollständige Builds/Tests, lokale CI-Nachstellung, reale Browser-/HTTP-Abnahme,
+  Dokumentation und Abschlusscommits durchführen.
 - Unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge, Statusaktualisierung und Branch-Löschung.
 
 **Entscheidungen**
-- Noch keine schrittspezifischen Entscheidungen getroffen.
+- Wegen kontingent- bzw. modellbedingt nicht verfügbarer Claude-/Codex-/Devin-Unteragenten werden frische
+  Copilot-CLI-Läufe als Unteragenten verwendet. Die fachlichen Lifecycle-Rollen und die Trennung zwischen
+  Umsetzung und Prüfung bleiben unverändert.
+- EF-Migrationen nur erzeugen, wenn eine verhaltenserhaltende Identity-Anpassung das Datenmodell wirklich ändert;
+  dann gelten die Backup-/Alt-Backup-Regeln aus `AGENTS.md`.
 
 **Außerhalb des Auftrags**
 - Keine.
 
 **Tests**
-- Noch keine schrittspezifischen Tests ausgeführt. Ausgangsbasis ist der gemergte Projektstand nach Schritt 4;
-  dessen letzte unabhängige volle Debug-Suite war 3034 bestanden, 2 bekannte Skips, 0 Fehler.
+- Noch keine schrittspezifischen Produktivtests ausgeführt. Ausgangsbasis ist der gemergte Projektstand nach
+  Schritt 4; dessen letzte unabhängige volle Debug-Suite war 3034 bestanden, 2 bekannte Skips, 0 Fehler.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
-  ist fremd und darf nicht gelesen, verändert oder committet werden.
+  ist fremd und darf nicht gelesen, verändert oder committet werden. Der Planrevisions-Unteragent meldete,
+  ein Suchlauf sei versehentlich über den gesamten `docs/features/task`-Baum gelaufen und habe den Ordner
+  möglicherweise durchsucht; verändert wurde er nach dieser Rückmeldung nicht. Weitere Unteragenten werden
+  ausdrücklich angewiesen, ihn nicht zu lesen.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
-- EF-Migrationen nur erzeugen, wenn eine verhaltenserhaltende Identity-Anpassung das Datenmodell wirklich ändert;
-  dann gelten die Backup-/Alt-Backup-Regeln aus `AGENTS.md`.
+- `VideoWebPlayer.Tests/TestResults` ist ein bestehender Testergebnisort und darf im Rahmen der Nachweise nicht
+  verändert werden; lokale CI-/Testausgaben gehören nach `artifacts/ci-schritt5` bzw. ausdrücklich geplante
+  Artefaktordner.
 

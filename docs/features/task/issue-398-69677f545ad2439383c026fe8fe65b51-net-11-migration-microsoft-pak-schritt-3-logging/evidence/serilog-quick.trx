@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0d7b3af6-53ca-4d1b-a8eb-f1aad84da4b5" name="Martin@DESKTOP-CM8OBSG 2026-12-16 23:20:43" runUser="DESKTOP-CM8OBSG\Martin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-16T23:20:43.1902471+01:00" queuing="2026-12-16T23:20:43.1902475+01:00" start="2026-12-16T23:20:41.8859013+01:00" finish="2026-12-16T23:20:43.3265340+01:00" />
+  <TestSettings name="default" id="74d3623c-28d8-4c1f-81f5-4c21ea77615a">
+    <Deployment runDeploymentRoot="Martin_DESKTOP-CM8OBSG_2026-12-16_23_20_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="28acce7a-d698-4eeb-8d56-4fe7dae48a3b" testId="569b4b65-1ee8-7f9d-2734-69dd3afd9869" testName="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: &quot;Development&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0087121" startTime="2026-12-16T23:20:43.2453925+01:00" endTime="2026-12-16T23:20:43.2541250+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28acce7a-d698-4eeb-8d56-4fe7dae48a3b">
+      <Output>
+        <StdOut>[23:20:43 INF] file-info-87b28e82d4c44a5596cb51f2a0c0251a&#xD;
+[23:20:43 DBG] file-services-fb0cb8585d574593808663dd78d2c4d0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ffd35fbe-154e-4a14-ae42-281f65928166" testId="debf3299-4e67-dbda-a1db-66c38d0a42bd" testName="VideoWebPlayer.Tests.SerilogFileTests.FileSink_WritesDatedLogFile_WithExpectedVisibleAndHiddenMarkers" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0963625" startTime="2026-12-16T23:20:43.1448995+01:00" endTime="2026-12-16T23:20:43.2451805+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ffd35fbe-154e-4a14-ae42-281f65928166">
+      <Output>
+        <StdOut>[23:20:43 WRN] file-visible-c3760e6c57fe471cbbda21897f4a7392</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d93dd773-5f5f-42b0-b88c-ae4009b3cfa0" testId="aeea9c5d-4f00-12c2-0b4e-a371dc84e699" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0080551" startTime="2026-12-16T23:20:43.1728383+01:00" endTime="2026-12-16T23:20:43.1903101+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d93dd773-5f5f-42b0-b88c-ae4009b3cfa0">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "true"&#xD;
+Actual:   "True"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at VideoWebPlayer.Tests.SerilogConfigurationTests.BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments() in D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\SerilogConfigurationTests.cs:line 30&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5044a966-20b0-4e5f-aaf0-a23f34feaba5" testId="810c1311-559c-35aa-c38a-8253a5fd6452" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Testing&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0003230" startTime="2026-12-16T23:20:43.1711963+01:00" endTime="2026-12-16T23:20:43.1715341+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5044a966-20b0-4e5f-aaf0-a23f34feaba5" />
+    <UnitTestResult executionId="2f53133a-dd37-4898-a682-ee9e6f607bae" testId="bc663d91-807f-1176-80cf-6ef81d454ab7" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Development&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0002358" startTime="2026-12-16T23:20:43.1720362+01:00" endTime="2026-12-16T23:20:43.1722857+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f53133a-dd37-4898-a682-ee9e6f607bae" />
+    <UnitTestResult executionId="9f7ec090-1826-4814-9397-49215c0f7bfc" testId="d26986ed-32d0-ffa2-2d84-14007487404e" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Development&quot;, expectedDefault: &quot;Information&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0138288" startTime="2026-12-16T23:20:43.1448966+01:00" endTime="2026-12-16T23:20:43.1641239+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f7ec090-1826-4814-9397-49215c0f7bfc" />
+    <UnitTestResult executionId="64b21cf3-bd98-4cf9-b054-2197f5f2da0e" testId="42cfe9a4-ddba-0b93-ce97-6e81f4b5b6f2" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Testing&quot;, expectedDefault: &quot;Warning&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0004431" startTime="2026-12-16T23:20:43.1684353+01:00" endTime="2026-12-16T23:20:43.1689178+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64b21cf3-bd98-4cf9-b054-2197f5f2da0e" />
+    <UnitTestResult executionId="ca98d784-2c5b-4e05-bbff-2553e77de0ac" testId="c53ac68a-78fd-1db4-4794-a3e47e1d8de5" testName="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_AppliesEnvironmentAndCategoryOverrides(environmentName: &quot;Development&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0940875" startTime="2026-12-16T23:20:43.1448929+01:00" endTime="2026-12-16T23:20:43.2429162+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca98d784-2c5b-4e05-bbff-2553e77de0ac">
+      <Output>
+        <StdOut>[23:20:43 INF] console-info-2ab67459dbf7447b9164786acce4939b&#xD;
+[23:20:43 DBG] console-services-0cc5e5a5ebec4022b61633c120fed387</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5182c73c-3583-448b-9483-057d56baa6a9" testId="e2516afe-37b3-0861-2113-3666baaec88c" testName="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel(environmentName: &quot;Testing&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0056686" startTime="2026-12-16T23:20:43.2535728+01:00" endTime="2026-12-16T23:20:43.2592654+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5182c73c-3583-448b-9483-057d56baa6a9">
+      <Output>
+        <StdOut>[23:20:43 WRN] console-visible-d3c982e0bf9e4f5c85ba0997f62649c5</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="101f8661-8b15-409c-9801-dab9390ee154" testId="b9d80c22-3bb8-1aa8-8275-70c2aeeeaeb2" testName="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel(environmentName: null)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0045087" startTime="2026-12-16T23:20:43.2489072+01:00" endTime="2026-12-16T23:20:43.2534398+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="101f8661-8b15-409c-9801-dab9390ee154">
+      <Output>
+        <StdOut>[23:20:43 WRN] console-visible-afed424e9b0a43cdb193a7ba0b25690d</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d6a47a9f-cbcc-4bff-85be-ab8592e691c2" testId="bcd74452-be31-2681-f0d5-70cddde927f6" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Production&quot;, expectedDefault: &quot;Information&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0002383" startTime="2026-12-16T23:20:43.1690363+01:00" endTime="2026-12-16T23:20:43.1692916+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6a47a9f-cbcc-4bff-85be-ab8592e691c2" />
+    <UnitTestResult executionId="8d0ba235-f0c7-425a-a0e3-1b049eecaa1b" testId="b89eb978-a863-8ec5-b289-03293a7e6b6a" testName="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesRetainedFileCountLimit_WhenOpeningFile" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0103308" startTime="2026-12-16T23:20:43.2697011+01:00" endTime="2026-12-16T23:20:43.2800515+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d0ba235-f0c7-425a-a0e3-1b049eecaa1b">
+      <Output>
+        <StdOut>[23:20:43 WRN] file-retention-62f677496d5f4ac3867d424e58fb7020</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7b259dee-bea0-4956-8d2f-86473cdd1b37" testId="27a0cb67-91e2-2de9-75c3-6f7e8a08a66d" testName="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: &quot;Production&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0084926" startTime="2026-12-16T23:20:43.2542459+01:00" endTime="2026-12-16T23:20:43.2627574+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b259dee-bea0-4956-8d2f-86473cdd1b37">
+      <Output>
+        <StdOut>[23:20:43 INF] file-info-23de66a042e347a6bfba65928b9aff78&#xD;
+[23:20:43 DBG] file-services-98a4e4cfac674de99451c463bfe5b6ef</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="68d7cfd9-a77d-474d-b8f4-f48668c0d1cf" testId="34ff46bf-2dbd-3147-30de-0155d95c1e34" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.TestingConfiguration_DoesNotAddStaticSerilogOverride" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0004123" startTime="2026-12-16T23:20:43.1705727+01:00" endTime="2026-12-16T23:20:43.1709974+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68d7cfd9-a77d-474d-b8f4-f48668c0d1cf" />
+    <UnitTestResult executionId="d7186395-ef75-499a-ac27-b7d912741960" testId="eb342ac0-7739-b6b0-0dec-5354a7b13b15" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: null, expectedDefault: &quot;Warning&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0001800" startTime="2026-12-16T23:20:43.1693948+01:00" endTime="2026-12-16T23:20:43.1695884+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7186395-ef75-499a-ac27-b7d912741960" />
+    <UnitTestResult executionId="5b5844ae-d642-4807-9b5f-b8ccd2d6ffaa" testId="160d18a7-e14b-2ea8-6d6c-7b8751fe895a" testName="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_AppliesEnvironmentAndCategoryOverrides(environmentName: &quot;Production&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0055342" startTime="2026-12-16T23:20:43.2431547+01:00" endTime="2026-12-16T23:20:43.2487133+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b5844ae-d642-4807-9b5f-b8ccd2d6ffaa">
+      <Output>
+        <StdOut>[23:20:43 INF] console-info-a8403f0af7ca4b4eb6d48ecf12fa402b&#xD;
+[23:20:43 DBG] console-services-9bc9dfc7971449eb803c2478035ed677</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ffd7e1dd-3d7c-4c0d-9645-3bf3ac2a5194" testId="f552c668-66c9-b513-d6da-7f8837b814a3" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: null)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0002590" startTime="2026-12-16T23:20:43.1716524+01:00" endTime="2026-12-16T23:20:43.1719265+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ffd7e1dd-3d7c-4c0d-9645-3bf3ac2a5194" />
+    <UnitTestResult executionId="9d07dbb9-7e7a-4ccd-8c8b-e89ac0b578b5" testId="684af98c-a42b-4f8b-9fee-b2895d1fe00d" testName="VideoWebPlayer.Tests.SerilogFileTests.LogContextProperty_IsPresentOnCapturedLogEvent" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0065133" startTime="2026-12-16T23:20:43.2629500+01:00" endTime="2026-12-16T23:20:43.2694853+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d07dbb9-7e7a-4ccd-8c8b-e89ac0b578b5">
+      <Output>
+        <StdOut>[23:20:43 WRN] Kontext-Anreicherungsmarker</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a657f137-2ff9-46c4-b1bc-1585599372c2" testId="20afcd3d-0d70-29b0-d396-7e7d27585e3b" testName="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Production&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0002329" startTime="2026-12-16T23:20:43.1723953+01:00" endTime="2026-12-16T23:20:43.1726414+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a657f137-2ff9-46c4-b1bc-1585599372c2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Production&quot;, expectedDefault: &quot;Information&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="bcd74452-be31-2681-f0d5-70cddde927f6">
+      <Execution id="d6a47a9f-cbcc-4bff-85be-ab8592e691c2" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="EnvironmentOverlay_UsesExpectedMinimumLevels" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: null, expectedDefault: &quot;Warning&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="eb342ac0-7739-b6b0-0dec-5354a7b13b15">
+      <Execution id="d7186395-ef75-499a-ac27-b7d912741960" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="EnvironmentOverlay_UsesExpectedMinimumLevels" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogFileTests.LogContextProperty_IsPresentOnCapturedLogEvent" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="684af98c-a42b-4f8b-9fee-b2895d1fe00d">
+      <Execution id="9d07dbb9-7e7a-4ccd-8c8b-e89ac0b578b5" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogFileTests" name="LogContextProperty_IsPresentOnCapturedLogEvent" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Development&quot;, expectedDefault: &quot;Information&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="d26986ed-32d0-ffa2-2d84-14007487404e">
+      <Execution id="9f7ec090-1826-4814-9397-49215c0f7bfc" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="EnvironmentOverlay_UsesExpectedMinimumLevels" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: &quot;Development&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="569b4b65-1ee8-7f9d-2734-69dd3afd9869">
+      <Execution id="28acce7a-d698-4eeb-8d56-4fe7dae48a3b" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogFileTests" name="FileSink_AppliesCategoryOverrides" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Development&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="bc663d91-807f-1176-80cf-6ef81d454ab7">
+      <Execution id="2f53133a-dd37-4898-a682-ee9e6f607bae" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="SerilogAndLoggingValues_RemainMirrored" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_AppliesEnvironmentAndCategoryOverrides(environmentName: &quot;Development&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="c53ac68a-78fd-1db4-4794-a3e47e1d8de5">
+      <Execution id="ca98d784-2c5b-4e05-bbff-2553e77de0ac" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConsoleTests" name="ConsoleSink_AppliesEnvironmentAndCategoryOverrides" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.TestingConfiguration_DoesNotAddStaticSerilogOverride" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="34ff46bf-2dbd-3147-30de-0155d95c1e34">
+      <Execution id="68d7cfd9-a77d-474d-b8f4-f48668c0d1cf" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="TestingConfiguration_DoesNotAddStaticSerilogOverride" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="aeea9c5d-4f00-12c2-0b4e-a371dc84e699">
+      <Execution id="d93dd773-5f5f-42b0-b88c-ae4009b3cfa0" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Production&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="20afcd3d-0d70-29b0-d396-7e7d27585e3b">
+      <Execution id="a657f137-2ff9-46c4-b1bc-1585599372c2" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="SerilogAndLoggingValues_RemainMirrored" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: &quot;Production&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="27a0cb67-91e2-2de9-75c3-6f7e8a08a66d">
+      <Execution id="7b259dee-bea0-4956-8d2f-86473cdd1b37" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogFileTests" name="FileSink_AppliesCategoryOverrides" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: null)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="f552c668-66c9-b513-d6da-7f8837b814a3">
+      <Execution id="ffd7e1dd-3d7c-4c0d-9645-3bf3ac2a5194" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="SerilogAndLoggingValues_RemainMirrored" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_AppliesEnvironmentAndCategoryOverrides(environmentName: &quot;Production&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="160d18a7-e14b-2ea8-6d6c-7b8751fe895a">
+      <Execution id="5b5844ae-d642-4807-9b5f-b8ccd2d6ffaa" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConsoleTests" name="ConsoleSink_AppliesEnvironmentAndCategoryOverrides" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.SerilogAndLoggingValues_RemainMirrored(environmentName: &quot;Testing&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="810c1311-559c-35aa-c38a-8253a5fd6452">
+      <Execution id="5044a966-20b0-4e5f-aaf0-a23f34feaba5" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="SerilogAndLoggingValues_RemainMirrored" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConfigurationTests.EnvironmentOverlay_UsesExpectedMinimumLevels(environmentName: &quot;Testing&quot;, expectedDefault: &quot;Warning&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="42cfe9a4-ddba-0b93-ce97-6e81f4b5b6f2">
+      <Execution id="64b21cf3-bd98-4cf9-b054-2197f5f2da0e" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConfigurationTests" name="EnvironmentOverlay_UsesExpectedMinimumLevels" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel(environmentName: &quot;Testing&quot;)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="e2516afe-37b3-0861-2113-3666baaec88c">
+      <Execution id="5182c73c-3583-448b-9483-057d56baa6a9" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConsoleTests" name="ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesRetainedFileCountLimit_WhenOpeningFile" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="b89eb978-a863-8ec5-b289-03293a7e6b6a">
+      <Execution id="8d0ba235-f0c7-425a-a0e3-1b049eecaa1b" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogFileTests" name="FileSink_AppliesRetainedFileCountLimit_WhenOpeningFile" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogConsoleTests.ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel(environmentName: null)" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="b9d80c22-3bb8-1aa8-8275-70c2aeeeaeb2">
+      <Execution id="101f8661-8b15-409c-9801-dab9390ee154" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogConsoleTests" name="ConsoleSink_WritesWarningButNotInformation_ForDefaultLevel" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.SerilogFileTests.FileSink_WritesDatedLogFile_WithExpectedVisibleAndHiddenMarkers" storage="d:\repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="debf3299-4e67-dbda-a1db-66c38d0a42bd">
+      <Execution id="ffd35fbe-154e-4a14-ae42-281f65928166" />
+      <TestMethod codeBase="D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.SerilogFileTests" name="FileSink_WritesDatedLogFile_WithExpectedVisibleAndHiddenMarkers" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="569b4b65-1ee8-7f9d-2734-69dd3afd9869" executionId="28acce7a-d698-4eeb-8d56-4fe7dae48a3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="debf3299-4e67-dbda-a1db-66c38d0a42bd" executionId="ffd35fbe-154e-4a14-ae42-281f65928166" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aeea9c5d-4f00-12c2-0b4e-a371dc84e699" executionId="d93dd773-5f5f-42b0-b88c-ae4009b3cfa0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="810c1311-559c-35aa-c38a-8253a5fd6452" executionId="5044a966-20b0-4e5f-aaf0-a23f34feaba5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bc663d91-807f-1176-80cf-6ef81d454ab7" executionId="2f53133a-dd37-4898-a682-ee9e6f607bae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d26986ed-32d0-ffa2-2d84-14007487404e" executionId="9f7ec090-1826-4814-9397-49215c0f7bfc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="42cfe9a4-ddba-0b93-ce97-6e81f4b5b6f2" executionId="64b21cf3-bd98-4cf9-b054-2197f5f2da0e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c53ac68a-78fd-1db4-4794-a3e47e1d8de5" executionId="ca98d784-2c5b-4e05-bbff-2553e77de0ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2516afe-37b3-0861-2113-3666baaec88c" executionId="5182c73c-3583-448b-9483-057d56baa6a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9d80c22-3bb8-1aa8-8275-70c2aeeeaeb2" executionId="101f8661-8b15-409c-9801-dab9390ee154" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bcd74452-be31-2681-f0d5-70cddde927f6" executionId="d6a47a9f-cbcc-4bff-85be-ab8592e691c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b89eb978-a863-8ec5-b289-03293a7e6b6a" executionId="8d0ba235-f0c7-425a-a0e3-1b049eecaa1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="27a0cb67-91e2-2de9-75c3-6f7e8a08a66d" executionId="7b259dee-bea0-4956-8d2f-86473cdd1b37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="34ff46bf-2dbd-3147-30de-0155d95c1e34" executionId="68d7cfd9-a77d-474d-b8f4-f48668c0d1cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eb342ac0-7739-b6b0-0dec-5354a7b13b15" executionId="d7186395-ef75-499a-ac27-b7d912741960" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="160d18a7-e14b-2ea8-6d6c-7b8751fe895a" executionId="5b5844ae-d642-4807-9b5f-b8ccd2d6ffaa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f552c668-66c9-b513-d6da-7f8837b814a3" executionId="ffd7e1dd-3d7c-4c0d-9645-3bf3ac2a5194" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="684af98c-a42b-4f8b-9fee-b2895d1fe00d" executionId="9d07dbb9-7e7a-4ccd-8c8b-e89ac0b578b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20afcd3d-0d70-29b0-d396-7e7d27585e3b" executionId="a657f137-2ff9-46c4-b1bc-1585599372c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="19" executed="19" passed="18" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 11.0.1)&#xD;
+[xUnit.net 00:00:00.21]   Discovering: VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:00.89]   Discovered:  VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.02]   Starting:    VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.11]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:01.11]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:01.11]       Expected: "true"&#xD;
+[xUnit.net 00:00:01.11]       Actual:   "True"&#xD;
+[xUnit.net 00:00:01.11]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:01.11]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.11]         D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\SerilogConfigurationTests.cs(30,0): at VideoWebPlayer.Tests.SerilogConfigurationTests.BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments()&#xD;
+[xUnit.net 00:00:01.11]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.11]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.20]   Finished:    VideoWebPlayer.Tests (ID = 'bed528a5d60f61c7c6aa36e39af7c3d6827b12d33544008d47c4c206f55d275c')&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Error" timestamp="2026-12-16T23:20:43.1935768+01:00">
+        <Text>[xUnit.net 00:00:01.11]     VideoWebPlayer.Tests.SerilogConfigurationTests.BaseConfiguration_ContainsConsoleAndFileSink_WithRetentionArguments [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

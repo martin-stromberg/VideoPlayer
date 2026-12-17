@@ -1,0 +1,36 @@
+== START 01-restore: dotnet restore VideoPlayer.sln --nologo
+== EXIT 01-restore: 0
+== START 02-build-debug: dotnet build VideoPlayer.sln -c Debug --no-restore --nologo
+== EXIT 02-build-debug: 0
+== START 03-build-release: dotnet build VideoPlayer.sln -c Release --no-restore --nologo
+== EXIT 03-build-release: 0
+== START 04-format: dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error
+== EXIT 04-format: 0
+== START 05-security-scan: dotnet list VideoPlayer.sln package --vulnerable --include-transitive
+== EXIT 05-security-scan: 0
+== START 06-static-analysis: dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true -p:WarningsNotAsErrors=NU1903%3BCS8601%3BCS8602%3BCS8603%3BCS8604%3BCS8618%3BCS8620%3BCS8629%3BCS0436%3BCS0414%3BBL0008 --nologo
+== EXIT 06-static-analysis: 0
+== START 07-testbuild-release: dotnet build VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-restore -c Release -p:NoWarn=NU1903 --nologo
+== EXIT 07-testbuild-release: 0
+ALLE-BASISLAUFE-FERTIG
+== START 08-test-release-lane: dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter Category!=E2E&Category!=OsInterface --collect:XPlat Code Coverage --logger trx;LogFileName=test-results.trx --logger console;verbosity=normal
+== EXIT 08-test-release-lane: 0
+PHASE1-DONE
+== START 10-playwright-install: pwsh VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+== EXIT 10-playwright-install: 0
+== START 11-osinterface-lane: dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter Category=OsInterface --logger trx;LogFileName=test-results-os-interface.trx --logger console;verbosity=normal
+== EXIT 16a-publish-winx64: 0
+== EXIT 16b-publish-linuxx64: 0
+PUBLISH-DONE
+== EXIT 11-osinterface-lane: 0
+PHASE2-DONE
+== START 12-test-debug-full: dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj -c Debug
+== EXIT 12-test-debug-full: 0
+PHASE3-DONE
+== START 13-markdownlink-tests: dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj -c Debug
+== EXIT 13-markdownlink-tests: 0
+== START 14-secretscan: dotnet run --no-restore --project tools/SecretScan/SecretScan.csproj -- --root . --solution VideoPlayer.sln
+== EXIT 14-secretscan: 0
+== START 15-markdownlinkcheck: dotnet run --no-restore --project tools/MarkdownLinkCheck/MarkdownLinkCheck.csproj -- --root . --solution VideoPlayer.sln
+== EXIT 15-markdownlinkcheck: 0
+PHASE4-DONE

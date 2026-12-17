@@ -975,35 +975,74 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 3: Logging auf der 11er-Linie absichern
 
-- **Stand vom:** 2026-12-16, Schritt auf dem Projekt-Basisbranch nach Commit `6d5c1f1` begonnen; noch kein
-  fachlicher Commit auf dem Schritt-Branch.
+- **Stand vom:** 2026-12-17, Lifecycle fachlich abgeschlossen und abschlussreif; der eigentliche
+  Implementierungs-/Abschlusscommit folgt unmittelbar. Planungscommit auf dem Schritt-Branch: `a10474c`.
+  Dieser Abschnitt ist noch **keine** projektseitige unabhängige Abnahme.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
-- Noch nichts in diesem Schritt. Ausgangspunkt ist der gemergte, unabhängig abgenommene Stand von Schritt 2
-  (`net11.0`, Microsoft-Paketlinie `11.0.1`, vollständige Testsuite zuletzt grün).
+- Planung abgeschlossen; formale Planprüfung `plan-check.md` mit Status „Plan vollständig".
+- Implementierung durch frischen Unteragenten abgeschlossen:
+  - Produktiv: neue interne `SerilogSetupExtensions`; `Program.cs` ruft dieselbe Konfigurationskette
+    verhaltenerhaltend darüber auf. Keine Schema-, Konfigurations- oder Bedienänderung.
+  - Paketstände: `Serilog.AspNetCore`/`Serilog.Settings.Configuration` `11.0.1`,
+    `Serilog.Sinks.Console` `6.1.2`, `Serilog.Sinks.File` bleibt bewusst auf `7.0.0`.
+  - 20 neue Tests: Konfiguration, Konsolenausgabe, Dateiausgabe, Aufbewahrung/Retention,
+    `LogContext`-Anreicherung sowie ein Whitelist-Kindprozess als `OsInterface`-Test.
+  - Mutationsproben ausgeführt und vollständig revertiert; sie zeigen, dass die neuen Tests die abgesicherten
+    Stellen tatsächlich erfassen.
+- Unabhängige Lifecycle-Prüfungen abgeschlossen:
+  - `review.md`: **Vollständig umgesetzt**
+  - `review-code.md`: **Keine Befunde** (dritte/finale Runde nach zwei kleinen Testinfrastruktur-Nachbesserungen)
+  - `review-usability.md`: **Keine Befunde**; nicht anwendbar, weil keine UI geändert wurde
+  - `license-check.md`: **Keine Unstimmigkeiten**; alle direkten und transitiven Serilog-Pakete Apache-2.0
+  - `test-results.md`: **Keine Fehler**, inklusive bestandener realer End-to-End-Prozessabnahme; keine UI-Screenshots erforderlich
+- Dokumentation abgeschlossen: `docs/help/` und `README.md` wurden von frischen Dokumentations-Unteragenten
+  geprüft und benötigen wegen der verhaltenerhaltenden Wartung keine Änderung. `changes.log` wurde um den
+  Schritt-3-Eintrag ergänzt. Der Schritt-3-Eintrag in `docs/RELEASE_NOTES.md` (EN/DE) wurde von einem frischen
+  Unteragenten gegen Diff, Paketgraph, Quellcode und Testartefakte geprüft und ist sachlich korrekt.
+- Dauerhafter Projektbeleg: `serilog-paketmatrix-schritt-3.md` enthält Paketmatrix, TFM-/Abhängigkeitsnachweise,
+  Mutationsproben, reale Prozessabnahme, Laufzahlen und Entscheidungsbegründungen.
 
 **Offen**
-- Vollständiger Lifecycle für Schritt 3: Anforderungsübersetzung, Bestandsaufnahme, Planung samt Planprüfung,
-  Scope-/Nutzerklärung, Implementierung, Lizenzprüfung, Tests, Reviews, Dokumentation, Abschlusscommit und danach
-  unabhängige projektseitige Abnahme.
-- Fachlich insbesondere: Serilog-Paketentscheidung nachweisen, plattformunabhängige Tests für Konsolen- und
-  Dateilogging mit Mindestleveln ergänzen, CI-äquivalente Pflichtläufe lokal ausführen.
+- Prozessmechanisch noch offen in diesem Moment: Lifecycle-Abschlusscommit, anschließend die projektseitige
+  unabhängige Abnahme durch einen frischen Prüfer und erst danach Merge auf den Projekt-Basisbranch.
+- Fachlich innerhalb des Schritts nichts.
 
 **Entscheidungen**
-- Devin darf Subagenten nur nach ausdrücklicher Nutzeranweisung starten. Für diese Lifecycle-Bearbeitung liegt keine
-  allgemeine Subagentenfreigabe vor; die inhaltlichen Lifecycle-Schritte werden deshalb unmittelbar im Hauptlauf
-  ausgeführt und diese Abweichung in den Artefakten dokumentiert. Für die spätere unabhängige projektseitige Abnahme
-  ist erneut eine ausdrückliche Freigabe oder ein anderer Agentenlauf erforderlich.
+- Der Anwender hat am 2026-12-16 ausdrücklich angeordnet, Unteragenten zu nutzen. Schritt 3 wurde deshalb mit
+  frischen Unteragenten je Lifecycle-Schritt bearbeitet. Für die projektseitige Abnahme ist ebenfalls ein frischer
+  Prüf-Subagent oder ein anderer Agentenlauf vorgesehen.
+- xunit-`CaptureConsole` statt eigenem `Console.SetOut` in den Konsolen-Tests.
+- In-Memory-Überlagerung nur des File-Pfads in Tests; keine produktive Schemaänderung der Konfiguration.
+- Kein `Serilog.Sinks.File` 8.0.0: kein Bedarf; die deklarierte 7.0.0-Linie ist zur 11er-Linie kompatibel und durch
+  echte Datei-/Retentionstests, Kindprozesslauf und Publish-Nachweis belegt.
+- Whitelist-Kindprozessumgebung für den Prozess-Test statt ungefilterter Vererbung der vollen Umgebung.
+- `docs/help/` und `README.md` bleiben unverändert, weil keine bedien- oder betriebsrelevante Konfigurationsänderung
+  eingetreten ist.
 
 **Außerhalb des Auftrags**
-- Noch keine.
+- Keine.
 
 **Tests**
-- Noch kein eigener Lauf in diesem Schritt. Vererbter Ausgangsnachweis aus der unabhängigen Schritt-2-Abnahme:
-  vollständige Debug-Suite 3009/3011 bestanden, 2 übersprungen, 0 fehlgeschlagen; reguläre Release-Lane 2578/2578.
+- Finale unabhängige Testdokumentation (`test-results.md`):
+  - vollständige ungefilterte Debug-Suite: 3031 gesamt, 3029 bestanden, 0 fehlgeschlagen, 2 bekannte Skips;
+    alle 20/20 neuen Serilog-Tests bestanden
+  - reguläre Release-Lane: 2597/2597 bestanden; 19/19 nicht-prozessbezogene Serilog-Tests bestanden
+  - Release-OsInterface-Lane: 434 gesamt, 432 bestanden, 0 fehlgeschlagen, 2 bekannte Skips; der
+    Serilog-Kindprozesstest bestanden
+  - `tools/MarkdownLinkCheck.Tests`: 6/6 bestanden
+  - Debug- und Release-Solution-Build erfolgreich; Formatprüfung, Security-Scan, statische Analyse, SecretScan und
+    MarkdownLinkCheck erfolgreich; nichtinkrementelle statische Zusatzprüfung 0 Fehler und nur die bekannten
+    Bestandswarnungen
+  - Publish `win-x64` und `linux-x64` erfolgreich und nicht leer
+  - reale End-to-End-Abnahme: frischer Release-Publish als echter Kindprozess im Scratch-Verzeichnis mit neu
+    aufgebauter Whitelist-Umgebung; Startmarker auf stdout, `Hosting environment: Testing`, korrekter Content-Root,
+    keine unbehandelte Startausnahme, stderr leer, `Logs/web-20261217.log` vorhanden und 10.242 Bytes groß
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
   ist fremd und darf nicht verändert oder committet werden.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
+- Das Schritt-3-Feature-Verzeichnis wird prozessgemäß beim Lifecycle-Abschluss entfernt. Planungsartefakte bleiben
+  über `a10474c` in der Historie; der dauerhafte fachliche Endbeleg steht in `serilog-paketmatrix-schritt-3.md`.

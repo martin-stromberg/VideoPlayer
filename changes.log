@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-17 — Serilog-Logging auf der 11.x-Linie abgesichert (Issue #398, Schritt 3)
+
+- Reine Wartung ohne Verhaltensänderung: `Serilog.AspNetCore` 10.0.0 → 11.0.1 und `Serilog.Settings.Configuration` 10.0.1 → 11.0.1 (neueste stabile 11.x-Releases mit exaktem `net11.0`-Asset, Apache-2.0); `Serilog.Sinks.Console` 6.1.1 → 6.1.2 als kleinster kohärenter Patch, weil `Serilog.AspNetCore 11.0.1` selbst `>= 6.1.2` verlangt; `Serilog.Sinks.File` bleibt evidenzbasiert auf 7.0.0.
+- Das Logging-Verhalten ist unverändert: Konsole und täglich rotierende Datei `Logs/web-yyyyMMdd.log` mit Aufbewahrung von drei Dateien sowie die dokumentierten Mindestlevel je Umgebung. Es gibt keine neue Oberflächenfunktion und keine Konfigurations- oder Betriebsänderung.
+- Das bisherige `UseSerilog`-Setup wurde unverändert in die interne Erweiterung `SerilogSetupExtensions` ausgelagert, damit Produktion und Tests exakt dieselbe Konfigurationskette ausführen.
+- Neue automatisierte Tests sichern Konfigurationsparität, Konsolen- und Dateiausgabe, Aufbewahrungsverhalten und `LogContext`-Anreicherung ab; ergänzend ein prozessbasierter End-to-End-Test gegen die echte veröffentlichte Anwendung. Beleg: `docs/projects/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak/serilog-paketmatrix-schritt-3.md`.
+
 ## 2026-11-29 — Release-Asset-Reparatur für Tags ohne .github/actions
 
 - Reparaturläufe des Release-Workflows (`release_action=upload-existing`) stellen nach dem Checkout des getaggten Commits das Workflow-Tooling (`.github/actions`) aus dem auslösenden Commit wieder her: Tag-Trees vor `v1.12.1-rc.1` enthalten das Verzeichnis nicht, sodass die lokale Composite Action `build-and-package` bisher nicht aufgelöst werden konnte und der Lauf abbrach.

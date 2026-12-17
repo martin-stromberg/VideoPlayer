@@ -1,0 +1,16 @@
+Scratch=C:\Users\Martin\AppData\Local\Temp\vwp-serilog-real-abnahme-20261217-0159
+ApplicationDll=C:\Users\Martin\AppData\Local\Temp\vwp-serilog-real-abnahme-20261217-0159\app\VideoWebPlayer.dll
+ExpectedContentRoot=C:\Users\Martin\AppData\Local\Temp\vwp-serilog-real-abnahme-20261217-0159\app
+ActualContentRoot=C:\Users\Martin\AppData\Local\Temp\vwp-serilog-real-abnahme-20261217-0159\app
+ListeningPort=51606
+LogFile=C:\Users\Martin\AppData\Local\Temp\vwp-serilog-real-abnahme-20261217-0159\app\Logs\web-20261217.log
+LogFileSize=10242
+LogFileNameMatches=True
+StartupMarkersPresent=True
+ContentRootOk=True
+UnhandledExceptionInStdout=False
+UnhandledExceptionInStderr=False
+WhitelistEnvironmentKeys=ASPNETCORE_ENVIRONMENT;AutoUpdate__EnableAutomaticDownload;AutoUpdate__EnableAutomaticInstallation;AutoUpdate__Enabled;AutoUpdate__HostedServicesEnabled;ConnectionStrings__DefaultConnection;DOTNET_ENVIRONMENT;Jwt__ApiToken;Jwt__ApiToken__Maui;Jwt__ApiToken__Web;Jwt__Issuer;Jwt__Key;Logging__LogLevel__Default;Mdns__Enabled;PATH;Serilog__MinimumLevel__Default;SystemRoot;TEMP;TMP;USERPROFILE
+ProcessExitObserved=True
+CleanupMessages=<none>
+Failures=<none>

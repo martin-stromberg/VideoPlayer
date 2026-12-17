@@ -1152,59 +1152,64 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 5: Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen
 
-- **Stand vom:** 2026-12-17, Planung abgeschlossen und durch eine frische zweite Gegenprüfung als
-  `Plan vollständig` bewertet. Die erste Gegenprüfung war `Plan lückenhaft`; ihre Punkte wurden in zwei
-  Planrevisionsrunden geschlossen. Der Planungscommit wird unmittelbar im Anschluss erstellt. Noch keine
-  Produktivcodeänderung.
+- **Stand vom:** 2026-12-17, Implementierung und zweite Review-Nachbesserung abgeschlossen. Der aktuelle
+  Arbeitsstand ist als Zwischencommit `d299aaa` gesichert. Die dritte frische Plan-Review läuft noch; danach
+  folgen Usability-/Code-Review, Lizenzprüfung und die unabhängige Testdokumentation.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
 - Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen,
   Stakeholder-Übersicht aktualisiert.
 - Schritt-Branch `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` angelegt.
-- Lifecycle-Verzeichnis `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes/`
-  mit `requirement.md`, `inventory.md` und Inventur-Detaildateien vorbereitet.
-- Erste Umsetzungsplanung (`plan.md` plus nummerierte Tasks-Datei) durch einen frischen Copilot-Unteragenten
-  erstellt. Die Planung enthält bereits eine Einzelmatrix für 22 ASP.NET-Core-/Blazor- und 9
-  Microsoft-Extensions-Breaking-Changes, eine Migrationsleitfaden-Checkliste, HTTP-Negativtests und die
-  lokale CI-Nachstellung unter `artifacts/ci-schritt5`.
-- Erste frische Plan-Gegenprüfung (archiviert als `plan-check.1.md`) ausgeführt. Ergebnis: `Plan lückenhaft`;
-  Hauptlücken waren die nicht vollständig zugeordneten Querschnittsfundstellen, nicht konkret genug geplante
-  BL0008-/Analysewarnungen sowie zu allgemeine UI- und HTTP-E2E-Festlegungen.
-- Plan in Revisionsrunden konkretisiert: vollständige Querschnittsliste, diagnoseweise Warnungsmatrix,
-  bedingte BL0008-Umstellung, Workflow-Ausnahme-Entscheidung, konkrete Loopback-HTTP-Verträge
-  (401/ProblemDetails, 401/Login-Location, 302-Login und 403/AccessDenied-Location) und konkrete
-  Playwright-Registrierungsabnahme mit Screenshots/Bounding-Prüfung.
-- Zweite frische Plan-Gegenprüfung (`plan-check.md`) ausgeführt. Ergebnis: `Plan vollständig`.
+- Lifecycle-Verzeichnis mit `requirement.md`, `inventory.md`, Inventurdetails, `plan.md`, Tasks-Datei und
+  grüner `plan-check.md` erstellt; Planung committed (`0c721f8`).
+- BL0008-/Formularanpassungen in den Account-Razor-Seiten umgesetzt; sicherheitsrelevant wurden die fünf
+  Identity-POST-Endpunkte von `DisableAntiforgery()` auf Antiforgery-Pflicht umgestellt und die zugehörigen
+  Formulare mit `<AntiforgeryToken />` versehen.
+- BL0008 wurde aus den `WarningsNotAsErrors` in `.github/workflows/pr-staging-ci.yml` entfernt.
+- Umfangreiche HTTP-, Identity-, Konfigurations-, Host-Header-, PhysicalFileProvider- und
+  SignalR-Authentifizierungstests ergänzt. Persistente Belegmatrix liegt in
+  `aspnet-core-11-verhalten-schritt-5.md`.
+- Erste Plan-Review (`review.1.md`) mit neun Punkten; erste Nachbesserungsrunde abgeschlossen.
+- Zweite Plan-Review (`review.2.md`) mit vier Punkten; zweite Nachbesserungsrunde abgeschlossen. Dabei wurden
+  Antiforgery-Missing-Token-Tests trennscharf gemacht, positive Identity-Verträge ergänzt, ME04 korrekt als
+  projektbezogen nicht betroffen eingeordnet, produktivpfadbezogene ME02-/ME06-/ME08-Belege ergänzt sowie
+  Host-Header-, Controller-Routen- und echte SignalR-/WebSocket-Grenzen nachgewiesen.
+- Lokale Nachweise nach der zweiten Nachbesserung: Build erfolgreich, Formatprüfung erfolgreich,
+  Identity-Antiforgery-/Endpoint-Filter 8/8, Hub-Tests 4/4, HTTP-/Hub-/Routen-Querschnitt 12/12.
+- Zwischencommit `d299aaa` enthält Produktiv-/Teständerungen, Projektbeleg und archivierte Reviewrunden.
 
 **Offen**
-- Planungscommit erstellen und anschließend mit der Implementierung beginnen.
-- Implementierung, Reviews, vollständige Builds/Tests, lokale CI-Nachstellung, reale Browser-/HTTP-Abnahme,
-  Dokumentation und Abschlusscommits durchführen.
-- Unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge, Statusaktualisierung und Branch-Löschung.
+- Dritte frische Plan-Review (`review.md`) abwarten und etwaige Restpunkte schließen.
+- Usability-Review wegen sichtbarer Account-/Identity-UI-Änderung, Code-Review, Lizenzprüfung und unabhängige
+  Testdokumentation durch frische Unteragenten durchführen.
+- Vollständige Debug-/Release-Nachweise und lokale CI-Nachstellung für den Endstand ausführen.
+- Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge,
+  Statusaktualisierung und Branch-Löschung durchführen.
 
 **Entscheidungen**
-- Wegen kontingent- bzw. modellbedingt nicht verfügbarer Claude-/Codex-/Devin-Unteragenten werden frische
-  Copilot-CLI-Läufe als Unteragenten verwendet. Die fachlichen Lifecycle-Rollen und die Trennung zwischen
-  Umsetzung und Prüfung bleiben unverändert.
-- EF-Migrationen nur erzeugen, wenn eine verhaltenserhaltende Identity-Anpassung das Datenmodell wirklich ändert;
-  dann gelten die Backup-/Alt-Backup-Regeln aus `AGENTS.md`.
+- Eine EF-Migration ist nicht erforderlich, weil die Identity-/Antiforgery-Anpassung das Datenmodell nicht ändert.
+- Positive externe Providerflüsse können nicht ausgeführt werden, solange kein externer Authentication-Provider
+  registriert ist; dies ist im Projektbeleg begründet.
+- Der künstliche ME04-Testaufbau mit produktiv nicht vorhandenem `OnLoadException`-Callback wurde entfernt;
+  ME04 wird stattdessen als nicht betroffen dokumentiert.
 
 **Außerhalb des Auftrags**
 - Keine.
 
 **Tests**
-- Noch keine schrittspezifischen Produktivtests ausgeführt. Ausgangsbasis ist der gemergte Projektstand nach
-  Schritt 4; dessen letzte unabhängige volle Debug-Suite war 3034 bestanden, 2 bekannte Skips, 0 Fehler.
+- In der ersten Nachbesserungsrunde war die Release-OsInterface-Lane vollständig grün (2612/2612) und die volle
+  Debug-Suite mit 3055 erfolgreichen Tests, einem bekannten, bei Wiederholung stabilen Playwright-Flaky und zwei
+  geplanten Skips grün. Diese Werte stammen noch aus dem Stand vor der zweiten Nachbesserung.
+- Nach der zweiten Nachbesserung liegen bisher gezielte Endstands-Nachweise vor: Build grün, Format grün,
+  Identity-Filter 8/8, Hub-Tests 4/4, HTTP-/Hub-/Routen-Querschnitt 12/12. Die vollständige Suite folgt in der
+  unabhängigen Testdokumentation.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
-  ist fremd und darf nicht gelesen, verändert oder committet werden. Der Planrevisions-Unteragent meldete,
-  ein Suchlauf sei versehentlich über den gesamten `docs/features/task`-Baum gelaufen und habe den Ordner
-  möglicherweise durchsucht; verändert wurde er nach dieser Rückmeldung nicht. Weitere Unteragenten werden
-  ausdrücklich angewiesen, ihn nicht zu lesen.
+  ist fremd und darf nicht gelesen, verändert oder committet werden.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
-- `VideoWebPlayer.Tests/TestResults` ist ein bestehender Testergebnisort und darf im Rahmen der Nachweise nicht
-  verändert werden; lokale CI-/Testausgaben gehören nach `artifacts/ci-schritt5` bzw. ausdrücklich geplante
-  Artefaktordner.
-
+- `VideoWebPlayer.Tests/TestResults` ist fremder/bestehender Bestand und darf nicht verändert werden. Lokale
+  CI-/Testausgaben gehören nach `artifacts/ci-schritt5` bzw. ausdrücklich geplante Artefaktordner.
+- `artifacts/e2e-schritt5/AccountRegister/` enthält bewusst belassene Screenshots für die spätere Sichtprüfung
+  und wird nicht committet.

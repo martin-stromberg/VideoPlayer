@@ -1154,7 +1154,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 - **Stand vom:** 2026-12-18, Schritt vollständig fertig: Lifecycle abgeschlossen, unabhängige projektseitige
   Abnahme mit **Anforderung vollständig erfüllt, keine Abweichungen** grün, Merge `d69be1a` auf dem
-  Projekt-Basisbranch erfolgt. Der gemergte Baum ist datei-identisch mit dem abgenommenen Schritt-Branch.
+  Projekt-Basisbranch erfolgt. Unmittelbar nach dem Merge war der Baum datei-identisch mit dem
+  abgenommenen Schritt-Branch; die nachgelagerte reine Dokumentationskorrektur `37880b1` liegt nur
+  auf dem Projekt-Basisbranch.
 - **Bearbeiter / Übernehmer:** Devin / – (Schritt fertig, kein Übernehmer nötig)
 
 **Erledigt**
@@ -1208,7 +1210,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   AC11 wird im Projektbeleg jetzt korrekt als nicht betroffen geführt (`EditContext.Validate()` ist keine
   im AC11-Artikel entfernte API), und die falsche Byteidentitäts-/Committed-Stand-Begründung zum ignorierten
   Pairing-Bootstrap-PNG wurde im Abnahmebericht richtiggestellt. Produktivverhalten und Testnachweise bleiben
-  unverändert.
+  unverändert. Die Korrektur ist auf dem Projekt-Basisbranch als `37880b1` committed.
 
 **Offen**
 - Nichts. Alle Lifecycle-Gates, Dokumentationsprüfungen, Release-Notes-Aktualisierung,

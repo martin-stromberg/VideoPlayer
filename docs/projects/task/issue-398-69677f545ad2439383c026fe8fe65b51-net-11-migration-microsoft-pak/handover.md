@@ -1152,11 +1152,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 5: Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen
 
-- **Stand vom:** 2026-12-18, Implementierung, zweite Review-Nachbesserung und die endstandsbezogenen
-  CI-/Vollsuite-Nachweise der dritten Nachbesserungsrunde sind abgeschlossen. Der Projektbeleg ist
-  wahrheitsgemäß korrigiert. Die BL0013-Restlücke ist durch einen persistenten bUnit-Test geschlossen; eine erneute
-  abschließende frische Plan-Review steht noch aus. Danach folgen Usability-/Code-Review, Lizenzprüfung
-  und die unabhängige Testdokumentation.
+- **Stand vom:** 2026-12-18, Implementierung und alle Review-Gates sind grün: Plan-Review vollständig,
+  Usability-Review ohne Befunde, Endstands-Code-Review ohne Befunde und Lizenzprüfung ohne Unstimmigkeiten.
+  Die unabhängige Testdokumentation nach Schritt 10 läuft aktuell in einem frischen Unteragenten.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1176,7 +1174,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   vollständig nachgebessert. Antiforgery-Missing-Token-Tests sind trennscharf, positive Identity-Verträge
   ergänzt, ME04 korrekt als nicht betroffen eingeordnet, ME02/ME06/ME08 projektbezogen belegt sowie
   Host-Header-, Controller-Routen- und echte SignalR-/WebSocket-Grenzen nachgewiesen.
-- Dritte Plan-Review (`review.md`, wird als `review.3.md` archiviert) mit zwei verbleibenden Prozess-/
+- Dritte Plan-Review (`review.3.md`) mit zwei verbleibenden Prozess-/
   Endstandspunkten; beide wurden geschlossen: Der Beleg beschreibt Commits und verwendete Werkzeuge jetzt
   wahrheitsgemäß, und alle endstandsbezogenen CI-/DoD-Nachweise wurden frisch ausgeführt.
 - Endstandsnachweise der dritten Nachbesserungsrunde: Restore/Format/Security-Scan/statische Analyse jeweils
@@ -1193,11 +1191,15 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   `HttpResponseMessage`-Disposal, gemeinsame HTTP-Testhelper und stabile fachliche Validierungstext-Assertion
   im Registrierungs-E2E. Gezielte Läufe: HTTP-/Antiforgery-/Hub-Tests 19/19, Registrierungs-E2E 2/2,
   Format und Debug-Build grün.
+- Abschließende Plan-Review (`review.md`): **Vollständig umgesetzt**. Der BL0013-Test wurde zusätzlich per
+  Mutationsprobe verifiziert.
+- Endstands-Code-Review (`review-code.md`): **Keine Befunde**.
+- Lizenzprüfung (`license-check.md`): **Keine Unstimmigkeiten**; es gibt keinen Paketdiff in diesem Schritt.
 
 **Offen**
-- Abschließende frische Plan-Review über den korrigierten Endstand durchführen.
-- Usability-Review wegen sichtbarer Account-/Identity-UI-Änderung, Code-Review, Lizenzprüfung und unabhängige
-  Testdokumentation durch frische Unteragenten durchführen.
+- Unabhängige Testdokumentation (`test-results.md`) einschließlich realer End-to-End-Abnahme und
+  Sichtprüfung aller Registrierungs-Screenshots abwarten.
+- Dokumentation/README/Release-Notes-Schritte des Lifecycles ausführen.
 - Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge,
   Statusaktualisierung und Branch-Löschung durchführen.
 

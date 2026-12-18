@@ -1,0 +1,16 @@
+  Wiederherzustellende Projekte werden ermittelt...
+  "D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Client\VideoWebPlayer.Client.csproj" wiederhergestellt (in 204 ms.).
+  "D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer\VideoWebPlayer.csproj" wiederhergestellt (in 228 ms.).
+  1 von 3 Projekten sind für die Wiederherstellung auf dem neuesten Stand.
+  VideoWebPlayer.Client -> D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Client\bin\Debug\net11.0\VideoWebPlayer.Client.dll
+  VideoWebPlayer -> D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer\bin\Debug\net11.0\VideoWebPlayer.dll
+  VideoWebPlayer.Tests -> D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll
+Testlauf für "D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v11.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+[xUnit.net 00:02:05.44]     VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [SKIP]
+  Übersprungen VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [1 ms]
+[xUnit.net 00:03:52.91]     VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [SKIP]
+  Übersprungen VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [1 ms]
+Ergebnisdatei: D:\Repositories\softwareschmiede\69677f54-5ad2-4393-83c0-26fe8fe65b51\artifacts\schritt6\test-results\inventory-baseline\inventory-baseline.trx
+
+Bestanden!   : Fehler:     0, erfolgreich:  3068, übersprungen:     2, gesamt:  3070, Dauer: 7 m 12 s - VideoWebPlayer.Tests.dll (net11.0)

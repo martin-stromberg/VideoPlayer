@@ -99,8 +99,7 @@ jobs:
         # migration and are out of scope to fix here (~280 occurrences at the time of
         # writing): nullable-reference annotations scattered across the app and tests
         # (CS8601/CS8602/CS8603/CS8604/CS8618/CS8620/CS8629), the ASP.NET Core Identity
-        # scaffolded account pages' BL0008 (SupplyParameterFromForm + property initializer -
-        # a known pattern in Microsoft's own default template), one cross-project
+        # scaffolded account pages' former BL0008 pattern is now fixed, one cross-project
         # RecentEntryType name clash (CS0436, VideoWebPlayer vs. VideoWebPlayer.Client), and
         # an unused field (CS0414). New occurrences of these codes are not caught, but any
         # other new warning fails the build. Remove entries from this list as the underlying
@@ -109,7 +108,7 @@ jobs:
         # shell-specific ambiguity around literal semicolons in this argument.
         run: >
           dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true
-          "-p:WarningsNotAsErrors=NU1903%3BCS8601%3BCS8602%3BCS8603%3BCS8604%3BCS8618%3BCS8620%3BCS8629%3BCS0436%3BCS0414%3BBL0008"
+          "-p:WarningsNotAsErrors=NU1903%3BCS8601%3BCS8602%3BCS8603%3BCS8604%3BCS8618%3BCS8620%3BCS8629%3BCS0436%3BCS0414"
 
   build-and-test:
     name: build & test

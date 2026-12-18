@@ -1152,34 +1152,90 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 5: Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen
 
-- **Stand vom:** 2026-12-17, Schritt vorbereitet und als aktiv eingetragen; der Schritt-Branch wird unmittelbar
-  nach diesem Statuscommit angelegt. Noch keine Lifecycle-Artefakte vorhanden.
+- **Stand vom:** 2026-12-18, Implementierung und alle Review-Gates sind grün: Plan-Review vollständig,
+  Usability-Review ohne Befunde, Endstands-Code-Review ohne Befunde und Lizenzprüfung ohne Unstimmigkeiten.
+  Die unabhängige Testdokumentation nach Schritt 10 ist grün abgeschlossen.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
 - Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen,
   Stakeholder-Übersicht aktualisiert.
+- Schritt-Branch `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` angelegt.
+- Lifecycle-Verzeichnis mit `requirement.md`, `inventory.md`, Inventurdetails, `plan.md` und grüner
+  `plan-check.md` erstellt; Planung committed (`0c721f8`).
+- BL0008-/Formularanpassungen in den Account-Razor-Seiten umgesetzt; sicherheitsrelevant wurden die fünf
+  Identity-POST-Endpunkte von `DisableAntiforgery()` auf Antiforgery-Pflicht umgestellt und die zugehörigen
+  Formulare mit `<AntiforgeryToken />` versehen.
+- BL0008 wurde aus den `WarningsNotAsErrors` in `.github/workflows/pr-staging-ci.yml` entfernt.
+- Umfangreiche HTTP-, Identity-, Konfigurations-, Host-Header-, PhysicalFileProvider- und
+  SignalR-Authentifizierungstests ergänzt. Persistente Belegmatrix liegt in
+  `aspnet-core-11-verhalten-schritt-5.md`.
+- Erste Plan-Review (`review.1.md`) mit neun Punkten und zweite Plan-Review (`review.2.md`) mit vier Punkten
+  vollständig nachgebessert. Antiforgery-Missing-Token-Tests sind trennscharf, positive Identity-Verträge
+  ergänzt, ME04 korrekt als nicht betroffen eingeordnet, ME02/ME06/ME08 projektbezogen belegt sowie
+  Host-Header-, Controller-Routen- und echte SignalR-/WebSocket-Grenzen nachgewiesen.
+- Dritte Plan-Review (`review.3.md`) mit zwei verbleibenden Prozess-/
+  Endstandspunkten; beide wurden geschlossen: Der Beleg beschreibt Commits und verwendete Werkzeuge jetzt
+  wahrheitsgemäß, und alle endstandsbezogenen CI-/DoD-Nachweise wurden frisch ausgeführt.
+- Endstandsnachweise der dritten Nachbesserungsrunde: Restore/Format/Security-Scan/statische Analyse jeweils
+  Exit 0; Solution-Rebuilds Debug und Release jeweils Exit 0; reguläre Release-Tests 2612/2612; Coverage 94,5 %;
+  volle ungefilterte Testsuite 3067 bestanden, 0 fehlgeschlagen, 2 übersprungen (3069 gesamt); EF meldet keine
+  ausstehende Modelländerung.
+- Zwischencommit `d299aaa` enthält Produktiv-/Teständerungen, Projektbeleg und archivierte Reviewrunden.
+- Vierte Plan-Review (`review.4.md`) mit einer BL0013-Restlücke; geschlossen durch den persistenten
+  bUnit-Test `AdminIndexAuthenticationStateTests`, der den sichtbaren Wechsel vom Admin-Dashboard zum
+  Nicht-autorisiert-Hinweis nach dem kontrollierten Authentication-State-Wechsel beweist. Gezielte Läufe:
+  neuer Test 1/1, Provider-Tests 3/3, Debug-Build und Formatprüfung grün.
+- Usability-Review: **Keine Befunde**. Code-Review (`review-code.1.md`) ohne produktiven
+  Antiforgery-Sicherheitsbefund, aber mit drei Testqualitätsbefunden; diese wurden geschlossen:
+  `HttpResponseMessage`-Disposal, gemeinsame HTTP-Testhelper und stabile fachliche Validierungstext-Assertion
+  im Registrierungs-E2E. Gezielte Läufe: HTTP-/Antiforgery-/Hub-Tests 19/19, Registrierungs-E2E 2/2,
+  Format und Debug-Build grün.
+- Abschließende Plan-Review (`review.md`): **Vollständig umgesetzt**. Der BL0013-Test wurde zusätzlich per
+  Mutationsprobe verifiziert.
+- Endstands-Code-Review (`review-code.md`): **Keine Befunde**.
+- Lizenzprüfung (`license-check.md`): **Keine Unstimmigkeiten**; es gibt keinen Paketdiff in diesem Schritt.
 
 **Offen**
-- Schritt-Branch `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` anlegen.
-- Lifecycle vollständig durch frische Unteragenten durchführen: Anforderung, Bestandsaufnahme, Planung,
-  Planprüfung, Planungscommit, Implementierung, Reviews, Tests, Dokumentation und Abschluss.
-- Unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge, Statusaktualisierung und Branch-Löschung.
+- Dokumentation/README/Release-Notes-Schritte des Lifecycles ausführen.
+- Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge,
+  Statusaktualisierung und Branch-Löschung durchführen.
 
 **Entscheidungen**
-- Noch keine schrittspezifischen Entscheidungen getroffen.
+- Eine EF-Migration ist nicht erforderlich, weil die Identity-/Antiforgery-Anpassung das Datenmodell nicht ändert;
+  `dotnet ef migrations has-pending-model-changes` meldet im Endstand keine Modelländerung.
+- Positive externe Providerflüsse können nicht ausgeführt werden, solange kein externer Authentication-Provider
+  registriert ist; dies ist im Projektbeleg begründet.
+- Der künstliche ME04-Testaufbau mit produktiv nicht vorhandenem `OnLoadException`-Callback wurde entfernt;
+  ME04 wird stattdessen als nicht betroffen dokumentiert.
+- `artifacts/ci-schritt5` wurde nach vollständiger Übernahme der Kennzahlen in den Projektbeleg bereinigt;
+  `artifacts/e2e-schritt5/AccountRegister/` bleibt für die Sichtprüfung erhalten.
 
 **Außerhalb des Auftrags**
 - Keine.
 
 **Tests**
-- Noch keine schrittspezifischen Tests ausgeführt. Ausgangsbasis ist der gemergte Projektstand nach Schritt 4;
-  dessen letzte unabhängige volle Debug-Suite war 3034 bestanden, 2 bekannte Skips, 0 Fehler.
+- Volle ungefilterte Debug-Testsuite gegen den Endstand: **3067 bestanden, 0 fehlgeschlagen, 2 übersprungen,
+  3069 gesamt**. Der frühere einmalige Drag-and-drop-Flake trat nicht erneut auf; es war keine Einzelwiederholung
+  nötig, und kein Test wurde deaktiviert oder abgeschwächt.
+- Reguläre Release-Tests ohne E2E/OsInterface: **2612/2612 bestanden**, Coverage **94,5 %**.
+- Gezielte Runde-2-Nachweise zusätzlich grün: Identity-Filter 8/8, Hub-Tests 4/4, HTTP-/Hub-/Routen-Querschnitt
+  12/12, Extensions-/Produktivstarttests 12/12.
+- BL0013-Nachbesserung: `AdminIndexAuthenticationStateTests` 1/1 und
+  `IdentityRevalidatingAuthenticationStateProviderTests` 3/3 grün.
+- Nach Code-Review-Nachbesserung: HTTP-/Antiforgery-/Hub-Tests 19/19 und Registrierungs-E2E 2/2 grün.
+- Unabhängige Testdokumentation: Debug- und Release-Build frisch grün; volle ungefilterte Suite
+  **3068/3070 bestanden, 0 Fehler, 2 begründete Skips**; reguläre Release-Lane **2613/2613**; Coverage 94,5 %;
+  gezielte E2E-/HTTP-Lane 23/23; reale End-to-End-Abnahme und Sichtprüfung aller drei Screenshots ohne Defekt.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
   ist fremd und darf nicht gelesen, verändert oder committet werden.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
-- EF-Migrationen nur erzeugen, wenn eine verhaltenserhaltende Identity-Anpassung das Datenmodell wirklich ändert;
-  dann gelten die Backup-/Alt-Backup-Regeln aus `AGENTS.md`.
-
+- `VideoWebPlayer.Tests/TestResults` ist fremder/bestehender Bestand und darf nicht verändert werden.
+- `artifacts/e2e-schritt5/AccountRegister/` enthält bewusst belassene Screenshots für die spätere Sichtprüfung
+  und wird nicht committet.
+- Bei der unabhängigen Vollsuite hat der bestehende Testcode `PairingBootstrapE2ETests.cs` über seinen hart
+  kodierten Pfad die bereits vorhandene Datei `VideoWebPlayer.Tests/TestResults/pairing-bootstrap-devices-page.png`
+  neu geschrieben. Das war kein gezielter Eingriff des Test-Unteragenten, ist in `test-results.md` ehrlich
+  dokumentiert und muss in der projektseitigen Abnahme transparent bleiben.

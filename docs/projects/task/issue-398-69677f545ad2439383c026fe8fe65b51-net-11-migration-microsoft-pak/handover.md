@@ -10,7 +10,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | 2 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-2-tfm-und-pakete` | fertig | 2026-12-15 |
 | 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
 | 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | fertig | 2026-12-17 |
-| 5 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` | aktiv | 2026-12-17 |
+| 5 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` | fertig | 2026-12-17 |
 
 ## Übergabestand je Schritt
 
@@ -1152,10 +1152,10 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 5: Anmeldung, Berechtigungen und Oberfläche auf Breaking Changes prüfen
 
-- **Stand vom:** 2026-12-18, Implementierung und alle Review-Gates sind grün: Plan-Review vollständig,
-  Usability-Review ohne Befunde, Endstands-Code-Review ohne Befunde und Lizenzprüfung ohne Unstimmigkeiten.
-  Die unabhängige Testdokumentation nach Schritt 10 ist grün abgeschlossen.
-- **Bearbeiter / Übernehmer:** Devin / offen
+- **Stand vom:** 2026-12-18, Schritt vollständig fertig: Lifecycle abgeschlossen, unabhängige projektseitige
+  Abnahme mit **Anforderung vollständig erfüllt, keine Abweichungen** grün, Merge `d69be1a` auf dem
+  Projekt-Basisbranch erfolgt. Der gemergte Baum ist datei-identisch mit dem abgenommenen Schritt-Branch.
+- **Bearbeiter / Übernehmer:** Devin / – (Schritt fertig, kein Übernehmer nötig)
 
 **Erledigt**
 - Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen,
@@ -1195,11 +1195,20 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Mutationsprobe verifiziert.
 - Endstands-Code-Review (`review-code.md`): **Keine Befunde**.
 - Lizenzprüfung (`license-check.md`): **Keine Unstimmigkeiten**; es gibt keinen Paketdiff in diesem Schritt.
+- Hilfe-Dokumentation und `README.md` wurden geprüft; keine Aktualisierung erforderlich. Die Release Notes
+  wurden in beiden Sprachen um die CSRF-Härtung ergänzt.
+- Lifecycle-Abschluss erfolgte mit Commit `57a173d`; die Feature-Artefakte sind prozessgemäß aus dem Arbeitsbaum
+  entfernt und bleiben in der Git-Historie nachvollziehbar.
+- Projektseitige unabhängige Abnahme: `acceptance-schritt-5.md`, **Anforderung vollständig erfüllt, keine
+  Abweichungen**. Der Prüflauf wiederholte Debug-/Release-Builds, die volle Suite, gezielte Lanes und eine eigene
+  Antiforgery-Mutationsprobe; außerdem wurden die Artefakte eines ersten, vor dem Bericht hängengebliebenen
+  Prüflaufs forensisch bewertet.
+- Abnahmebericht committed als `5c71295`, Merge in den Projekt-Basisbranch als `d69be1a`.
 
 **Offen**
-- Dokumentation/README/Release-Notes-Schritte des Lifecycles ausführen.
-- Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge,
-  Statusaktualisierung und Branch-Löschung durchführen.
+- Nichts. Alle Lifecycle-Gates, Dokumentationsprüfungen, Release-Notes-Aktualisierung,
+  Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme und der Merge sind abgeschlossen.
+  Die Branch-Löschung erfolgt nach Nutzerfreigabe.
 
 **Entscheidungen**
 - Eine EF-Migration ist nicht erforderlich, weil die Identity-/Antiforgery-Anpassung das Datenmodell nicht ändert;

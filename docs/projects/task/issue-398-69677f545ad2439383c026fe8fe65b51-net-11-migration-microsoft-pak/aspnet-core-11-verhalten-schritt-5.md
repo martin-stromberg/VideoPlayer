@@ -112,7 +112,7 @@ Damit sind gültige und ungültige Formular-Requests sowie der 400-/Redirect-/Da
 | `CS0618` / `EditContext.ValidateAsync()` | `TVShowDetails.razor` und `MovieCollectionDetails.razor` verwenden `ValidateAsync()`. | Frische Debug-/Release-Rebuilds enthalten keine `CS0618`-Diagnose. |
 | `BL0008` | Zwölf geplante Account-Pages nutzen `Input = default!` und `Input ??= new()`; die Workflow-Ausnahme ist entfernt. | Frische Debug-/Release-Rebuilds enthalten keine `BL0008`-Diagnose. `AccountRegisterPageE2ETests.RegisterValidData_ShowsConfirmationAndLink` und `RegisterMismatchedPasswords_ShowsValidationAndNoUser` laufen final grün. |
 | `BL0012` | Der verbliebene `StateHasChanged()`-Aufruf in `Security.razor` wird vom Analyzer nicht beanstandet. | Frische Debug-/Release-Rebuilds enthalten keine BL-Diagnose. Kein Fix erforderlich. |
-| `BL0013` / Auth-State-Revalidierung | `IdentityRevalidatingAuthenticationStateProvider` prüft Benutzerexistenz und Security Stamp; `AdminIndex.razor` liest den Auth-State erneut. | Neue dynamische Regressionstests final grün: `ValidateAuthenticationStateAsync_CurrentSecurityStamp_ReturnsTrue`, `UpdatedSecurityStamp_ReturnsFalse`, `DeletedUser_ReturnsFalse`. |
+| `BL0013` / Auth-State-Revalidierung | `IdentityRevalidatingAuthenticationStateProvider` prüft Benutzerexistenz und Security Stamp; `AdminIndex.razor` liest den Auth-State erneut. | Dynamische Provider-Regressionstests final grün: `ValidateAuthenticationStateAsync_CurrentSecurityStamp_ReturnsTrue`, `UpdatedSecurityStamp_ReturnsFalse`, `DeletedUser_ReturnsFalse`. Ergänzend ist der sichtbare UI-Teil persistent in `Components/AdminIndexAuthenticationStateTests.AuthenticationState_AfterFailedSecurityStampRevalidation_HidesAdminDashboard` abgesichert: Der bUnit-Test rendert `AdminIndex` zunächst als authentifizierten Administrator mit `IsAdmin=True` und Security-Stamp-Claim, schaltet den kontrollierten Authentication-State anschließend wie beim produktiven Server-Revalidierungsmechanismus nach einer fehlgeschlagenen Security-Stamp-Prüfung auf nicht authentifiziert und weist sichtbar den Ersatz des Admin-Dashboards durch `Nicht autorisiert.` nach. |
 | `BL0016` / JS-Interop nach Circuit-Ende | `JSRuntimeExtensions` fängt ausschließlich `JSDisconnectedException`; keine neue pauschale Fehlerunterdrückung. | Frische Debug-/Release-Rebuilds enthalten keine `BL0016`-Diagnose. |
 | IdentityModel-Pin | `IdentityModelVersion=8.23.0` für `System.IdentityModel.Tokens.Jwt` und `Microsoft.IdentityModel.Protocols.OpenIdConnect`; JwtBearer bleibt 11.0.1. | Transitive Paketgraph-Prüfung final ausgeführt; keine unbeabsichtigte Versionsaufspaltung der ASP.NET-/EF-/Extensions-Familien. |
 
@@ -360,6 +360,16 @@ Die folgenden Nachweise wurden in der Nachbesserungsrunde 3 vollständig gegen d
 | `detect-backmerge`, `no-pending-backmerge`, GitHub-PR-Gates | Benötigen GitHub-/Merge-Kontext | Lokal nicht anwendbar, nicht als bestanden ausgewiesen. |
 | `os-interface-tests` | Workflow markiert diese Lane best-effort | Kein Pflichtgate; die Endstands-Vollsuite der Runde 3 lief dennoch ungefiltert inklusive OsInterface/E2E vollständig grün. |
 
+### Gezielte BL0013-Nachbesserung nach der finalen Review
+
+Nach der finalen `review.md` wurde ausschließlich die dort offene BL0013-UI-Nachweislücke geschlossen. Die oben dokumentierten vollständigen Endstandsläufe der Runde 3 bleiben wahrheitsgemäß unverändert; sie enthalten den neuen persistenten Test noch nicht und wurden für diese gezielte Nachbesserung nicht erneut als Vollsuite ausgeführt. Gegen den aktuellen Arbeitsstand wurden zusätzlich ausgeführt:
+
+| Prüfung | Befehl | Ergebnis |
+|---|---|---|
+| Neuer Admin-UI-bUnit-Test | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --configuration Debug --filter "FullyQualifiedName~AdminIndexAuthenticationStateTests" --no-restore` | Exit 0, **1/1 erfolgreich**. |
+| Bestehende BL0013-Provider-Tests | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --configuration Debug --filter "FullyQualifiedName~IdentityRevalidatingAuthenticationStateProviderTests" --no-restore` | Exit 0, **3/3 erfolgreich**. |
+| Debug-Solution-Build | `dotnet build VideoPlayer.sln -c Debug --no-restore` | Exit 0, 0 Fehler; der inkrementelle Build meldete 0 Warnungen. |
+
 ## Änderungen außerhalb der ursprünglichen BL0008-Korrektur
 
 Zusätzlich zu den bereits vorhandenen BL0008-Formularfixes wurde in dieser Nachbesserung genau eine sicherheitsbezogene Produktivkorrektur vorgenommen: die Antiforgery-Aktivierung der fünf Identity-POST-Endpunkte einschließlich Token im Login-Formular und Formbinding bei DownloadPersonalData. Sie ist oben begründet und durch gezielte Tests belegt. Es wurden keine neuen Produktivklassen und keine neuen Drittanbieter-Abhängigkeiten eingeführt.
@@ -375,7 +385,8 @@ Neue bzw. geschärfte Testnachweise:
 - `PhysicalFilesWatcherTests` und `ProductionFileProviderStartupTests` (ME08-Frameworkkanten plus kontrollierter Produktivstart)
 - `MediaUpdateHubTests_Authorization` (echte `/hubs/mediaupdate`-Negotiate-/JWT-Grenze plus erfolgreicher autorisierter WebSocket-Handshake)
 - `HostHeaderHttpTests` (rohe Kestrel-HTTP-Verträge für leeren/malformed Host)
-- `IdentityRevalidatingAuthenticationStateProviderTests` (BL0013)
+- `IdentityRevalidatingAuthenticationStateProviderTests` (BL0013-Providerlogik)
+- `AdminIndexAuthenticationStateTests` (persistenter BL0013-bUnit-Nachweis des sichtbaren Admin-UI-Wechsels bei kontrolliertem Authentication-State-Wechsel nach modellierter Security-Stamp-Revalidierungsablehnung)
 - `AuthenticationAuthorizationHttpTests`: `Content-Length: 0`, exakt `%2F`-kodierte ReturnUrl und echter anonymer `/api/favorites`-Routentest
 - `AccountRegisterPageE2ETests`: Bounding-/Viewport-Assertions für Bestätigungstext, Link und Validierungsfehler
 
@@ -389,10 +400,11 @@ Neue bzw. geschärfte Testnachweise:
 6. ME02 und ME06 beruhen auf der konkreten Auswertung der Produktivpfade plus Frameworkvertragstest, nicht auf einer erzwungenen gleichzeitigen Dispose-/Worker-Fehlerinjektion in der produktiven Service-Registrierung. Das Restrisiko ist akzeptiert, weil kein Produktivpfad die betroffene alte Fehlersemantik beobachtet oder benötigt.
 7. GitHub-/Back-Merge-Gates sind lokal nicht anwendbar und werden nicht als bestanden behauptet.
 8. Die Screenshots unter `artifacts/e2e-schritt5/AccountRegister` bleiben absichtlich zur manuellen Sichtprüfung erhalten. Die temporären CI-Logs unter `artifacts/ci-schritt5` wurden nach vollständiger Übernahme der Ergebnisse in diesen Beleg entfernt; dieser Beleg ist die verbleibende Ergebnisquelle.
+9. Der neue BL0013-bUnit-Test koppelt den UI-Wechsel bewusst an einen kontrolliert wechselnden Authentication-State über die idiomatische bUnit-Autorisierungsinfrastruktur. Er startet nicht den echten 30-Minuten-Revalidierungstimer des serverseitigen Produktivproviders und ändert nicht selbst einen Datenbank-Security-Stamp; diese Ursachen- und Providerlogik ist weiterhin durch die drei `IdentityRevalidatingAuthenticationStateProviderTests` gegen echte Identity-/SQLite-Benutzer abgesichert. Das verbleibende Restrisiko betrifft nur die nicht in einem einzigen Test integrierte Zeitgeber-/Circuit-Kette, nicht die sichtbare Neuberechnung in `AdminIndex`.
 
 ## Prozessnachweis
 
-Diese finale Fassung ersetzt die widersprüchlichen Zwischenstände vollständig. Alle hier als ausgeführt genannten Befehle wurden im aktuellen Arbeitsstand ausgeführt. Es wurden keine fremden untracked Dateien verändert: der Schritt-1-Ordner und `VideoWebPlayer.Tests/TestResults` blieben unangetastet. In der Nachbesserungsrunde 3 wurden durch den dokumentierenden Bearbeiter kein Commit, kein Staging und kein Branchwechsel ausgeführt; die Sicherung des Endstands von Runde 2 in den Commits `d299aaa` und `4fe793b` erfolgte vor dieser Runde durch den Orchestrierer.
+Diese finale Fassung ersetzt die widersprüchlichen Zwischenstände vollständig. Alle bis einschließlich Nachbesserungsrunde 3 als ausgeführt genannten Befehle wurden im damaligen Endstand ausgeführt; die spätere gezielte BL0013-Nachbesserung änderte keinen Produktivcode, sondern ergänzte nur den persistenten Komponententest und diesen Beleg. Ihre gezielten aktuellen Nachweise stehen im eigenen Abschnitt oben. Es wurden keine fremden untracked Dateien verändert: der Schritt-1-Ordner und `VideoWebPlayer.Tests/TestResults` blieben unangetastet. In der Nachbesserungsrunde 3 und ebenso in der gezielten BL0013-Nachbesserung wurden durch den Bearbeiter kein Commit, kein Staging und kein Branchwechsel ausgeführt; die Sicherung des Endstands von Runde 2 in den Commits `d299aaa` und `4fe793b` erfolgte vor Runde 3 durch den Orchestrierer.
 
 ### Werkzeug- und Agentennachweis
 

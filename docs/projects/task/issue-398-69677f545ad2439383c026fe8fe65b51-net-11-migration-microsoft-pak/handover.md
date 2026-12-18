@@ -1154,8 +1154,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 - **Stand vom:** 2026-12-18, Implementierung, zweite Review-Nachbesserung und die endstandsbezogenen
   CI-/Vollsuite-Nachweise der dritten Nachbesserungsrunde sind abgeschlossen. Der Projektbeleg ist
-  wahrheitsgemäß korrigiert. Die abschließende frische Plan-Review steht noch aus; danach folgen
-  Usability-/Code-Review, Lizenzprüfung und die unabhängige Testdokumentation.
+  wahrheitsgemäß korrigiert. Die BL0013-Restlücke ist durch einen persistenten bUnit-Test geschlossen; eine erneute
+  abschließende frische Plan-Review steht noch aus. Danach folgen Usability-/Code-Review, Lizenzprüfung
+  und die unabhängige Testdokumentation.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1183,6 +1184,10 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   volle ungefilterte Testsuite 3067 bestanden, 0 fehlgeschlagen, 2 übersprungen (3069 gesamt); EF meldet keine
   ausstehende Modelländerung.
 - Zwischencommit `d299aaa` enthält Produktiv-/Teständerungen, Projektbeleg und archivierte Reviewrunden.
+- Vierte Plan-Review (`review.4.md`) mit einer BL0013-Restlücke; geschlossen durch den persistenten
+  bUnit-Test `AdminIndexAuthenticationStateTests`, der den sichtbaren Wechsel vom Admin-Dashboard zum
+  Nicht-autorisiert-Hinweis nach dem kontrollierten Authentication-State-Wechsel beweist. Gezielte Läufe:
+  neuer Test 1/1, Provider-Tests 3/3, Debug-Build und Formatprüfung grün.
 
 **Offen**
 - Abschließende frische Plan-Review über den korrigierten Endstand durchführen.
@@ -1211,6 +1216,8 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Reguläre Release-Tests ohne E2E/OsInterface: **2612/2612 bestanden**, Coverage **94,5 %**.
 - Gezielte Runde-2-Nachweise zusätzlich grün: Identity-Filter 8/8, Hub-Tests 4/4, HTTP-/Hub-/Routen-Querschnitt
   12/12, Extensions-/Produktivstarttests 12/12.
+- BL0013-Nachbesserung: `AdminIndexAuthenticationStateTests` 1/1 und
+  `IdentityRevalidatingAuthenticationStateProviderTests` 3/3 grün.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`

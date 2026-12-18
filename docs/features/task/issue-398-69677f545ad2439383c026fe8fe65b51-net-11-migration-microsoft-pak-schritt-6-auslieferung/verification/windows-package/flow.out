@@ -1,7 +1,0 @@
-register post 302 /Account/RegisterConfirmation?email=step6-windows%40example.test
-confirmation page 200
-confirm email 200 None
-login post 302 /
-admin backups 200
-backup create 302 /admin/backups?backupStatus=Backup%20wurde%20im%20Hintergrund%20gestartet.
-FLOW_OK

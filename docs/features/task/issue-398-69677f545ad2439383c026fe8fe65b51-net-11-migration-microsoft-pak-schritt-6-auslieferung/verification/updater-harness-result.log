@@ -1,4 +1,0 @@
-AVAILABLE_VERSION=1.20.0-net11.1
-PACKAGE_PRESENT=True
-PACKAGE=windows;win-x64;release-win-x64.zip;https://github.com/martin-stromberg/VideoPlayer/releases/download/v1.20.0-net11.1/release-win-x64.zip;9e7998fd4ced3a765f46cea9a302ce809c9eece56c1d63838ec2ddbf6e6020df;96147173
-API_REQUESTS=1;MANIFEST_REQUESTS=1

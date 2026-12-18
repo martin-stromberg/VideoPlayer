@@ -1154,7 +1154,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 - **Stand vom:** 2026-12-18, Implementierung und alle Review-Gates sind grün: Plan-Review vollständig,
   Usability-Review ohne Befunde, Endstands-Code-Review ohne Befunde und Lizenzprüfung ohne Unstimmigkeiten.
-  Die unabhängige Testdokumentation nach Schritt 10 läuft aktuell in einem frischen Unteragenten.
+  Die unabhängige Testdokumentation nach Schritt 10 ist grün abgeschlossen.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
@@ -1197,8 +1197,6 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - Lizenzprüfung (`license-check.md`): **Keine Unstimmigkeiten**; es gibt keinen Paketdiff in diesem Schritt.
 
 **Offen**
-- Unabhängige Testdokumentation (`test-results.md`) einschließlich realer End-to-End-Abnahme und
-  Sichtprüfung aller Registrierungs-Screenshots abwarten.
 - Dokumentation/README/Release-Notes-Schritte des Lifecycles ausführen.
 - Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme nach `AGENTS.md` §4, Merge,
   Statusaktualisierung und Branch-Löschung durchführen.
@@ -1226,6 +1224,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - BL0013-Nachbesserung: `AdminIndexAuthenticationStateTests` 1/1 und
   `IdentityRevalidatingAuthenticationStateProviderTests` 3/3 grün.
 - Nach Code-Review-Nachbesserung: HTTP-/Antiforgery-/Hub-Tests 19/19 und Registrierungs-E2E 2/2 grün.
+- Unabhängige Testdokumentation: Debug- und Release-Build frisch grün; volle ungefilterte Suite
+  **3068/3070 bestanden, 0 Fehler, 2 begründete Skips**; reguläre Release-Lane **2613/2613**; Coverage 94,5 %;
+  gezielte E2E-/HTTP-Lane 23/23; reale End-to-End-Abnahme und Sichtprüfung aller drei Screenshots ohne Defekt.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
@@ -1234,3 +1235,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 - `VideoWebPlayer.Tests/TestResults` ist fremder/bestehender Bestand und darf nicht verändert werden.
 - `artifacts/e2e-schritt5/AccountRegister/` enthält bewusst belassene Screenshots für die spätere Sichtprüfung
   und wird nicht committet.
+- Bei der unabhängigen Vollsuite hat der bestehende Testcode `PairingBootstrapE2ETests.cs` über seinen hart
+  kodierten Pfad die bereits vorhandene Datei `VideoWebPlayer.Tests/TestResults/pairing-bootstrap-devices-page.png`
+  neu geschrieben. Das war kein gezielter Eingriff des Test-Unteragenten, ist in `test-results.md` ehrlich
+  dokumentiert und muss in der projektseitigen Abnahme transparent bleiben.

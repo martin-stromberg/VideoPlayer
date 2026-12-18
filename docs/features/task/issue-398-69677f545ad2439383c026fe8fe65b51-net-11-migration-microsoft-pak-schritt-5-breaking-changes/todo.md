@@ -17,7 +17,7 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 | [x] | 7 | Plan-Review (Unteragent, bedingt) | `review.md` |
 | [x] | 8 | Usability-Review (Unteragent, bei UI-Änderungen) | `review-usability.md` |
 | [x] | 9 | Code-Review (Unteragent) | `review-code.md` |
-| [ ] | 9b | Lizenzprüfung der Abhängigkeiten (Unteragent) | `license-check.md` |
+| [x] | 9b | Lizenzprüfung der Abhängigkeiten (Unteragent) | `license-check.md` |
 | [ ] | 10 | Tests ausführen inkl. Sichtprüfung der Abnahme-Screenshots (Unteragent) | `test-results.md` |
 | [ ] | – | Iteration oder Abschluss entscheiden | – |
 | [ ] | 11 | Folgeaufgaben dokumentieren (bei Schleifenabbruch) | `continue.md` |

@@ -47,4 +47,4 @@
 | Lifecycle | test-results.md erstellen | erledigt |
 | Abschluss | Handover und changes.log aktualisieren | erledigt |
 | Abschluss | temporäre Artefakte bereinigen oder begründet behalten | erledigt |
-| Abschluss | Commits auf dem Schritt-Branch ohne Closing-Keyword für #398 erstellen | offen |
+| Abschluss | Commits auf dem Schritt-Branch ohne Closing-Keyword für #398 erstellen | erledigt |

@@ -177,7 +177,7 @@ else
 
         sortMode = mode;
         selectedFilter = string.Empty;
-        await JS.InvokeVoidAsync("localStorage.setItem", SortKey, sortMode);
+        await JS.InvokeVoidIgnoringDisconnectAsync("localStorage.setItem", SortKey, sortMode);
         await LoadFiltersAsync();
         await ResetAndLoadAsync();
     }

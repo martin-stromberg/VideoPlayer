@@ -69,7 +69,7 @@
     private IReadOnlyList<DemoDataSetInfo> demoDataSets = Array.Empty<DemoDataSetInfo>();
 
     [SupplyParameterFromForm]
-    private InputModel Input { get; set; } = new();
+    private InputModel Input { get; set; } = default!;
 
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
@@ -79,6 +79,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        Input ??= new();
         isFirstUser = !await UserManager.Users.AnyAsync(u => u.NormalizedUserName != SystemUserNormalizedName);
         if (isFirstUser)
             demoDataSets = await DemoDataSetService.GetAvailableAsync();

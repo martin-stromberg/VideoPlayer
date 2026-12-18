@@ -4,7 +4,7 @@ VideoWebPlayer ist eine selbst gehostete ASP.NET-Core-/Blazor-Anwendung für die
 
 [![Pre-Release](https://img.shields.io/github/actions/workflow/status/martin-stromberg/VideoPlayer/staging-ci.yml?label=Pre-Release)](https://github.com/martin-stromberg/VideoPlayer/actions/workflows/staging-ci.yml)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](./LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
 [![Blazor](https://img.shields.io/badge/Blazor-Server-512BD4?logo=blazor)](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor)
 
 ## Funktionen
@@ -53,7 +53,7 @@ VideoWebPlayer ist eine selbst gehostete ASP.NET-Core-/Blazor-Anwendung für die
 
 ## Schnellstart
 
-Vorausgesetzt werden das .NET 10 SDK, Git und Zugriff auf die im Repository konfigurierte lokale Paketquelle unter `lib/`.
+Vorausgesetzt werden das .NET 11 SDK (11.0.101 oder neuer, festgelegt über `global.json`), Git und Zugriff auf die im Repository konfigurierte lokale Paketquelle unter `lib/`. Tests, Hook-Werkzeuge und Anwendung zielen auf `net11.0`; eine zusätzliche .NET-10-Laufzeit ist nicht mehr erforderlich.
 
 ```bash
 git clone https://github.com/martin-stromberg/VideoPlayer.git VideoWebPlayer

@@ -3,7 +3,6 @@
 @using VideoWebPlayer.Data
 @inject ApplicationDbContext DbContext
 @inject NavigationManager Navigation
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject VideoWebPlayer.Services.MediaSourceScanCoordinator MediaSourceScanCoordinator
 @inject ILogger<MediaSourceAdmin> Logger
@@ -134,10 +133,12 @@
     private bool isFullScanRunning;
     private string? fullScanStatus;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
+        var user = (await AuthenticationStateTask).User;
 
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
 
@@ -145,6 +146,12 @@
         {
             await LoadSources();
         }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var user = (await AuthenticationStateTask).User;
+        isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
     }
 
     private async Task LoadSources()
@@ -180,7 +187,7 @@
 
         try
         {
-            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var authState = await AuthenticationStateTask;
             await Client.EnsureAuthorizationTokenAsync(authState.User);
             await Client.DeleteSourceAsync(source.Id);
             deletionStates.Remove(source.Id);
@@ -233,6 +240,7 @@
             await InvokeAsync(StateHasChanged);
         }
     }
+
 }
 
 <style>

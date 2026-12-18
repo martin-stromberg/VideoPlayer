@@ -14,7 +14,6 @@
 @inject IProgramClipGroupService ClipGroupService
 @inject MediaDurationProbeService ProbeService
 @inject ProgramSettingsService ProgramSettings
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @inject IFfprobeLocator FfprobeLocator
 @inject IFfmpegLocator FfmpegLocator
@@ -1272,9 +1271,12 @@ else
             .Select(t => t.ToString())
             .ToArray();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
+        var auth = await AuthenticationStateTask;
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
         if (!isAdmin)
             return;
@@ -1877,6 +1879,12 @@ else
 
         var text = string.Join(", ", parts);
         return d.SchedulableCount == 0 ? $"Nicht planbar: {text}" : text;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var auth = await AuthenticationStateTask;
+        isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
     }
 
     public void Dispose()

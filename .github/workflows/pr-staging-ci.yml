@@ -72,10 +72,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11 SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: 11.0.x
 
       - name: Restore dependencies
         run: dotnet restore VideoPlayer.sln
@@ -99,8 +99,7 @@ jobs:
         # migration and are out of scope to fix here (~280 occurrences at the time of
         # writing): nullable-reference annotations scattered across the app and tests
         # (CS8601/CS8602/CS8603/CS8604/CS8618/CS8620/CS8629), the ASP.NET Core Identity
-        # scaffolded account pages' BL0008 (SupplyParameterFromForm + property initializer -
-        # a known pattern in Microsoft's own default template), one cross-project
+        # scaffolded account pages' former BL0008 pattern is now fixed, one cross-project
         # RecentEntryType name clash (CS0436, VideoWebPlayer vs. VideoWebPlayer.Client), and
         # an unused field (CS0414). New occurrences of these codes are not caught, but any
         # other new warning fails the build. Remove entries from this list as the underlying
@@ -109,7 +108,7 @@ jobs:
         # shell-specific ambiguity around literal semicolons in this argument.
         run: >
           dotnet build VideoPlayer.sln -c Debug --no-restore -p:TreatWarningsAsErrors=true
-          "-p:WarningsNotAsErrors=NU1903%3BCS8601%3BCS8602%3BCS8603%3BCS8604%3BCS8618%3BCS8620%3BCS8629%3BCS0436%3BCS0414%3BBL0008"
+          "-p:WarningsNotAsErrors=NU1903%3BCS8601%3BCS8602%3BCS8603%3BCS8604%3BCS8618%3BCS8620%3BCS8629%3BCS0436%3BCS0414"
 
   build-and-test:
     name: build & test
@@ -121,10 +120,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11 SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: 11.0.x
 
       - name: Restore dependencies
         run: dotnet restore VideoPlayer.sln
@@ -144,7 +143,7 @@ jobs:
         run: dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category!=E2E&Category!=OsInterface" --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results.trx" --logger "console;verbosity=normal"
 
       - name: Install ReportGenerator
-        run: dotnet tool install -g dotnet-reportgenerator-globaltool --version 5.5.11
+        run: dotnet tool install -g dotnet-reportgenerator-globaltool --version 5.6.3
 
       - name: Generate coverage report
         run: reportgenerator "-reports:VideoWebPlayer.Tests/TestResults/**/coverage.cobertura.xml" "-targetdir:coverage-report" "-reporttypes:TextSummary"
@@ -201,10 +200,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11 SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: 11.0.x
 
       - name: Restore dependencies
         run: dotnet restore VideoPlayer.sln
@@ -213,7 +212,7 @@ jobs:
         run: dotnet build VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-restore -c Release -p:NoWarn=NU1903
 
       - name: Install Playwright browsers
-        run: pwsh VideoWebPlayer.Tests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: pwsh VideoWebPlayer.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
 
       - name: Run OS interface tests
         run: dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build -c Release --filter "Category=OsInterface" --logger "trx;LogFileName=test-results-os-interface.trx" --logger "console;verbosity=normal"

@@ -1,5 +1,4 @@
 @page "/admin"
-@inject AuthenticationStateProvider AuthStateProvider
 @rendermode InteractiveServer
 
 <PageTitle>Einrichtung</PageTitle>
@@ -70,9 +69,18 @@ else
 @code {
     private bool isAdmin;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
+        var auth = await AuthenticationStateTask;
+        isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var auth = await AuthenticationStateTask;
         isAdmin = auth.User.Identity?.IsAuthenticated == true && auth.User.HasClaim("IsAdmin", "True");
     }
 }

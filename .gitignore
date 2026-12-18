@@ -399,3 +399,6 @@ issue.md
 
 # Materialisiertes Demo-Medienverzeichnis (wird beim Anlegen des Demodatenbestands erzeugt)
 /VideoWebPlayer/Data/DemoMedia/
+
+# Lokal erzeugter ReportGenerator-Abdeckungsbericht (CI-aequivalenter Lauf, Issue #398 Schritt 2)
+/coverage-report/

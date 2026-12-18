@@ -64,17 +64,20 @@
     private HashSet<string> selectedUserIds = new();
     private string? errorMessage;
 
-    [Inject] private AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
 
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         isAdmin = authState.User.Identity?.IsAuthenticated == true && authState.User.HasClaim("IsAdmin", "True");
     }
 
     protected override async Task OnParametersSetAsync()
     {
         hasUnlockedUsers = IsUnlocked;
+        var authState = await AuthenticationStateTask;
+        isAdmin = authState.User.Identity?.IsAuthenticated == true && authState.User.HasClaim("IsAdmin", "True");
     }
 
     private async Task OpenDialog()
@@ -88,7 +91,7 @@
 
         try
         {
-            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var authState = await AuthenticationStateTask;
             await Client.EnsureAuthorizationTokenAsync(authState.User);
 
             allUsers = await Client.RequestAllUsersAsync();
@@ -144,4 +147,5 @@
             isSaving = false;
         }
     }
+
 }

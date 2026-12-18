@@ -2,7 +2,6 @@
 @using VideoWebPlayer.Services
 @using VideoWebPlayer.Data
 @inject ILoginIpBlockService IpBlockService
-@inject AuthenticationStateProvider AuthStateProvider
 @inject IJSRuntime JS
 @rendermode InteractiveServer
 
@@ -88,13 +87,20 @@ else
     private bool isAdmin;
     private List<BlockedLoginIp> blockedIps = new();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.HasClaim("IsAdmin", "True");
         if (isAdmin)
             Load();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAdmin = (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
     }
 
     private void Load()
@@ -105,7 +111,6 @@ else
     private Task Reload()
     {
         Load();
-        StateHasChanged();
         return Task.CompletedTask;
     }
 
@@ -121,6 +126,9 @@ else
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
-            await JS.InvokeVoidAsync("localStorage.setItem", "security.lastVisitUtc", DateTime.UtcNow.ToString("o"));
+        {
+            await JS.InvokeVoidIgnoringDisconnectAsync("localStorage.setItem", "security.lastVisitUtc", DateTime.UtcNow.ToString("o"));
+        }
     }
+
 }

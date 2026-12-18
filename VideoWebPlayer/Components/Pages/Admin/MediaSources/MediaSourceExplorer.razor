@@ -117,12 +117,14 @@
     private bool isRescanRunning;
     private string? rescanStatus;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnParametersSetAsync()
     {
         isLoading = true;
 
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = authState.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
 
         if (!isAdmin)
@@ -277,4 +279,5 @@
             await InvokeAsync(StateHasChanged);
         }
     }
+
 }

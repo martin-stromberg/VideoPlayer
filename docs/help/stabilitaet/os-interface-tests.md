@@ -261,9 +261,31 @@ Prozess, statt ihn verwaist weiterlaufen zu lassen.
 ## Bekannte Fehlerbilder
 
 - `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`
-  (`[Flaky]`): Timeout beim Warten auf `#live-tv-video` — der
-  Standby/Off-Air-Übergang trifft das Poll-Fenster unter Last zeitweise nicht.
-- Browser-E2E-Timeouts unter CI-Last (Playwright-Locator > 30 s).
+  bleibt vorerst `[Flaky]`, bis das Re-Entry-Kriterium erreicht ist. Die früheren
+  Fehlschläge waren keine reinen Timing-Fehler: Die Tests schreiben ihre Sendeplätze
+  regellos direkt in die Datenbank; der erste Hintergrundlauf des
+  `ProgramScheduleWorker` nach 15 Sekunden konnte diese Slots unter Last noch während
+  des Tests als verdrängt markieren. Solche Slots sind für die Reconciliation zwar
+  `RuleMissing`-invalid, aber ein laufender Slot wird produktiv nur dann verschont,
+  wenn sein Inhalt zum Slot-Start altersmäßig erlaubt ist. Weil das Testmaterial
+  unbewertet ist und unbewertetes Material standardmäßig dem Jugendschutz-Nachtfenster
+  unterliegt, griff dieser Schutz tagsüber nicht. Die On-Air-Tests setzen den Modus für
+  unbewertetes Material deshalb ausdrücklich auf `Unrestricted`, weil sie nicht die
+  Sendeplan-Generierung oder das Jugendschutzfenster, sondern nur den On-Air-Schalter
+  prüfen. Der Worker läuft im Testhost weiter. Ein erneuter Fehlschlag ist damit nicht
+  automatisch der alte bekannte Flake, sondern gesondert zu untersuchen.
+- Browser-E2E-Timeouts unter CI-Last (Playwright-Locator > 30 s). Vier bisherige
+  Muster sind inzwischen als Test-Synchronisationsfehler behoben: nach einem Reload
+  verlor die Playlist-Auswahl ihren ersten Klick im Circuit-Handover; erste
+  Detailseiten-Klicks oder Tastaturbefehle (etwa das Öffnen des Cover-Panels) konnten
+  im selben Übergang verloren gehen; der Backup-Upload-Test gab den blockierten Chunk
+  frei, bevor die erweiterte Navigation den Upload-Container wirklich entfernt hatte;
+  und der On-Air-Test prüfte `naturalWidth` des Off-Air-Bildes, bevor die Bildantwort
+  decodiert war. Die Tests warten jetzt auf den beobachtbaren Endzustand statt auf
+  Zeitpunkte. Nach diesen Korrekturen lief die vollständig parallele OsInterface-Lane
+  am 2026-12-16 einmal vollständig grün (431 bestanden, 2 übersprungen, 0 Fehler,
+  433 gesamt). Das ist ein Stabilitätsnachweis, aber noch kein Re-Entry-Nachweis im
+  Sinne der zehn aufeinanderfolgenden stabilen Ausführungen.
 - Langsam startende Kindprozesse (ffmpeg unter CI-Last) können Host-Pollfenster
   überziehen — Host-Deadlines sind bewusst größer als die Kind-Budgets, damit ein
   echter Kind-Timeout zuerst im Kind-Exit-Code sichtbar wird.

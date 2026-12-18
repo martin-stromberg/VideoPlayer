@@ -1204,6 +1204,11 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   Antiforgery-Mutationsprobe; außerdem wurden die Artefakte eines ersten, vor dem Bericht hängengebliebenen
   Prüflaufs forensisch bewertet.
 - Abnahmebericht committed als `5c71295`, Merge in den Projekt-Basisbranch als `d69be1a`.
+- Nachträgliche Dokumentationskorrektur nach post-hoc-Hinweis des ersten Abnahme-Unteragenten:
+  AC11 wird im Projektbeleg jetzt korrekt als nicht betroffen geführt (`EditContext.Validate()` ist keine
+  im AC11-Artikel entfernte API), und die falsche Byteidentitäts-/Committed-Stand-Begründung zum ignorierten
+  Pairing-Bootstrap-PNG wurde im Abnahmebericht richtiggestellt. Produktivverhalten und Testnachweise bleiben
+  unverändert.
 
 **Offen**
 - Nichts. Alle Lifecycle-Gates, Dokumentationsprüfungen, Release-Notes-Aktualisierung,

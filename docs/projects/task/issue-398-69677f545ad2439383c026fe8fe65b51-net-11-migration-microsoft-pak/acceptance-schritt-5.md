@@ -104,14 +104,34 @@ Die Artefakte sind konsistent und glaubwürdig zum Endstand:
   Changes (AC01–AC22, ME01–ME09) je mit betroffen ja/nein, Befund und Maßnahme aus — das
   Abnahmekriterium „je Breaking Change dokumentiert" ist erfüllt; verbleibende Veraltet-Hinweise sind
   behoben (keine CS0618/BL-Diagnosen mehr).
-- **Nebenbefund `pairing-bootstrap-devices-page.png`**: zutreffend und ehrlich dokumentiert. Der
-  bestehende Test `PairingBootstrapE2ETests.cs` schreibt über einen hart kodierten Pfad in
-  `VideoWebPlayer.Tests/TestResults/`. Auch meine eigene Vollsuite hat die Datei erneut geschrieben;
-  `git status` zeigt danach **keine** Änderung — der Rewrite ist inhaltlich byteidentisch zum
-  committeten Stand, es entsteht also kein Diff und keine bleibende Veränderung. Der Befund ist
-  transparent, aber folgenlos.
+- **Nebenbefund `pairing-bootstrap-devices-page.png`**, nachträglich korrigiert am 2026-12-18 nach
+  post-hoc-Hinweis des ersten Prüflaufs: Der bestehende Test `PairingBootstrapE2ETests.cs` schreibt
+  über einen hart kodierten Pfad in `VideoWebPlayer.Tests/TestResults/`, und Testläufe schreiben die
+  Datei tatsächlich erneut. Die ursprüngliche Aussage in diesem Bericht, der Rewrite sei byteidentisch
+  zu einem committeten Stand, war falsch: Die Datei ist über `.gitignore` ignoriert und gar nicht
+  versioniert; `git status` zeigt sie deshalb unabhängig vom Inhalt nicht an. Beobachtete Größen
+  zwischen zwei Läufen (145264 → 145484 Bytes) zeigen zudem, dass die Screenshots nicht byteidentisch
+  sind. Für das versionierte Repository entsteht dennoch kein Diff und keine Produktabweichung; der
+  Befund ist als unerwünschter Test-Artefakt-Seiteneffekt transparent, aber für diese Abnahme
+  fachlich folgenlos.
 - **Release Notes**: deutsch und englisch, zutreffend (alle fünf Endpunkte, kein `DisableAntiforgery`,
   Token im Login-Formular — alles im Code verifiziert), aus Anwendersicht formuliert.
+
+### Nachträgliche Dokumentationskorrekturen (2026-12-18)
+
+Nach Abschluss und Merge meldete der zuerst gestartete, zeitweise hängengebliebene Prüflauf zwei
+Dokumentationsfehler post-hoc zurück. Sie wurden geprüft und sind hiermit korrigiert:
+
+1. Die Matrixeinordnung von AC11 war fälschlich `Ja`. Die im offiziellen AC11-Artikel konkret
+   aufgeführten entfernten APIs kommen im Produktiv- und Testcode nicht vor; die Zeile ist jetzt
+   korrekt als `Nein` geführt. Die vorgenommene `EditContext.Validate()`-Modernisierung bleibt
+   sinnvoll, ist aber kein AC11-Befund. Diese Korrektur ändert nichts am Produktivverhalten und
+   nichts an den ausgeführten Tests.
+2. Die PNG-Begründung in diesem Bericht war objektiv falsch und ist oben im Nebenbefund korrigiert.
+
+Beide Punkte sind reine Dokumentations-/Begründungsfehler. Sie verändern die fachlichen Nachweise
+(Builds, 3068/3070-Suite, gezielte Lanes, Mutationsproben, Release-Lane und Coverage) nicht; der
+Abnahmestatus bleibt daher **Anforderung vollständig erfüllt**.
 
 ### Einschränkungen dieser Prüfung
 

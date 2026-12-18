@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-18 — Auslieferung und Auto-Update unter .NET 11 verifiziert (Issue #398, Schritt 6)
+
+- Reine Verifikation ohne Produktivcodeänderung: Die Windows- und Linux-Pakete `1.20.0-net11.1` wurden mit den Befehlen des Release-Workflows erzeugt und als self-contained `net11.0`-Pakete mit Laufzeit `11.0.1`, nativer SQLite-/SkiaSharp-Ausstattung, korrekten Metadaten und gültigem `update.json` nachgewiesen; `msTools.Updater 1.0.0-rc.1` verarbeitet das Manifest.
+- Der Updatepfad vom letzten .NET-10-Release `v1.19.0` wurde lokal mit realen Installationen nachgestellt. Der fachliche Datenbestand war nach dem Update bereits vor dem Restore unverändert; die vor dem Update erzeugte Sicherung wurde anschließend unter der neuen Version über die echte Browser-Oberfläche erfolgreich wiederhergestellt.
+- Ein neuer End-to-End-Test sichert den bestehenden Restore-Bestätigungsfluss mit deaktiviertem Button, echter Checkbox-Bestätigung, sichtbarem Abschluss und Restore-Historie ab. Release Notes und technische Update-Dokumentation wurden aktualisiert; der reparierte Workflow-Pfad für net10.0-Tags wurde mit SDK `11.0.101` erfolgreich geprüft.
+- Debug-/Release-Builds, statische Prüfungen, Sicherheits-/Lizenzprüfungen, Coverage und die vollständigen Debug-/Release-Testläufe sind grün; Details stehen im Projekt-Handover. Linux-Start, echtes GitHub-Auto-Update und Remote-CI nach dem ersten RC bleiben ausdrücklich dokumentierte Beobachtungspunkte.
+
 ## 2026-12-17 — EF-Core-/SQLite-Datenhaltung und Backup-Wiederherstellung unter .NET 11 verifiziert (Issue #398, Schritt 4)
 
 - Reine Verifikation ohne Produktivcode- oder Modelländerung: Die EF-Core-11-Quellen wurden gegen die SQLite-Datenhaltung ausgewertet; es ergab sich kein nachgewiesener Verhaltensbruch und keine neue Migration.

@@ -11,7 +11,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
 | 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | fertig | 2026-12-17 |
 | 5 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` | fertig | 2026-12-17 |
-| 6 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-6-auslieferung` | aktiv | 2026-12-18 |
+| 6 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-6-auslieferung` | pausiert | 2026-12-18 |
 
 ## Übergabestand je Schritt
 
@@ -1259,39 +1259,110 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 6: Auslieferung und Auto-Update unter .NET 11 verifizieren
 
-- **Stand vom:** 2026-12-18, Schritt begonnen. Der Projekt-Basisbranch enthält die fertigen und unabhängig
-  abgenommenen Schritte 1–5; Schritt 6 ist der erste offene ausführbare Schritt, weil alle Abhängigkeiten
-  2, 3, 4 und 5 fertig sind.
+- **Stand vom:** 2026-12-18, Implementierung und Verifikation des Schritts abgeschlossen; die
+  projektseitige unabhängige Abnahme nach `AGENTS.md` §4 ist noch offen.
 - **Bearbeiter / Übernehmer:** Devin / offen
 
 **Erledigt**
-- Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen und
-  Stakeholder-Übersicht aktualisiert.
+- Projektvorbereitung und Schritt-Branch: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter
+  eingetragen, Stakeholder-Übersicht aktualisiert und Branch
+  `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-6-auslieferung`
+  angelegt.
+- Lifecycle-Artefakte vollständig erstellt und bis zum Abschluss gepflegt: Anforderung, Inventur,
+  Plan, Planprüfung, Implementierung, Verifikation, Reviews, Lizenzprüfung und Testergebnisse.
+  Das Feature-Verzeichnis wird prozessgemäß im Abschlusscommit aus dem Arbeitsbaum entfernt; seine
+  Endfassung bleibt über den unmittelbar vorangehenden Änderungscommit dieses Branches nachvollziehbar.
+- Kein Produktivcode wurde geändert. Die einzige Codeänderung ist der neue bzw. stabilisierte E2E-Test
+  `BackupRestoreConfirmation_ValidBackup_RestoresBackup` in `VideoWebPlayer.Tests/BackupUploadE2ETests.cs`.
+  Er belegt Upload, konkrete Backupauswahl, initial deaktivierten Restore-Button, echte Checkbox-
+  Bestätigung, Restore-Start, sichtbaren Abschluss und Restore-Historie. Die spätere Ergänzung um ein
+  zweites `WaitForInteractivePageAsync()` behebt eine Test-Zeitabhängigkeit nach dem Upload-Redirect;
+  es war kein Produktfehler.
+- Paketnachweis für `1.20.0-net11.1`: `release-win-x64.zip` 96.147.173 Bytes, SHA-256
+  `9e7998fd4ced3a765f46cea9a302ce809c9eece56c1d63838ec2ddbf6e6020df`, 503 Einträge;
+  `release-linux-x64.zip` 69.386.488 Bytes, SHA-256
+  `7e4463fcd205ad785e92c1297034b70f7e3249cf1d7c952eec9c3351d842bac2`, 501 Einträge. Beide Pakete sind
+  self-contained für `net11.0` mit `Microsoft.NETCore.App 11.0.1` und `Microsoft.AspNetCore.App 11.0.1`;
+  native SQLite-/SkiaSharp-Dateien und korrekte `release-metadata.json` sind enthalten. `update.json`
+  stimmt bei Größen und Hashes und wird von `msTools.Updater 1.0.0-rc.1` gegen einen lokalen GitHub-API-
+  Stub gelesen (`AVAILABLE_VERSION=1.20.0-net11.1`, `PACKAGE_PRESENT=True`).
+- Windows-Frischinstallation aus dem ZIP erfolgreich: Produktivstart, Datenbankupgrade, Registrierung,
+  Demodaten, Login und Backup. Datenstand u. a. 7 Collections, 40 MediaItems, 3 MovieMediaItems,
+  6 TVShowEpisodeMediaItems, 20 Pictures mit 475.847 Bytes Bilddaten.
+- Updatepfad vom letzten .NET-10-Release `v1.19.0` (Commit
+  `8eb0311a8fe7c6231728fd1ad89f6c7fd65e7090`) auf das lokale .NET-11-Paket erfolgreich. Die fachlichen
+  Zählwerte waren nach dem Update bereits vor jedem Restore identisch: 2 Benutzer, 7 Collections,
+  40 MediaItems, 3 MovieMediaItems, 6 TVShowEpisodeMediaItems, 20 Pictures, 1 MediaSource, 3 Movies,
+  2 TVShows, 8 Genres. Login und Admin-Backupseite funktionierten nach dem Update.
+- Restore des vor dem Update erzeugten Backups unter der neuen Version über die echte Browser-Oberfläche
+  erfolgreich (`RESTORE_UI_OK`); dieselben fachlichen Zählwerte blieben erhalten, das Produktlog meldete
+  `Restored 1 entries from manual-20261218-072827.bak.`, und der Abnahme-Screenshot wurde gesichtet.
+- Reparaturpfad geprüft: Tag `v1.19.0` in separatem Worktree, `.github/actions` aus dem aktuellen Stand
+  wiederhergestellt, net10.0-Quelle mit SDK `11.0.101` erfolgreich für win-x64 publiziert; native Dateien
+  vorhanden (`PUBLISH_EXIT=0`, `NATIVE_FILES_OK`). Der Worktree wurde entfernt.
+- Sicherheits- und Paketprüfung: Vulnerability-Scan ohne anfällige Pakete, SecretScan erfolgreich.
+  Der Abbruch von `dotnet list package --outdated --include-transitive` unter SDK `11.0.101` ist der
+  bekannte externe NuGet-Fehler NuGet/Home#15134; der `--include-prerelease`-Workaround lief erfolgreich.
+- Lizenzprüfung des Endstands über 152 eindeutige direkte/transitive Pakete: **Keine Unstimmigkeiten**.
+- Dokumentation: `docs/TECH_Auto_Update.md` auf den realen Workflow `release.yml` und die Composite-
+  Action `build-and-package` korrigiert; `docs/RELEASE_NOTES.md` enthält den vorgeschriebenen Abschnitt
+  „Nach der Migration zu beobachten“ sowie die NuGet-/ReportGenerator-Einordnung. README, Installations-
+  und Hilfedoku wurden geprüft; keine weiteren Änderungen nötig.
+- Reviews im Endstand: Plan-Review **Vollständig umgesetzt**, Code-Review **Keine Befunde**,
+  Usability **Keine Befunde** (keine UI-Änderung), Lizenz **Keine Unstimmigkeiten**.
 
 **Offen**
-- Schritt-Branch anlegen und den vollständigen Lifecycle mit Anforderungsübersetzung, Bestandsaufnahme,
-  Planung, Planprüfung, Implementierung/Verifikation, Reviews, Lizenzprüfung, unabhängiger Testdokumentation,
-  Dokumentations-/Release-Notes-Prüfung und Abschlusscommit durchführen.
-- Danach unabhängige projektseitige Abnahme, Merge, Statusaktualisierung und Branch-Löschung.
+- Unabhängige projektseitige Abnahme durch einen anderen Agenten bzw. frischen Lauf, danach Merge in den
+  Projekt-Basisbranch, Status `Fertig` in `steps.md`, Bearbeiter `fertig` und Branch-Löschung.
+- Die drei ausdrücklich nachgelagerten Beobachtungspunkte nach dem ersten RC-Pre-Release: realer
+  Linux-Paketstart, erstes echtes GitHub-Auto-Update und Auswertung der Remote-CI nach dem `staging`-PR.
 
 **Entscheidungen**
-- Die drei strukturell nachgelagerten Nachweise (Linux-Paketstart aus dem RC-Pre-Release, echtes Auto-Update
-  auf das RC-Pre-Release und Auswertung der Remote-CI-Läufe) sind vom Anwender bestätigt kein Abnahmekriterium
-  dieses Schritts. Sie müssen aber als Abschnitt „Nach der Migration zu beobachten“ in den Release Notes
-  verankert werden.
-- Der Release-Workflow selbst wird nicht künstlich produktiv ausgelöst; seine Paketierungsschritte werden lokal
-  nachgestellt.
+- Der produktive Release-Workflow, ein Tag-Push, ein GitHub-Release-Upload und ein echtes entkoppeltes
+  Auto-Update wurden bewusst nicht ausgelöst. Die lokale Nachstellung mit realem Paket, realem Updater-
+  Manifestverarbeitungsnachweis, manueller Installationsersetzung, Datenprüfung vor Restore und UI-Restore
+  gilt für diesen Schritt als ausreichender Nachweis; die Abweichung zum produktiven Gesamtweg ist in den
+  Release Notes und der Verifikation benannt.
+- `v1.19.0` ist das letzte .NET-10-Release und wurde als Ausgangspunkt verwendet.
+- Linux wurde nur statisch geprüft, weil lokal kein WSL/Linux vorhanden ist und der reale Start ausdrücklich
+  als RC-Beobachtungspunkt vereinbart wurde.
+- Die fehlende vollständige Label-Verknüpfung der bestehenden Restore-Checkbox wurde nicht geändert; sie ist
+  eine Usability-Beobachtung außerhalb dieses verifikatorischen Schritts und kein migrationsbedingter Defekt.
+- Wegen erschöpfter Subagenten-Kontingente mussten mehrere Lifecycle-Artefakte in diesem Lauf direkt durch
+  Devin erstellt oder finalisiert werden statt durch frische Unteragenten. Die Inhalte sind transparent in
+  den Artefakten dokumentiert; die unabhängige projektseitige Abnahme ist deshalb weiterhin zwingend offen.
 
 **Außerhalb des Auftrags**
-- Bisher keine.
+- Keine Produktiv- oder Teständerung außerhalb des Schrittscopes. Die Stabilisierung betraf ausschließlich
+  den neu eingeführten Restore-E2E-Test selbst.
 
 **Tests**
-- Noch keine schrittspezifischen Nachweise; Ausgangsbasis ist der gemergte, unabhängig abgenommene Stand der
-  Schritte 1–5.
+- Debug- und Release-Build der Solution: jeweils Exit 0.
+- CI-Formatprüfung: `FORMAT_EXIT=0`; statische Analyse mit CI-Ausnahmeliste: `STATIC_EXIT=0`.
+- Reguläre Release-Lane mit Coverage: **2613/2613 bestanden**, Coverage **94,5 %** (Schwelle 70 %).
+  ReportGenerator `5.6.3` wurde erzwungen mit `Microsoft.NETCore.App 11.0.1` ausgeführt; eine .NET-10-
+  Laufzeit ist dafür nicht erforderlich.
+- OS-Interface-Lane Release: **456 bestanden, 2 übersprungen, 0 fehlgeschlagen, 458 gesamt**.
+- Volle ungefilterte Debug-Testsuite vor der Testkorrektur: 3068 bestanden, 1 fehlgeschlagen,
+  2 übersprungen; einziger Fehler war die Zeitabhängigkeit des neuen Restore-Tests.
+- Gezielter Wiederholungslauf des neuen Restore-Tests nach der Korrektur: **1/1 bestanden**.
+- Erster Debug-Wiederholungslauf nach der Korrektur: verworfen. Er war versehentlich parallel zu anderen
+  Test-/Diagnoseaktivitäten gestartet worden, blieb über 30 Minuten ohne TRX aktiv und wurde kontrolliert
+  abgebrochen. Dieser Lauf zählt weder als Fehler noch als Nachweis.
+- Volle ungefilterte Debug-Testsuite, anschließend isoliert wiederholt: **3069 bestanden, 2 übersprungen,
+  0 fehlgeschlagen, 3071 gesamt**, Dauer 7 min 11 s, Exit 0.
+- Volle ungefilterte Release-Testsuite: **3069 bestanden, 2 übersprungen, 0 fehlgeschlagen, 3071 gesamt**, Dauer 7 min 12 s, Exit 0.
+- Reale End-to-End-Abnahme zusätzlich zu xUnit: frische Paketinstallation, Update von `v1.19.0`, Restore
+  über echte Browser-UI und Sichtprüfung des Restore-Erfolgs-Screenshots bestanden.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
-  ist fremd und darf nicht gelesen, verändert oder committet werden.
+  ist fremd und wurde nicht gelesen, verändert oder committet.
 - Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
 - `VideoWebPlayer.Tests/TestResults` ist fremder/bestehender Bestand und darf nicht verändert werden.
-- `artifacts/e2e-schritt5/AccountRegister/` enthält bewusst belassene Screenshots und wird nicht committet.
+- `artifacts/schritt6/` bleibt lokal zur Nachprüfung erhalten und wird nicht committet. Nach Auswertung
+  wurden große ZIPs, entpackte Installationen, Harness-Builds und Speicherabbilder der verworfenen
+  Debug-Diagnose bereinigt. Verbleibend sind vor allem TRX-/Coverage-Dateien, kleine Rohlogs, Harness-Quellen
+  und Screenshots; die zentralen Nachweise wurden zusätzlich in den Lifecycle-Commit übernommen.
+- `artifacts/e2e-schritt5/AccountRegister/` und `artifacts/ci-local/` sind fremde/bestehende Bestände und
+  wurden nicht entfernt.

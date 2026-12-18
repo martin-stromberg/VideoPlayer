@@ -144,6 +144,44 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
 
     [Fact]
     [Trait("Category", "E2E")]
+    public async Task BackupRestoreConfirmation_ValidBackup_RestoresBackup()
+    {
+        EnsureBrowserAvailable();
+        await LoginAsync(AdminEmail, AdminPassword);
+        var uploadPath = await CreateValidBackupFileAsync();
+        var uploadFileName = Path.GetFileName(uploadPath);
+
+        await _page.GotoAsync($"{_serverUrl}/admin/backups");
+        await WaitForInteractivePageAsync();
+
+        await _page.Locator("input[type=file]").SetInputFilesAsync(uploadPath);
+        await _page.GetByRole(AriaRole.Button, new() { Name = "Backup hochladen" }).ClickAsync();
+        await Expect(_page.Locator(".alert-success")).ToContainTextAsync("Backup wurde importiert.");
+        await WaitForInteractivePageAsync();
+
+        var backupItem = _page.Locator(".backup-list-item").Filter(new() { HasText = uploadFileName });
+        await backupItem.GetByRole(AriaRole.Button, new() { Name = "Backup wiederherstellen" }).ClickAsync();
+
+        var restoreSection = _page.Locator("section.admin-section").Filter(new()
+        {
+            Has = _page.GetByRole(AriaRole.Heading, new() { Name = "Restore bestätigen" })
+        });
+        var confirmationCheckbox = restoreSection.Locator("input[type=checkbox]");
+        var restoreButton = restoreSection.GetByRole(AriaRole.Button, new() { Name = "Restore starten" });
+
+        await Expect(confirmationCheckbox).ToBeVisibleAsync();
+        await Expect(restoreButton).ToBeDisabledAsync();
+        await confirmationCheckbox.ClickAsync();
+        await Expect(restoreButton).ToBeEnabledAsync();
+
+        await restoreButton.ClickAsync();
+
+        await Expect(_page.Locator(".alert-success").Filter(new() { HasText = "Wiederherstellung: abgeschlossen" })).ToBeVisibleAsync();
+        await Expect(_page.Locator(".backup-history-item strong").Filter(new() { HasText = "Restore" })).ToHaveCountAsync(1);
+    }
+
+    [Fact]
+    [Trait("Category", "E2E")]
     public async Task BackupUpload_LargeFile_UsesMultipleChunks()
     {
         EnsureBrowserAvailable();

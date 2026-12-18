@@ -11,6 +11,7 @@ Regeln: siehe `AGENTS.md` im Repository-Root.
 | 3 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-3-logging` | fertig | 2026-12-16 |
 | 4 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-4-ef-core-backup` | fertig | 2026-12-17 |
 | 5 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-5-breaking-changes` | fertig | 2026-12-17 |
+| 6 | Devin | `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-6-auslieferung` | aktiv | 2026-12-18 |
 
 ## Übergabestand je Schritt
 
@@ -1214,8 +1215,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 **Offen**
 - Nichts. Alle Lifecycle-Gates, Dokumentationsprüfungen, Release-Notes-Aktualisierung,
-  Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme und der Merge sind abgeschlossen.
-  Die Branch-Löschung erfolgt nach Nutzerfreigabe.
+  Lifecycle-Abschlusscommits, unabhängige projektseitige Abnahme, Merge und Branch-Löschung sind abgeschlossen.
 
 **Entscheidungen**
 - Eine EF-Migration ist nicht erforderlich, weil die Identity-/Antiforgery-Anpassung das Datenmodell nicht ändert;
@@ -1255,3 +1255,43 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   kodierten Pfad die bereits vorhandene Datei `VideoWebPlayer.Tests/TestResults/pairing-bootstrap-devices-page.png`
   neu geschrieben. Das war kein gezielter Eingriff des Test-Unteragenten, ist in `test-results.md` ehrlich
   dokumentiert und muss in der projektseitigen Abnahme transparent bleiben.
+
+
+### Schritt 6: Auslieferung und Auto-Update unter .NET 11 verifizieren
+
+- **Stand vom:** 2026-12-18, Schritt begonnen. Der Projekt-Basisbranch enthält die fertigen und unabhängig
+  abgenommenen Schritte 1–5; Schritt 6 ist der erste offene ausführbare Schritt, weil alle Abhängigkeiten
+  2, 3, 4 und 5 fertig sind.
+- **Bearbeiter / Übernehmer:** Devin / offen
+
+**Erledigt**
+- Projektvorbereitung: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter eingetragen und
+  Stakeholder-Übersicht aktualisiert.
+
+**Offen**
+- Schritt-Branch anlegen und den vollständigen Lifecycle mit Anforderungsübersetzung, Bestandsaufnahme,
+  Planung, Planprüfung, Implementierung/Verifikation, Reviews, Lizenzprüfung, unabhängiger Testdokumentation,
+  Dokumentations-/Release-Notes-Prüfung und Abschlusscommit durchführen.
+- Danach unabhängige projektseitige Abnahme, Merge, Statusaktualisierung und Branch-Löschung.
+
+**Entscheidungen**
+- Die drei strukturell nachgelagerten Nachweise (Linux-Paketstart aus dem RC-Pre-Release, echtes Auto-Update
+  auf das RC-Pre-Release und Auswertung der Remote-CI-Läufe) sind vom Anwender bestätigt kein Abnahmekriterium
+  dieses Schritts. Sie müssen aber als Abschnitt „Nach der Migration zu beobachten“ in den Release Notes
+  verankert werden.
+- Der Release-Workflow selbst wird nicht künstlich produktiv ausgelöst; seine Paketierungsschritte werden lokal
+  nachgestellt.
+
+**Außerhalb des Auftrags**
+- Bisher keine.
+
+**Tests**
+- Noch keine schrittspezifischen Nachweise; Ausgangsbasis ist der gemergte, unabhängig abgenommene Stand der
+  Schritte 1–5.
+
+**Achtung**
+- Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`
+  ist fremd und darf nicht gelesen, verändert oder committet werden.
+- Kein `git add -A` oder `git add .`; immer explizite Dateilisten stagen.
+- `VideoWebPlayer.Tests/TestResults` ist fremder/bestehender Bestand und darf nicht verändert werden.
+- `artifacts/e2e-schritt5/AccountRegister/` enthält bewusst belassene Screenshots und wird nicht committet.

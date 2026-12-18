@@ -38,8 +38,8 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
     <PackageReference Include="Moq" Version="4.21.0" />
-    <PackageReference Include="xunit.v3" Version="3.2.2" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- Microsoft.Extensions.Logging.Abstractions entfernt (NU1510): ist ab net11.0 Teil des Shared Framework
          Microsoft.NETCore.App und wird deshalb beim Restore gekuerzt. Eine eigene PackageReference darauf
          loest NU1510 erneut aus. -->

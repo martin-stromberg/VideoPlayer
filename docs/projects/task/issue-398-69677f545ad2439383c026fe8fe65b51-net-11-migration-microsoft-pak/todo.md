@@ -14,6 +14,6 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 | [x] | 5b | Projektplan gegen Anforderung prüfen (Unteragent) | `project-plan-check.md` |
 | [x] | 5c | Planungscommit | – |
 | [x] | 6 | Entwicklungsschritte-Tracking anlegen | `steps.md` |
-| [ ] | 7 | Entwicklungsschritte abarbeiten (Schleife über `/lifecycle`) | Codeänderungen je Schritt |
+| [x] | 7 | Entwicklungsschritte abarbeiten (Schleife über `/lifecycle`) | Codeänderungen je Schritt |
 | [ ] | – | Projekt-Verzeichnis aufräumen | – |
 | [ ] | 8 | Abschlusscommit | – |

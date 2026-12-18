@@ -1259,9 +1259,11 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 ### Schritt 6: Auslieferung und Auto-Update unter .NET 11 verifizieren
 
-- **Stand vom:** 2026-12-18, Implementierung und Verifikation des Schritts abgeschlossen; die
-  projektseitige unabhängige Abnahme nach `AGENTS.md` §4 ist noch offen.
-- **Bearbeiter / Übernehmer:** Devin / offen
+- **Stand vom:** 2026-12-18, Schritt vollständig fertig: Lifecycle abgeschlossen, unabhängige
+  projektseitige Abnahme mit **Anforderung vollständig erfüllt, keine Abweichungen** grün und Merge
+  `8532165` auf dem Projekt-Basisbranch erfolgt. Unmittelbar nach dem Merge war der Baum datei-identisch
+  mit dem abgenommenen Schritt-Branch.
+- **Bearbeiter / Übernehmer:** Devin / – (Schritt fertig, kein Übernehmer nötig)
 
 **Erledigt**
 - Projektvorbereitung und Schritt-Branch: Schritt in `steps.md` auf `In Arbeit` gesetzt, Bearbeiter
@@ -1311,12 +1313,17 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   und Hilfedoku wurden geprüft; keine weiteren Änderungen nötig.
 - Reviews im Endstand: Plan-Review **Vollständig umgesetzt**, Code-Review **Keine Befunde**,
   Usability **Keine Befunde** (keine UI-Änderung), Lizenz **Keine Unstimmigkeiten**.
+- Projektseitige unabhängige Abnahme: `acceptance-schritt-6.md`, **Anforderung vollständig erfüllt,
+  keine Abweichungen**. Der Prüfer führte Debug-Build und die volle ungefilterte Debug-Suite selbst aus
+  (3069/3071 grün), wertete die Paket-/Update-/Restore-Nachweise forensisch aus und bewies die
+  Restore-Checkbox-Absicherung durch eine eigene Mutationsprobe.
 
 **Offen**
-- Unabhängige projektseitige Abnahme durch einen anderen Agenten bzw. frischen Lauf, danach Merge in den
-  Projekt-Basisbranch, Status `Fertig` in `steps.md`, Bearbeiter `fertig` und Branch-Löschung.
-- Die drei ausdrücklich nachgelagerten Beobachtungspunkte nach dem ersten RC-Pre-Release: realer
-  Linux-Paketstart, erstes echtes GitHub-Auto-Update und Auswertung der Remote-CI nach dem `staging`-PR.
+- Nichts im Schritt selbst. Unabhängige projektseitige Abnahme, Abnahme-Commit `d539dcc` und Merge
+  `8532165` sind abgeschlossen; die Branch-Löschung erfolgt nach Nutzerfreigabe.
+- Außerhalb des Schritts bleiben die drei ausdrücklich nachgelagerten Beobachtungspunkte nach dem ersten
+  RC-Pre-Release: realer Linux-Paketstart, erstes echtes GitHub-Auto-Update und Auswertung der Remote-CI
+  nach dem `staging`-PR. Sie sind in den Release Notes verankert und kein Abnahmekriterium dieses Projekts.
 
 **Entscheidungen**
 - Der produktive Release-Workflow, ein Tag-Push, ein GitHub-Release-Upload und ein echtes entkoppeltes

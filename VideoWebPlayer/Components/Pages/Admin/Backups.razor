@@ -17,7 +17,6 @@
 @inject ManualBackupJobService ManualBackupJobs
 @inject RestoreBackupJobService RestoreJobs
 @inject IBackgroundProcessingGate BackgroundGate
-@inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @implements IDisposable
 @rendermode InteractiveServer
@@ -387,10 +386,12 @@ else
     private long TotalBackupSizeBytes => backups.Sum(backup => backup.SizeBytes);
     private BackupDescriptor? LatestBackup => backups.OrderByDescending(backup => backup.CreatedAtUtc).FirstOrDefault();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
         userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -402,6 +403,13 @@ else
         await LoadSettingsAsync();
         await ReloadAsync();
         StartBackupStatusPolling();
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var user = (await AuthenticationStateTask).User;
+        isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
+        userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

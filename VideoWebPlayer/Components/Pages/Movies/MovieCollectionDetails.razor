@@ -4,7 +4,6 @@
 @page "/movie/{StandaloneMovieId:long}"
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.AspNetCore.Components.Authorization
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
 @rendermode InteractiveServer
 
@@ -200,9 +199,12 @@ else
     private bool showDiscardDialog;
     private Func<Task>? pendingDiscardAction;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         isAuthenticated = authState.User.Identity?.IsAuthenticated == true;
         isAdmin = isAuthenticated && authState.User.HasClaim("IsAdmin", "True");
 
@@ -352,7 +354,6 @@ else
             catch { }
         }
         showPlayer = false;
-        StateHasChanged();
     }
 
     private void AutoPlay(long position)
@@ -460,7 +461,7 @@ else
 
     private async Task SaveEditAsync()
     {
-        if (!isEditing || editContext is null || !editContext.Validate())
+        if (!isEditing || editContext is null || !await editContext.ValidateAsync())
             return;
 
         editError = null;
@@ -602,6 +603,13 @@ else
     private void OnPositionChanged(double seconds)
     {
         resumeSeconds = (long)Math.Floor(seconds);
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var authState = await AuthenticationStateTask;
+        isAuthenticated = authState.User.Identity?.IsAuthenticated == true;
+        isAdmin = isAuthenticated && authState.User.HasClaim("IsAdmin", "True");
     }
 }
 

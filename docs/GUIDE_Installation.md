@@ -3,18 +3,19 @@
 > **Dokumenttyp**: Allgemeine Dokumentation  
 > **Zielgruppe**: Entwickler, Administratoren  
 > **Version**: 2.0
-> **Letzte Aktualisierung**: 2026-10-04
+> **Letzte Aktualisierung**: 2026-12-14
 
 Diese Anleitung beschreibt die Einrichtung des Web-Repositorys unter Linux und Windows.
 
 ## Voraussetzungen
 
-- .NET 10 SDK.
+- .NET 11 SDK (11.0.101 oder neuer; festgelegt über `global.json` im Repository-Wurzelverzeichnis). Alle Projekte (Anwendung, Tests, Hook-Werkzeuge) zielen auf `net11.0`; eine zusätzliche .NET-10-Laufzeit ist nicht mehr erforderlich.
+- Debug-Hot-Reload: `dotnet watch --project VideoWebPlayer` startet ohne Weiteres und wendet C#-/Razor-Änderungen an, aber ohne die Hot-Reload-Browser-Tools (z. B. automatisches Neuladen der Seite, Issue #398). Wer sie braucht, schaltet sie ausdrücklich ein: `dotnet watch --project VideoWebPlayer --property:EnableHotReloadInRuntimeConfigDevFile=true`, alternativ die gleichnamige Umgebungsvariable vor dem Aufruf. Achtung: `-p:` funktioniert bei `dotnet watch` nicht dafür, dort ist das die veraltete Kurzform von `--project`.
 - Git.
 - Zugriff auf NuGet.org.
 - Lokale Paketquelle `lib/packages/` aus `NuGet.config` — darüber werden `msTools.Backup` und `msTools.Updater` als `PackageReference` bezogen (keine separaten DLLs nötig).
 - Schreibrechte im Arbeitsverzeichnis für SQLite-Datenbank, Logs, Backups, Updates und generierte Bilddateien.
-- Optional: Visual Studio 2022 oder neuer mit ASP.NET-/Web-Workload.
+- Optional: eine Visual-Studio-Version mit Unterstützung für das .NET-11-SDK, mit ASP.NET-/Web-Workload.
 
 ## Linux: Web installieren
 
@@ -49,7 +50,7 @@ Erreichbarkeit prüfen:
 curl http://localhost:5039/api/health
 ```
 
-Wenn ein anderes Launch-Profil oder `Host:Port` verwendet wird, die URL entsprechend anpassen. Die Projekt-Launch-Profile enthalten `http://localhost:57331` und `http://localhost:5039`; die Discovery-Antwort leitet die Adresse ohne Konfiguration aus der LAN-Adresse des Hosts und dem konfigurierten Port ab (Details im Abschnitt „Netzwerk-Erkennung").
+Wenn ein anderes Launch-Profil oder `Host:Port` verwendet wird, die URL entsprechend anpassen. Die Projekt-Launch-Profile enthalten `http://127.0.0.1:57331` und `http://127.0.0.1:5039`; die Discovery-Antwort leitet die Adresse ohne Konfiguration aus der LAN-Adresse des Hosts und dem konfigurierten Port ab (Details im Abschnitt „Netzwerk-Erkennung").
 
 ## Windows: Web installieren
 

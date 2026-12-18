@@ -2,7 +2,6 @@
 @rendermode InteractiveServer
 @implements IDisposable
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
-@inject AuthenticationStateProvider AuthStateProvider
 @inject TimeProvider Clock
 @inject ILogger<SeasonalGenreList> Logger
 
@@ -28,9 +27,12 @@
     private ITimer? expiryTimer;
     private bool disposed;
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         try
         {

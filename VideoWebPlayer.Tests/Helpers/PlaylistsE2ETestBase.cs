@@ -296,7 +296,16 @@ public abstract class PlaylistsE2ETestBase : IAsyncLifetime
     protected async Task SelectEntryAsync(string mediaType, long mediaId)
     {
         await ShowEntriesAsync();
-        await Page.ClickAsync($".playlist-entry-row[data-media-type='{mediaType}'][data-media-id='{mediaId}']");
+        var rowSelector = $".playlist-entry-row[data-media-type='{mediaType}'][data-media-id='{mediaId}']";
+        await DriveUntilStateAsync(
+            async () =>
+            {
+                var row = Page.Locator(rowSelector);
+                if (await row.CountAsync() > 0 && await row.GetAttributeAsync("aria-selected") != "true")
+                    await row.ClickAsync(new LocatorClickOptions { Timeout = InteractionAttemptTimeout });
+            },
+            () => Page.Locator($"{rowSelector}[aria-selected='true']").WaitForAsync(
+                new LocatorWaitForOptions { Timeout = InteractionAttemptTimeout }));
         await Page.WaitForSelectorAsync("#playlist-detail-selected-entry");
     }
 

@@ -197,31 +197,38 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (Show && _loadedStreamUrl != StreamUrl && !string.IsNullOrWhiteSpace(StreamUrl) && _videoRef.Context != null)
+        try
         {
-            await JS.InvokeVoidAsync("videoPlayer.reload", _videoRef, AutoPlay);
-            _loadedStreamUrl = StreamUrl;
-            _attached = false;
-            _startApplied = false;
-        }
+            if (Show && _loadedStreamUrl != StreamUrl && !string.IsNullOrWhiteSpace(StreamUrl) && _videoRef.Context != null)
+            {
+                await JS.InvokeVoidAsync("videoPlayer.reload", _videoRef, AutoPlay);
+                _loadedStreamUrl = StreamUrl;
+                _attached = false;
+                _startApplied = false;
+            }
 
-        if (Show && !_attached && _videoRef.Context != null && !string.IsNullOrWhiteSpace(MediaType) && MediaId > 0)
-        {
-            await JS.InvokeVoidAsync("continueWatching.attach", _videoRef, MediaType, MediaId, AuthToken ?? "", currentPlaylistId);
-            _attached = true;
-        }
+            if (Show && !_attached && _videoRef.Context != null && !string.IsNullOrWhiteSpace(MediaType) && MediaId > 0)
+            {
+                await JS.InvokeVoidAsync("continueWatching.attach", _videoRef, MediaType, MediaId, AuthToken ?? "", currentPlaylistId);
+                _attached = true;
+            }
 
-        if (Show && !_timeUpdateRegistered && _videoRef.Context != null)
-        {
-            _dotNetRef ??= DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("videoPlayer.registerTimeUpdate", _videoRef, _dotNetRef);
-            _timeUpdateRegistered = true;
-        }
+            if (Show && !_timeUpdateRegistered && _videoRef.Context != null)
+            {
+                _dotNetRef ??= DotNetObjectReference.Create(this);
+                await JS.InvokeVoidAsync("videoPlayer.registerTimeUpdate", _videoRef, _dotNetRef);
+                _timeUpdateRegistered = true;
+            }
 
-        if (Show && !_startApplied && StartPositionSeconds.HasValue && StartPositionSeconds > 0 && _videoRef.Context != null)
+            if (Show && !_startApplied && StartPositionSeconds.HasValue && StartPositionSeconds > 0 && _videoRef.Context != null)
+            {
+                await JS.InvokeVoidAsync("videoPlayer.setStartPosition", _videoRef, StartPositionSeconds.Value);
+                _startApplied = true;
+            }
+        }
+        catch (JSDisconnectedException)
         {
-            await JS.InvokeVoidAsync("videoPlayer.setStartPosition", _videoRef, StartPositionSeconds.Value);
-            _startApplied = true;
+            // Circuit wurde beendet, bevor der Aufruf ankam – nichts zu tun.
         }
 
         if (!Show)

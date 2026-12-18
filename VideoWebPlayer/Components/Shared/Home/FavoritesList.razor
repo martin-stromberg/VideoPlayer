@@ -3,7 +3,6 @@
 @using VideoWebPlayer.Events
 @rendermode InteractiveServer
 @inject VideoWebPlayer.Client.VideoWebPlayerClient Client
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayer.Services.EventManager EventManager
 
 @code {
@@ -15,9 +14,12 @@
     private Dictionary<long, string> favImages = new();
     private Dictionary<long, string> favLinks = new();
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var authState = await AuthenticationStateTask;
         await Client.EnsureAuthorizationTokenAsync(authState.User);
         await LoadFavoritesAsync();
         await base.OnInitializedAsync();
@@ -131,6 +133,7 @@
     {
         EventManager.Publish(new BackgroundProcessingStatusEvent(message, DateTimeOffset.Now));
     }
+
 }
 
 @if (Favorites.Any())

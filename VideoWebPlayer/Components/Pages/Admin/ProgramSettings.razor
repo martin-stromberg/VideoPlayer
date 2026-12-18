@@ -6,7 +6,6 @@
 @using VideoWebPlayer.Services
 @inject ProgramSettingsService SettingsService
 @inject IProgramScheduleSignal ScheduleSignal
-@inject AuthenticationStateProvider AuthStateProvider
 @inject UserManager<ApplicationUser> UserManager
 @rendermode InteractiveServer
 
@@ -164,10 +163,12 @@ else
     private List<ApplicationUser> users = new();
     private const string SystemUserNormalizedName = "SYSTEM";
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.HasClaim("IsAdmin", "True");
 
         if (!isAdmin)
@@ -195,6 +196,11 @@ else
         // Admin-Haekchen sind deaktiviert, aber trotzdem in der Auswahl repräsentiert.
         foreach (var admin in users.Where(u => u.IsAdmin))
             model.TvSenderAllowedUserIds.Add(admin.Id);
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAdmin = (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
     }
 
     private void OnTvSenderUserToggled(string userId, bool selected)

@@ -1270,8 +1270,9 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   angelegt.
 - Lifecycle-Artefakte vollständig erstellt und bis zum Abschluss gepflegt: Anforderung, Inventur,
   Plan, Planprüfung, Implementierung, Verifikation, Reviews, Lizenzprüfung und Testergebnisse.
-  Das Feature-Verzeichnis wird prozessgemäß im Abschlusscommit aus dem Arbeitsbaum entfernt; seine
-  Endfassung bleibt über den unmittelbar vorangehenden Änderungscommit dieses Branches nachvollziehbar.
+  Das Feature-Verzeichnis wurde prozessgemäß im Abschlusscommit `b9a58dc` aus dem Arbeitsbaum entfernt;
+  seine Endfassung bleibt über den unmittelbar vorangehenden Lifecycle-Commit `ed5136c` dieses Branches
+  nachvollziehbar.
 - Kein Produktivcode wurde geändert. Die einzige Codeänderung ist der neue bzw. stabilisierte E2E-Test
   `BackupRestoreConfirmation_ValidBackup_RestoresBackup` in `VideoWebPlayer.Tests/BackupUploadE2ETests.cs`.
   Er belegt Upload, konkrete Backupauswahl, initial deaktivierten Restore-Button, echte Checkbox-

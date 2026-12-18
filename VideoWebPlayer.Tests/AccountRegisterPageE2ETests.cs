@@ -111,7 +111,10 @@ public sealed class AccountRegisterPageE2ETests : IAsyncLifetime
         await _page.Locator("#Input_ConfirmPassword").FillAsync("Different-123!");
         await _page.GetByRole(AriaRole.Button, new() { Name = "Register", Exact = true }).ClickAsync();
 
-        var validation = _page.Locator("#val-msg-Input-ConfirmPassword-1");
+        var confirmPasswordGroup = _page.Locator(".form-floating", new() { Has = _page.Locator("#Input_ConfirmPassword") });
+        var validation = confirmPasswordGroup.GetByText(
+            "The password and confirmation password do not match.",
+            new() { Exact = true });
         await AssertVisibleWithinViewportAsync(validation);
         Assert.Contains("/Account/Register", _page.Url, StringComparison.OrdinalIgnoreCase);
 

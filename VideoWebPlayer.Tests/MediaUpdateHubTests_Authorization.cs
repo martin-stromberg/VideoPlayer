@@ -3,15 +3,7 @@ using System.Net.Http.Json;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
-using Microsoft.Extensions.DependencyInjection;
 using VideoWebPlayer.Client.Models;
-using VideoWebPlayer.Data;
 using VideoWebPlayer.Tests.Helpers;
 using VideoWebPlayer.Tests.Infrastructure.Testing;
 using Xunit;
@@ -29,29 +21,18 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
 
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    private readonly string _dbPath;
-    private readonly WebApplicationFactory<global::Program> _factory;
-    private readonly string _serverUrl;
+    private readonly KestrelHttpTestHost _host;
 
     public MediaUpdateHubTests_Authorization()
     {
-        _dbPath = PairingWebApplicationFactory.CreateTempDbPath("vwp-media-hub-negotiate");
-        _factory = PairingWebApplicationFactory.Create(_dbPath, builder =>
-        {
-            builder.UseUrls("http://127.0.0.1:0");
-            builder.UseSetting("AutoUpdate:HostedServicesEnabled", "false");
-        });
-        _factory.UseKestrel();
-        _factory.StartServer();
-        var server = _factory.Services.GetRequiredService<IServer>();
-        _serverUrl = server.Features.Get<IServerAddressesFeature>()!.Addresses.First().TrimEnd('/');
+        _host = KestrelHttpTestHost.Start("vwp-media-hub-negotiate", useStaticWebAssets: false);
     }
 
     [Fact]
     public async Task Negotiate_WithoutToken_Returns401()
     {
         var ct = TestContext.Current.CancellationToken;
-        using var client = CreateClient();
+        using var client = _host.CreateClient();
 
         using var response = await client.PostAsync("/hubs/mediaupdate/negotiate?negotiateVersion=1", null, ct);
 
@@ -62,7 +43,7 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
     public async Task Negotiate_WithInvalidToken_Returns401()
     {
         var ct = TestContext.Current.CancellationToken;
-        using var client = CreateClient();
+        using var client = _host.CreateClient();
 
         using var response = await client.PostAsync(
             "/hubs/mediaupdate/negotiate?negotiateVersion=1&access_token=invalid-token",
@@ -77,10 +58,10 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
     {
         var ct = TestContext.Current.CancellationToken;
         var email = $"hub-{Guid.NewGuid():N}@example.com";
-        await CreateConfirmedUserAsync(email);
-        using var client = CreateClient();
+        await _host.CreateConfirmedUserAsync(email, Password);
+        using var client = _host.CreateClient();
         client.DefaultRequestHeaders.Add("X-API-Key", PairingWebApplicationFactory.MauiApiToken);
-        var loginResponse = await client.PostAsJsonAsync(
+        using var loginResponse = await client.PostAsJsonAsync(
             "/api/auth/login",
             new AuthenticationRequest { Email = email, Password = Password },
             ct);
@@ -107,8 +88,8 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(TimeSpan.FromSeconds(10));
         var email = $"hub-ws-{Guid.NewGuid():N}@example.com";
-        await CreateConfirmedUserAsync(email);
-        using var client = CreateClient();
+        await _host.CreateConfirmedUserAsync(email, Password);
+        using var client = _host.CreateClient();
         var jwt = await LoginAsync(client, email, timeout.Token);
 
         using var negotiateResponse = await client.PostAsync(
@@ -120,7 +101,7 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
         var connectionToken = document.RootElement.GetProperty("connectionToken").GetString();
         Assert.False(string.IsNullOrWhiteSpace(connectionToken));
 
-        var hubUri = new Uri(new Uri(_serverUrl.Replace("http://", "ws://", StringComparison.Ordinal)),
+        var hubUri = new Uri(new Uri(_host.ServerUrl.Replace("http://", "ws://", StringComparison.Ordinal)),
             $"/hubs/mediaupdate?id={Uri.EscapeDataString(connectionToken!)}&access_token={Uri.EscapeDataString(jwt)}");
         using var socket = new ClientWebSocket();
         await socket.ConnectAsync(hubUri, timeout.Token);
@@ -136,14 +117,11 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
         Assert.Contains('\u001e', response);
     }
 
-    private HttpClient CreateClient()
-        => new() { BaseAddress = new Uri(_serverUrl) };
-
     private static async Task<string> LoginAsync(HttpClient client, string email, CancellationToken cancellationToken)
     {
         client.DefaultRequestHeaders.Remove("X-API-Key");
         client.DefaultRequestHeaders.Add("X-API-Key", PairingWebApplicationFactory.MauiApiToken);
-        var loginResponse = await client.PostAsJsonAsync(
+        using var loginResponse = await client.PostAsJsonAsync(
             "/api/auth/login",
             new AuthenticationRequest { Email = email, Password = Password },
             cancellationToken);
@@ -153,23 +131,8 @@ public sealed class MediaUpdateHubTests_Authorization : IDisposable
         return token!.token;
     }
 
-    private async Task CreateConfirmedUserAsync(string email)
-    {
-        using var scope = _factory.Services.CreateScope();
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var result = await userManager.CreateAsync(new ApplicationUser
-        {
-            UserName = email,
-            Email = email,
-            EmailConfirmed = true
-        }, Password);
-        Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(error => error.Description)));
-    }
-
     public void Dispose()
     {
-        _factory.Dispose();
-        SqliteConnection.ClearAllPools();
-        TempDirectoryCleanup.DeleteFileBestEffort(_dbPath);
+        _host.Dispose();
     }
 }

@@ -1188,6 +1188,11 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   bUnit-Test `AdminIndexAuthenticationStateTests`, der den sichtbaren Wechsel vom Admin-Dashboard zum
   Nicht-autorisiert-Hinweis nach dem kontrollierten Authentication-State-Wechsel beweist. Gezielte Läufe:
   neuer Test 1/1, Provider-Tests 3/3, Debug-Build und Formatprüfung grün.
+- Usability-Review: **Keine Befunde**. Code-Review (`review-code.1.md`) ohne produktiven
+  Antiforgery-Sicherheitsbefund, aber mit drei Testqualitätsbefunden; diese wurden geschlossen:
+  `HttpResponseMessage`-Disposal, gemeinsame HTTP-Testhelper und stabile fachliche Validierungstext-Assertion
+  im Registrierungs-E2E. Gezielte Läufe: HTTP-/Antiforgery-/Hub-Tests 19/19, Registrierungs-E2E 2/2,
+  Format und Debug-Build grün.
 
 **Offen**
 - Abschließende frische Plan-Review über den korrigierten Endstand durchführen.
@@ -1218,6 +1223,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   12/12, Extensions-/Produktivstarttests 12/12.
 - BL0013-Nachbesserung: `AdminIndexAuthenticationStateTests` 1/1 und
   `IdentityRevalidatingAuthenticationStateProviderTests` 3/3 grün.
+- Nach Code-Review-Nachbesserung: HTTP-/Antiforgery-/Hub-Tests 19/19 und Registrierungs-E2E 2/2 grün.
 
 **Achtung**
 - Der untracked Ordner `docs/features/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak-schritt-1-sdk-festlegen/`

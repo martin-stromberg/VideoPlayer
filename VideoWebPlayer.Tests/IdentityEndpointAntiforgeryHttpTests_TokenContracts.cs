@@ -1,13 +1,4 @@
 using System.Net;
-using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
-using Microsoft.Extensions.DependencyInjection;
-using VideoWebPlayer.Data;
 using VideoWebPlayer.Tests.Helpers;
 using VideoWebPlayer.Tests.Infrastructure.Testing;
 using Xunit;
@@ -25,34 +16,13 @@ public sealed class IdentityEndpointAntiforgeryHttpTests_TokenContracts : IDispo
     private const string Password = "TokenContract-123!";
     private const string AntiforgeryFieldName = "__RequestVerificationToken";
 
-    private readonly string _dbPath;
-    private readonly WebApplicationFactory<global::Program> _factory;
-    private readonly CookieContainer _cookies = new();
+    private readonly KestrelHttpTestHost _host;
     private readonly HttpClient _client;
 
     public IdentityEndpointAntiforgeryHttpTests_TokenContracts()
     {
-        _dbPath = PairingWebApplicationFactory.CreateTempDbPath("vwp-identity-token-contracts");
-        _factory = PairingWebApplicationFactory.Create(_dbPath, builder =>
-        {
-            builder.UseUrls("http://127.0.0.1:0");
-            builder.UseStaticWebAssets();
-            builder.UseSetting("AutoUpdate:HostedServicesEnabled", "false");
-        });
-        _factory.UseKestrel();
-        _factory.StartServer();
-
-        var server = _factory.Services.GetRequiredService<IServer>();
-        var serverUrl = server.Features.Get<IServerAddressesFeature>()!.Addresses.First().TrimEnd('/');
-        _client = new HttpClient(new HttpClientHandler
-        {
-            AllowAutoRedirect = false,
-            CookieContainer = _cookies,
-            UseCookies = true
-        })
-        {
-            BaseAddress = new Uri(serverUrl)
-        };
+        _host = KestrelHttpTestHost.Start("vwp-identity-token-contracts", useStaticWebAssets: true);
+        _client = _host.CreateRedirectFreeClient();
     }
 
     [Fact]
@@ -64,7 +34,7 @@ public sealed class IdentityEndpointAntiforgeryHttpTests_TokenContracts : IDispo
         using var homeResponse = await _client.GetAsync("/", ct);
         Assert.Equal(HttpStatusCode.OK, homeResponse.StatusCode);
         var homeHtml = await homeResponse.Content.ReadAsStringAsync(ct);
-        var fields = ExtractHiddenFieldsFromForm(homeHtml, "Account/Logout");
+        var fields = HtmlFormFields.ExtractHiddenFieldsFromForm(homeHtml, "Account/Logout");
         Assert.Contains(AntiforgeryFieldName, fields);
 
         using var logoutResponse = await _client.PostAsync("/Account/Logout", new FormUrlEncodedContent(fields), ct);
@@ -84,7 +54,7 @@ public sealed class IdentityEndpointAntiforgeryHttpTests_TokenContracts : IDispo
         using var pageResponse = await _client.GetAsync("/Account/Manage/PersonalData", ct);
         Assert.Equal(HttpStatusCode.OK, pageResponse.StatusCode);
         var html = await pageResponse.Content.ReadAsStringAsync(ct);
-        var fields = ExtractHiddenFieldsFromForm(html, "Account/Manage/DownloadPersonalData");
+        var fields = HtmlFormFields.ExtractHiddenFieldsFromForm(html, "Account/Manage/DownloadPersonalData");
         Assert.Contains(AntiforgeryFieldName, fields);
 
         using var response = await _client.PostAsync(
@@ -139,10 +109,10 @@ public sealed class IdentityEndpointAntiforgeryHttpTests_TokenContracts : IDispo
 
     private async Task LoginAsync(string email, CancellationToken cancellationToken)
     {
-        await CreateConfirmedUserAsync(email);
+        await _host.CreateConfirmedUserAsync(email, Password);
         using var loginPage = await _client.GetAsync("/Account/Login", cancellationToken);
         Assert.Equal(HttpStatusCode.OK, loginPage.StatusCode);
-        var fields = ExtractHiddenFields(await loginPage.Content.ReadAsStringAsync(cancellationToken));
+        var fields = HtmlFormFields.ExtractHiddenFields(await loginPage.Content.ReadAsStringAsync(cancellationToken));
         fields["email"] = email;
         fields["password"] = Password;
         fields["rememberMe"] = "false";
@@ -152,60 +122,9 @@ public sealed class IdentityEndpointAntiforgeryHttpTests_TokenContracts : IDispo
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
     }
 
-    private async Task CreateConfirmedUserAsync(string email)
-    {
-        using var scope = _factory.Services.CreateScope();
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var result = await userManager.CreateAsync(new ApplicationUser
-        {
-            UserName = email,
-            Email = email,
-            EmailConfirmed = true,
-            IsAdmin = false
-        }, Password);
-        Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(error => error.Description)));
-    }
-
-    private static Dictionary<string, string?> ExtractHiddenFieldsFromForm(string html, string formAction)
-    {
-        var formMatch = Regex.Match(
-            html,
-            $"<form\\b[^>]*action=[\"']{Regex.Escape(formAction)}[\"'][^>]*>(?<body>.*?)</form>",
-            RegexOptions.IgnoreCase | RegexOptions.Singleline | RegexOptions.CultureInvariant);
-        Assert.True(formMatch.Success, $"Formular '{formAction}' wurde nicht gefunden.");
-        return ExtractHiddenFields(formMatch.Groups["body"].Value);
-    }
-
-    private static Dictionary<string, string?> ExtractHiddenFields(string html)
-    {
-        var fields = new Dictionary<string, string?>(StringComparer.Ordinal);
-        foreach (Match inputMatch in Regex.Matches(html, "<input\\b[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-        {
-            var tag = inputMatch.Value;
-            if (!string.Equals(GetAttribute(tag, "type"), "hidden", StringComparison.OrdinalIgnoreCase))
-                continue;
-            var name = GetAttribute(tag, "name");
-            if (!string.IsNullOrEmpty(name))
-                fields[WebUtility.HtmlDecode(name)] = WebUtility.HtmlDecode(GetAttribute(tag, "value") ?? string.Empty);
-        }
-
-        return fields;
-    }
-
-    private static string? GetAttribute(string tag, string attributeName)
-    {
-        var match = Regex.Match(
-            tag,
-            $"\\b{Regex.Escape(attributeName)}\\s*=\\s*(?:\"(?<value>[^\"]*)\"|'(?<value>[^']*)'|(?<value>[^\\s>]+))",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        return match.Success ? match.Groups["value"].Value : null;
-    }
-
     public void Dispose()
     {
         _client.Dispose();
-        _factory.Dispose();
-        SqliteConnection.ClearAllPools();
-        TempDirectoryCleanup.DeleteFileBestEffort(_dbPath);
+        _host.Dispose();
     }
 }

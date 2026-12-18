@@ -1,10 +1,4 @@
 using System.Net;
-using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using VideoWebPlayer.Data;
@@ -19,37 +13,13 @@ public sealed class AntiforgerySsrHttpTests : IDisposable
 {
     private const string AntiforgeryFieldName = "__RequestVerificationToken";
 
-    private readonly string _dbPath;
-    private readonly WebApplicationFactory<global::Program> _factory;
-    private readonly CookieContainer _cookies = new();
+    private readonly KestrelHttpTestHost _host;
     private readonly HttpClient _client;
 
     public AntiforgerySsrHttpTests()
     {
-        _dbPath = PairingWebApplicationFactory.CreateTempDbPath("vwp-antiforgery-http");
-        _factory = PairingWebApplicationFactory.Create(_dbPath, builder =>
-        {
-            builder.UseUrls("http://127.0.0.1:0");
-            builder.UseStaticWebAssets();
-            builder.UseSetting("AutoUpdate:HostedServicesEnabled", "false");
-        });
-
-        _factory.UseKestrel();
-        _factory.StartServer();
-
-        var server = _factory.Services.GetRequiredService<IServer>();
-        var addressFeature = server.Features.Get<IServerAddressesFeature>();
-        var serverUrl = addressFeature!.Addresses.First().TrimEnd('/');
-        var handler = new HttpClientHandler
-        {
-            AllowAutoRedirect = false,
-            CookieContainer = _cookies,
-            UseCookies = true
-        };
-        _client = new HttpClient(handler)
-        {
-            BaseAddress = new Uri(serverUrl)
-        };
+        _host = KestrelHttpTestHost.Start("vwp-antiforgery-http", useStaticWebAssets: true);
+        _client = _host.CreateRedirectFreeClient();
     }
 
     [Fact]
@@ -118,7 +88,7 @@ public sealed class AntiforgerySsrHttpTests : IDisposable
         using var response = await _client.GetAsync("/Account/Register", cancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var html = await response.Content.ReadAsStringAsync(cancellationToken);
-        return ExtractHiddenFields(html);
+        return HtmlFormFields.ExtractHiddenFields(html);
     }
 
     private static void FillRegisterFields(IDictionary<string, string?> fields, string email)
@@ -128,38 +98,9 @@ public sealed class AntiforgerySsrHttpTests : IDisposable
         fields["Input.ConfirmPassword"] = "Antiforgery-123!";
     }
 
-    private static Dictionary<string, string?> ExtractHiddenFields(string html)
-    {
-        var fields = new Dictionary<string, string?>(StringComparer.Ordinal);
-        foreach (Match inputMatch in Regex.Matches(html, "<input\\b[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-        {
-            var tag = inputMatch.Value;
-            var type = GetAttribute(tag, "type");
-            if (!string.Equals(type, "hidden", StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            var name = GetAttribute(tag, "name");
-            if (string.IsNullOrEmpty(name))
-                continue;
-
-            fields[WebUtility.HtmlDecode(name)] = WebUtility.HtmlDecode(GetAttribute(tag, "value") ?? string.Empty);
-        }
-
-        return fields;
-    }
-
-    private static string? GetAttribute(string tag, string attributeName)
-    {
-        var match = Regex.Match(
-            tag,
-            $"\\b{Regex.Escape(attributeName)}\\s*=\\s*(?:\"(?<value>[^\"]*)\"|'(?<value>[^']*)'|(?<value>[^\\s>]+))",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        return match.Success ? match.Groups["value"].Value : null;
-    }
-
     private async Task<bool> UserExistsAsync(string email, CancellationToken cancellationToken)
     {
-        using var scope = _factory.Services.CreateScope();
+        using var scope = _host.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         return await db.Users.AnyAsync(user => user.Email == email, cancellationToken);
     }
@@ -167,8 +108,6 @@ public sealed class AntiforgerySsrHttpTests : IDisposable
     public void Dispose()
     {
         _client.Dispose();
-        _factory.Dispose();
-        SqliteConnection.ClearAllPools();
-        TempDirectoryCleanup.DeleteFileBestEffort(_dbPath);
+        _host.Dispose();
     }
 }

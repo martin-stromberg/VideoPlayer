@@ -1,15 +1,5 @@
 using System.Net;
-using System.Net.Http.Headers;
 using System.Text.Json;
-using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.Sqlite;
-using Microsoft.Extensions.DependencyInjection;
-using VideoWebPlayer.Data;
 using VideoWebPlayer.Tests.Helpers;
 using VideoWebPlayer.Tests.Infrastructure.Testing;
 using Xunit;
@@ -19,36 +9,20 @@ namespace VideoWebPlayer.Tests;
 [OsInterface]
 public sealed class AuthenticationAuthorizationHttpTests : IDisposable
 {
-    private readonly string _dbPath;
-    private readonly WebApplicationFactory<global::Program> _factory;
-    private readonly CookieContainer _cookies = new();
-    private HttpClient? _client;
-    private string _serverUrl = null!;
+    private readonly KestrelHttpTestHost _host;
+    private readonly HttpClient _client;
 
     public AuthenticationAuthorizationHttpTests()
     {
-        _dbPath = PairingWebApplicationFactory.CreateTempDbPath("vwp-auth-http");
-        _factory = PairingWebApplicationFactory.Create(_dbPath, builder =>
-        {
-            builder.UseUrls("http://127.0.0.1:0");
-            builder.UseStaticWebAssets();
-            builder.UseSetting("AutoUpdate:HostedServicesEnabled", "false");
-        });
-
-        _factory.UseKestrel();
-        _factory.StartServer();
-
-        var server = _factory.Services.GetRequiredService<IServer>();
-        var addressFeature = server.Features.Get<IServerAddressesFeature>();
-        _serverUrl = addressFeature!.Addresses.First().TrimEnd('/');
-        _client = CreateRedirectFreeClient();
+        _host = KestrelHttpTestHost.Start("vwp-auth-http", useStaticWebAssets: true);
+        _client = _host.CreateRedirectFreeClient();
     }
 
     [Fact]
     public async Task ItemsWithoutAuthorization_ReturnsProblemDetails401()
     {
         var ct = TestContext.Current.CancellationToken;
-        using var response = await _client!.GetAsync("/api/items", ct);
+        using var response = await _client.GetAsync("/api/items", ct);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         Assert.Equal("application/problem+json; charset=utf-8", response.Content.Headers.ContentType?.ToString());
@@ -70,7 +44,7 @@ public sealed class AuthenticationAuthorizationHttpTests : IDisposable
         var guid = Guid.NewGuid();
         var expectedReturnUrl = $"/admin/backups/api/upload/{guid}";
 
-        using var response = await _client!.GetAsync($"/admin/backups/api/upload/{guid}", ct);
+        using var response = await _client.GetAsync($"/admin/backups/api/upload/{guid}", ct);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         Assert.Equal(0, response.Content.Headers.ContentLength);
@@ -86,26 +60,14 @@ public sealed class AuthenticationAuthorizationHttpTests : IDisposable
         var email = $"non-admin-{Guid.NewGuid():N}@example.com";
         const string password = "NonAdmin-123!";
 
-        using (var scope = _factory.Services.CreateScope())
-        {
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-            var user = new ApplicationUser
-            {
-                UserName = email,
-                Email = email,
-                EmailConfirmed = true,
-                IsAdmin = false
-            };
-            var result = await userManager.CreateAsync(user, password);
-            Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(error => error.Description)));
-        }
+        await _host.CreateConfirmedUserAsync(email, password);
 
         var loginFields = await GetLoginFormFieldsAsync(ct);
         loginFields["email"] = email;
         loginFields["password"] = password;
         loginFields["rememberMe"] = "false";
         loginFields["returnUrl"] = "";
-        var loginResponse = await _client!.PostAsync(
+        using var loginResponse = await _client.PostAsync(
             "/Account/LoginProcess",
             new FormUrlEncodedContent(loginFields),
             ct);
@@ -131,60 +93,17 @@ public sealed class AuthenticationAuthorizationHttpTests : IDisposable
     public async Task FavoritesWithoutAuthorization_Returns401FromControllerRoute()
     {
         var ct = TestContext.Current.CancellationToken;
-        using var response = await _client!.GetAsync("/api/favorites", ct);
+        using var response = await _client.GetAsync("/api/favorites", ct);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     private async Task<Dictionary<string, string?>> GetLoginFormFieldsAsync(CancellationToken cancellationToken)
     {
-        using var response = await _client!.GetAsync("/Account/Login", cancellationToken);
+        using var response = await _client.GetAsync("/Account/Login", cancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var html = await response.Content.ReadAsStringAsync(cancellationToken);
-        return ExtractHiddenFields(html);
-    }
-
-    private static Dictionary<string, string?> ExtractHiddenFields(string html)
-    {
-        var fields = new Dictionary<string, string?>(StringComparer.Ordinal);
-        foreach (Match inputMatch in Regex.Matches(html, "<input\\b[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
-        {
-            var tag = inputMatch.Value;
-            var type = GetAttribute(tag, "type");
-            if (!string.Equals(type, "hidden", StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            var name = GetAttribute(tag, "name");
-            if (string.IsNullOrEmpty(name))
-                continue;
-
-            fields[WebUtility.HtmlDecode(name)] = WebUtility.HtmlDecode(GetAttribute(tag, "value") ?? string.Empty);
-        }
-
-        return fields;
-    }
-
-    private static string? GetAttribute(string tag, string attributeName)
-    {
-        var match = Regex.Match(
-            tag,
-            $"\\b{Regex.Escape(attributeName)}\\s*=\\s*(?:\"(?<value>[^\"]*)\"|'(?<value>[^']*)'|(?<value>[^\\s>]+))",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-        return match.Success ? match.Groups["value"].Value : null;
-    }
-
-    private HttpClient CreateRedirectFreeClient()
-    {
-        var handler = new HttpClientHandler
-        {
-            AllowAutoRedirect = false,
-            CookieContainer = _cookies,
-            UseCookies = true
-        };
-        return new HttpClient(handler)
-        {
-            BaseAddress = new Uri(_serverUrl)
-        };
+        return HtmlFormFields.ExtractHiddenFields(html);
     }
 
     private void AssertLoginOrAccessDeniedLocation(HttpResponseMessage response, string expectedPath, string expectedReturnUrl)
@@ -202,9 +121,7 @@ public sealed class AuthenticationAuthorizationHttpTests : IDisposable
 
     public void Dispose()
     {
-        _client?.Dispose();
-        _factory.Dispose();
-        SqliteConnection.ClearAllPools();
-        TempDirectoryCleanup.DeleteFileBestEffort(_dbPath);
+        _client.Dispose();
+        _host.Dispose();
     }
 }

@@ -1,0 +1,12 @@
+release-win-x64.zip
+ runtimeconfig tfm= net11.0
+ frameworks= []
+ includedFrameworks= [('Microsoft.NETCore.App', '11.0.1'), ('Microsoft.AspNetCore.App', '11.0.1')]
+ selfcontained runtime pack evidence coreclr present= True
+ host entries sample= ['coreclr.dll', 'hostfxr.dll', 'VideoWebPlayer.exe']
+release-linux-x64.zip
+ runtimeconfig tfm= net11.0
+ frameworks= []
+ includedFrameworks= [('Microsoft.NETCore.App', '11.0.1'), ('Microsoft.AspNetCore.App', '11.0.1')]
+ selfcontained runtime pack evidence coreclr present= True
+ host entries sample= ['libcoreclr.so', 'libhostfxr.so', 'VideoWebPlayer']

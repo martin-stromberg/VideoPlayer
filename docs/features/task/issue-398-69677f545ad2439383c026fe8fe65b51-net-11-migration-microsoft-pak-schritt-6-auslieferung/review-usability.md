@@ -2,13 +2,14 @@
 
 ## Ergebnis
 
-**Status:** Nicht anwendbar — keine UI-Änderung
+**Status:** Keine Befunde
 
 ## Begründung
 
-Dieser Schritt verifiziert Auslieferung, Update, Restore und Prüfketten. Er ändert keinen Produktivcode
-und damit keine sichtbare Oberfläche, keine Benutzerführung, keine Texte und keine Interaktion. Der
-einzige Code-Diff ist ein zusätzlicher automatisierter E2E-Test.
+Keine UI-Änderungen — Review nicht anwendbar. Dieser Schritt verifiziert Auslieferung, Update,
+Restore und Prüfketten. Er ändert keinen Produktivcode und damit keine sichtbare Oberfläche, keine
+Benutzerführung, keine Texte und keine Interaktion. Der einzige Code-Diff ist ein zusätzlicher
+automatisierter E2E-Test.
 
 Im Rahmen der Verifikation wurde die bestehende Backup-/Restore-Oberfläche real bedient und per
 Screenshot abgenommen. Dabei zeigte sich keine migrationsbedingte UI-Abweichung:

@@ -1,0 +1,12 @@
+counts_after_restore
+AspNetUsers=2
+MediaCollections=7
+MediaItems=40
+MovieMediaItems=3
+TVShowEpisodeMediaItems=6
+Pictures=20
+MediaSources=1
+Movies=3
+TVShows=2
+Genres=8
+restore_harness=RESTORE_UI_OK

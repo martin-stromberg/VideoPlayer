@@ -35,7 +35,9 @@ Quellen der Artefakterzeugung.
   ZIP.
 - Der Test prüft explizit die Sicherheitsbedingung, dass „Restore starten“ vor Bestätigung deaktiviert
   ist.
-- Der Test wartet mit Playwright-Assertions statt mit festen Sleeps.
+- Der Test wartet nach dem Upload-Redirect erneut mit dem vorhandenen Interaktivitäts-Helfer und
+  verwendet danach Playwright-Assertions für Zustand und Ergebnis. Dadurch ist die frühere
+  Zeitabhängigkeit des ersten Vollsuite-Laufs adressiert, ohne eine neue Wartelogik einzuführen.
 - Es werden keine bestehenden Tests abgeschwächt, keine Kategorien entfernt und keine Produktivpfade
   umgangen.
 

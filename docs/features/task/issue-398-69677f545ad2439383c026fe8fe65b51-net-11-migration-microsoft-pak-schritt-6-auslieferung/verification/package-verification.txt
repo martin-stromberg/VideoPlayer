@@ -1,0 +1,9 @@
+update.json version=1.20.0-net11.1
+release-win-x64.zip: size=96147173 expected=96147173 sha256=9e7998fd4ced3a765f46cea9a302ce809c9eece56c1d63838ec2ddbf6e6020df expected=9e7998fd4ced3a765f46cea9a302ce809c9eece56c1d63838ec2ddbf6e6020df match=True
+  release-metadata={"commitSha": "1a2a68b0ea3391e95e7b35de234c5783c48539b4", "publishedAt": "2026-12-18T06:47:04Z", "repository": "martin-stromberg/VideoPlayer", "runtimeIdentifier": "win-x64", "version": "1.20.0-net11.1"}
+  native entries: e_sqlite3.dll, libSkiaSharp.dll, libSkiaSharp.pdb, Microsoft.Data.Sqlite.dll, Microsoft.EntityFrameworkCore.Sqlite.dll, SkiaSharp.dll, SQLitePCLRaw.batteries_v2.dll, SQLitePCLRaw.core.dll, SQLitePCLRaw.provider.e_sqlite3.dll
+  zip test: OK; entries=503
+release-linux-x64.zip: size=69386488 expected=69386488 sha256=7e4463fcd205ad785e92c1297034b70f7e3249cf1d7c952eec9c3351d842bac2 expected=7e4463fcd205ad785e92c1297034b70f7e3249cf1d7c952eec9c3351d842bac2 match=True
+  release-metadata={"commitSha": "1a2a68b0ea3391e95e7b35de234c5783c48539b4", "publishedAt": "2026-12-18T06:47:04Z", "repository": "martin-stromberg/VideoPlayer", "runtimeIdentifier": "linux-x64", "version": "1.20.0-net11.1"}
+  native entries: libe_sqlite3.a, libe_sqlite3.so, libSkiaSharp.so, Microsoft.Data.Sqlite.dll, Microsoft.EntityFrameworkCore.Sqlite.dll, SkiaSharp.dll, SQLitePCLRaw.batteries_v2.dll, SQLitePCLRaw.core.dll, SQLitePCLRaw.provider.e_sqlite3.dll
+  zip test: OK; entries=501

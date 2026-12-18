@@ -10,6 +10,8 @@ Testinfrastruktur, lädt ein mit dem echten Backup-Service erzeugtes gültiges `
 Admin-Seite hoch, wählt dessen Restore aus und prüft anschließend den Bestätigungsfluss:
 
 - Der Restore-Button ist zunächst deaktiviert.
+- Nach dem Upload wird erneut auf die interaktive Seite gewartet; dadurch kann der Restore-Klick nicht
+  vor der Blazor-Verdrahtung verloren gehen.
 - Die Checkbox selbst wird direkt angeklickt; danach wird der Button aktiviert.
 - Nach dem Start endet der Hintergrund-Restore mit der sichtbaren Erfolgsmeldung
   „Wiederherstellung: abgeschlossen“ und einem erfolgreichen Historieneintrag.
@@ -38,6 +40,11 @@ beobachten“ mit genau den drei nachgelagerten Punkten:
 
 Zusätzlich wird die externe NuGet-Einschränkung bei
 `dotnet list package --outdated --include-transitive` unter SDK `11.0.101` dokumentiert.
+
+`docs/GUIDE_Installation.md`, `docs/INSTALL_Server.md`, `docs/help/` und `README.md` wurden auf
+.NET-11-Aktualität geprüft. README und Installationsleitfaden nennen bereits SDK `11.0.101`/`net11.0`;
+die Server-Installations- und Hilfeseiten enthalten keine veraltete SDK-/TFM-Angabe und benötigten daher
+keine Änderung.
 
 ## Verifikationsausführung ohne Produktivcodeänderung
 
@@ -85,11 +92,19 @@ weiteren Codeänderungen:
 ## Abweichungen vom Plan
 
 - Der anfänglich geplante Testname blieb erhalten, seine konkrete Lokator-Strategie wurde nach dem
-  ersten Harness-Befund präzisiert: direkter Klick auf `input[type=checkbox]` statt auf den
-  Checkbox-Text.
+  ersten Harness-Befund präzisiert: direkter Klick auf das Checkbox-Control im Restore-Abschnitt statt
+  auf den Checkbox-Text. Der erste vollständige Debug-Lauf zeigte außerdem eine Testzeitabhängigkeit:
+  Nach dem Upload-Redirect war Blazor noch nicht wieder interaktiv, sodass der Restore-Klick verloren
+  gehen konnte. Der Test wurde um ein erneutes `WaitForInteractivePageAsync()` ergänzt; der gezielte
+  Wiederholungslauf ist grün. Das war ein Fehler im neuen Test, nicht im Produktivverhalten.
 - Der erste Release-Build der Solution scheiterte einmalig an einer Dateisperre, weil parallel noch
-  OS-Interface-Testhosts liefen. Das ist kein Produktiv- oder Quellproblem; der Lauf wird nach Ende der
-  Test-Lane sauber wiederholt und nur der Wiederholungslauf gilt als Nachweis.
+  OS-Interface-Testhosts liefen. Das ist kein Produktiv- oder Quellproblem. Der serielle Endstandsbuild
+  war anschließend erfolgreich (`artifacts/schritt6/build-final-endstand/build-release.log`, `EXIT=0`);
+  nur dieser Wiederholungslauf gilt als Nachweis.
+- Der erste vollständige Debug-Wiederholungslauf nach der Testkorrektur wurde versehentlich parallel zu
+  anderen Test-/Diagnoseaktivitäten gefahren und blieb ohne TRX über 30 Minuten aktiv. Er wurde kontrolliert
+  abgebrochen und nicht als Nachweis gewertet. Der anschließend allein ausgeführte, unveränderte
+  ungefilterte Debug-Gesamtlauf war erfolgreich; Details stehen in `test-results.md`.
 - Die Reparaturpfad-Ausführung nutzte einen separaten lokalen Worktree statt den Hauptarbeitsbaum,
   damit der Schritt-Branch nicht gefährdet wird. Das entspricht dem Workflow fachlich (Tag-Checkout,
   Tooling aus dem Trigger-Commit), ist aber lokaler Pfad statt GitHub-Runner-Verzeichnis.

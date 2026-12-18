@@ -1320,7 +1320,7 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
 
 **Offen**
 - Nichts im Schritt selbst. Unabhängige projektseitige Abnahme, Abnahme-Commit `d539dcc` und Merge
-  `8532165` sind abgeschlossen; die Branch-Löschung erfolgt nach Nutzerfreigabe.
+  `8532165` sind abgeschlossen; der integrierte Schritt-Branch wurde nach Nutzerfreigabe gelöscht.
 - Außerhalb des Schritts bleiben die drei ausdrücklich nachgelagerten Beobachtungspunkte nach dem ersten
   RC-Pre-Release: realer Linux-Paketstart, erstes echtes GitHub-Auto-Update und Auswertung der Remote-CI
   nach dem `staging`-PR. Sie sind in den Release Notes verankert und kein Abnahmekriterium dieses Projekts.
@@ -1374,3 +1374,27 @@ NU1510-Warnungen an; nach der Entfernung läuft `dotnet restore VideoPlayer.sln`
   und Screenshots; die zentralen Nachweise wurden zusätzlich in den Lifecycle-Commit übernommen.
 - `artifacts/e2e-schritt5/AccountRegister/` und `artifacts/ci-local/` sind fremde/bestehende Bestände und
   wurden nicht entfernt.
+
+
+## Projektabschluss
+
+- **Stand vom:** 2026-12-18 10:02, alle sechs Entwicklungsschritte sind **Fertig**, unabhängig abgenommen
+  und in den Projekt-Basisbranch integriert. Es existiert keine `blocked.md`.
+- **Integration:** Merge-Commits `4c46f38` (Schritt 1), `d9edfde` (Schritt 2), `987a03a` (Schritt 3),
+  `34e5787` (Schritt 4), `d69be1a` (Schritt 5) und `8532165` (Schritt 6). Die lokalen Schritt-Branches
+  wurden nach den jeweiligen Nutzerfreigaben gelöscht; es bleibt nur der Projekt-Basisbranch.
+- **Abnahmen:** `acceptance-schritt-1.md`/`acceptance-schritt-1.1.md` sowie `acceptance-schritt-2.md` bis
+  `acceptance-schritt-6.md` liegen vor und melden jeweils keine offenen fachlichen Abweichungen im Endstand.
+  Die nachträglich korrigierten Dokumentationsfehler zu Schritt 5 sind in `acceptance-schritt-5.md`
+  transparent dokumentiert.
+- **Endnachweise des letzten Schritts:** volle ungefilterte Debug-/Release-Testsuiten jeweils 3069 bestanden,
+  2 übersprungen, 0 fehlgeschlagen (3071 gesamt); reguläre Release-Lane 2613/2613; OS-Interface-Lane
+  456 bestanden, 2 übersprungen, 0 fehlgeschlagen; Coverage 94,5 %. Paket-, Update-, Restore-,
+  Reparaturpfad-, Sicherheits-, Lizenz- und Paketprüfungsnachweise siehe Schritt 6 und
+  `acceptance-schritt-6.md`.
+- **Nach dem Projekt zu beobachten:** Die drei ausdrücklich nachgelagerten RC-/Remote-Nachweise bleiben
+  bestehen: realer Linux-Paketstart aus dem RC-Pre-Release, erstes echtes GitHub-Auto-Update auf das
+  RC-Pre-Release und Auswertung der Remote-CI-Läufe nach dem `staging`-PR. Sie sind in
+  `docs/RELEASE_NOTES.md` verankert und waren keine Abnahmekriterien dieses Projekt-Durchlaufs.
+- **Aufräumen:** Dieser Projektordner wird erst nach dem Sicherungscommit des vollständigen Abschlussstands
+  prozessgemäß mit `git rm -r` entfernt. Die Inhalte bleiben dadurch in der Git-Historie nachvollziehbar.

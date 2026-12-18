@@ -15,5 +15,5 @@ Branch: `task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-micros
 | [x] | 5c | Planungscommit | – |
 | [x] | 6 | Entwicklungsschritte-Tracking anlegen | `steps.md` |
 | [x] | 7 | Entwicklungsschritte abarbeiten (Schleife über `/lifecycle`) | Codeänderungen je Schritt |
-| [ ] | – | Projekt-Verzeichnis aufräumen | – |
-| [ ] | 8 | Abschlusscommit | – |
+| [x] | – | Projekt-Verzeichnis aufräumen | – |
+| [x] | 8 | Abschlusscommit | – |

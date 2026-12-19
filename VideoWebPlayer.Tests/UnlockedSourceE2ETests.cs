@@ -147,10 +147,7 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
         await Expect(_page.Locator(".media-title-text").First).ToHaveTextAsync("Test TV Show");
 
         // Keine unerwarteten Fehler (Seitenfehler oder 4xx/5xx) während des Aufrufs.
-        var severeErrors = _consoleMessages
-            .Where(m => m.StartsWith("[page-error]") ||
-                        (m.StartsWith("[response]") && (m.Contains(" 4") || m.Contains(" 5"))))
-            .ToList();
+        var severeErrors = BrowserErrorFilter.SevereErrors(_consoleMessages);
         Assert.Empty(severeErrors);
     }
 

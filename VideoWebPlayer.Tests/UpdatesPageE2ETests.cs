@@ -506,10 +506,7 @@ public sealed class UpdatesPageE2ETests : IAsyncLifetime
     }
 
     private IReadOnlyList<string> SevereErrors()
-        => _consoleMessages
-            .Where(m => m.StartsWith("[page-error]") ||
-                        (m.StartsWith("[response]") && (m.Contains(" 4") || m.Contains(" 5"))))
-            .ToList();
+        => BrowserErrorFilter.SevereErrors(_consoleMessages);
 
     private sealed class FakeUpdateBackend : IUpdateSettingsService, IAutoUpdateOrchestrator, IAutoUpdateCommandHandler
     {

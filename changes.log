@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-19 — Wöchentliche NuGet-Paketprüfung (Issue #410)
+
+- Wöchentlicher NuGet-Prüfzyklus auf dem inzwischen auf .NET 11 migrierten `staging`-Stand: Die ursprünglich auf dem .NET-10-Prüfstand geplanten Microsoft-/Serilog-Sicherheits- und Zugpaket-Updates sind dort bereits durch die .NET-11-Migration enthalten (Microsoft-Zugpaket 11.0.1, Serilog 11.0.1, `Serilog.Sinks.Console` 6.1.2 sowie die transitive Absicherung von `Microsoft.Bcl.Cryptography` und `Microsoft.Extensions.Validation`). Sie werden durch diesen Zyklus bewusst nicht zurückgeworfen.
+- Verbleibende niedrig- bis mittelriskante Pflegeupdates mit ausreichender Release-Reife: `System.IdentityModel.Tokens.Jwt` und `Microsoft.IdentityModel.Protocols.OpenIdConnect` versionsgleich von 8.23.0 auf 8.25.0, `SkiaSharp` samt `SkiaSharp.NativeAssets.Linux.NoDependencies` 4.159.0 sowie testseitig `Microsoft.NET.Test.Sdk` 18.13.0 und `Microsoft.Playwright` 1.65.2.
+- Die ursprünglich auf dem alten Prüfstand ergänzte enge Testfilter-Ausnahme für die Debug-Hot-Reload-Probe entfällt wieder: Die .NET-11-Migration unterbindet die SDK-Browser-Tools-Assets bereits an der Ursache, sodass die Browser-Fehlerbewertung unverändert streng bleibt.
+- Es gibt keine UI-, Verhaltens-, Konfigurations- oder Datenmodelländerung. `SharpCompress` 1.0.0, `Serilog.Sinks.File` 8.x, das SQLitePCLRaw-Pre-release und `msTools.Backup` bleiben begründet zurückgestellt; `QRCoder` 1.10.0 wird ebenfalls zurückgestellt, weil der Paketstand zum Prüfzeitpunkt jünger als sieben Tage ist; die `Microsoft.Playwright`-1.66-Linie bleibt wegen dokumentierter Breaking Changes und des ebenfalls noch nicht gereiften Patches 1.66.1 zurückgestellt.
+
 ## 2026-12-18 — Auslieferung und Auto-Update unter .NET 11 verifiziert (Issue #398, Schritt 6)
 
 - Reine Verifikation ohne Produktivcodeänderung: Die Windows- und Linux-Pakete `1.20.0-net11.1` wurden mit den Befehlen des Release-Workflows erzeugt und als self-contained `net11.0`-Pakete mit Laufzeit `11.0.1`, nativer SQLite-/SkiaSharp-Ausstattung, korrekten Metadaten und gültigem `update.json` nachgewiesen; `msTools.Updater 1.0.0-rc.1` verarbeitet das Manifest.

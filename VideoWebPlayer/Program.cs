@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Serilog;
 using System.Security.Cryptography;
 using VideoWebPlayer.Client;
 using VideoWebPlayer.Components;
@@ -23,10 +22,7 @@ builder.AddLocalJsonConfiguration();
 Directory.CreateDirectory(Path.Combine(builder.Environment.ContentRootPath, "Logs"));
 
 // Configure logging from appsettings.json (including per-day file rolling + retention).
-builder.Host.UseSerilog((ctx, services, cfg) =>
-    cfg.ReadFrom.Configuration(ctx.Configuration)
-       .ReadFrom.Services(services)
-       .Enrich.FromLogContext());
+builder.Host.UseVideoWebPlayerSerilog();
 
 builder.AddVideoWebPlayerServices();
 builder.AddVideoWebPlayerAutoUpdate();

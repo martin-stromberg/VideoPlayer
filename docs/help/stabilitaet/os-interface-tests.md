@@ -236,32 +236,6 @@ Bleibt der Fehler bestehen oder meldet der Analyzer Schwellwert-Überschreitung,
 gilt die Quarantäne-Regel oben. Fehler in der regulären Lane werden niemals
 wiederholt — sie gelten immer als Regression.
 
-## Browser-Fehlerbewertung und Hot-Reload-Probe
-
-Mehrere Playwright-E2E-Klassen sammeln Browser-Seitenfehler (`[page-error]`) und
-HTTP-Antworten (`[response]`) und werten sie zentral über
-`BrowserErrorFilter.SevereErrors` aus. Grundsätzlich ist jeder Seitenfehler und
-jede Antwort mit Status 400–599 ein schwerer Testfehler.
-
-Es gibt genau eine bewusst eng gefasste Infrastruktur-Ausnahme: eine Antwort
-`404` auf eine absolute HTTP-/HTTPS-URL mit exakt dem Pfad
-`/_framework/dotnet-browser-tools/hot-reload-settings.json`, ohne Query und ohne
-Fragment. Das SDK-erzeugte Blazor-Hot-Reload-Initialisierungsmodul fragt diese
-Datei in Debug-Builds als Kontrollabfrage ab; eine nicht erfolgreiche Antwort ist
-dort der normale „Hot Reload nicht aktiv"-Pfad. Die zugehörigen Static-Web-Assets
-existieren in Release-Builds nicht. Der 404 ist in diesem exakten Fall daher
-keine Produktivfehlfunktion und auch kein lastabhängiger Flake, sondern erwartbares
-Debug-Infrastruktur-Verhalten.
-
-Die Ausnahme darf nicht verbreitert werden. Andere `_framework`-Assets, andere
-Browser-Tools-Pfade, produktive API-404, dieselbe URL mit Query sowie jeder 5xx
-auf dem Hot-Reload-Pfad bleiben schwere Fehler; `BrowserErrorFilterTests` sichert
-diese Grenzen ab. Ändert das SDK künftig die Form der Abfrage, ist der dann
-wieder sichtbare Fehlschlag zu diagnostizieren — nicht ohne Beleg durch einen
-breiteren Filter zu verdecken. Weil es sich um eine deterministische
-Infrastruktur-Abfrage handelt, ist weder ein `[Flaky]`-Tag noch der
-Flaky-Einmal-Retry die passende Behandlung.
-
 ## Cleanup-Konvention (`TempDirectoryCleanup`)
 
 Fixture-Dispose darf einen Assertion-Fehler nie überdecken. Für Temp-Verzeichnisse
@@ -287,12 +261,31 @@ Prozess, statt ihn verwaist weiterlaufen zu lassen.
 ## Bekannte Fehlerbilder
 
 - `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`
-  (`[Flaky]`): last-/zeitabhängiger Off-Air-Übergang — je nach Timing als Timeout
-  beim Warten auf `#live-tv-video`, fehlgeschlagene `#live-tv-now-title`-Assertion
-  oder nicht wirklich ausgeliefertes Off-Air-Bild (`naturalWidth == 0`). Ein
-  bestandener gezielter Einzelrerun bestätigt den Flake-Charakter; der ursprüngliche
-  Rohfehlschlag bleibt trotzdem im Lauf-Protokoll sichtbar.
-- Browser-E2E-Timeouts unter CI-Last (Playwright-Locator > 30 s).
+  bleibt vorerst `[Flaky]`, bis das Re-Entry-Kriterium erreicht ist. Die früheren
+  Fehlschläge waren keine reinen Timing-Fehler: Die Tests schreiben ihre Sendeplätze
+  regellos direkt in die Datenbank; der erste Hintergrundlauf des
+  `ProgramScheduleWorker` nach 15 Sekunden konnte diese Slots unter Last noch während
+  des Tests als verdrängt markieren. Solche Slots sind für die Reconciliation zwar
+  `RuleMissing`-invalid, aber ein laufender Slot wird produktiv nur dann verschont,
+  wenn sein Inhalt zum Slot-Start altersmäßig erlaubt ist. Weil das Testmaterial
+  unbewertet ist und unbewertetes Material standardmäßig dem Jugendschutz-Nachtfenster
+  unterliegt, griff dieser Schutz tagsüber nicht. Die On-Air-Tests setzen den Modus für
+  unbewertetes Material deshalb ausdrücklich auf `Unrestricted`, weil sie nicht die
+  Sendeplan-Generierung oder das Jugendschutzfenster, sondern nur den On-Air-Schalter
+  prüfen. Der Worker läuft im Testhost weiter. Ein erneuter Fehlschlag ist damit nicht
+  automatisch der alte bekannte Flake, sondern gesondert zu untersuchen.
+- Browser-E2E-Timeouts unter CI-Last (Playwright-Locator > 30 s). Vier bisherige
+  Muster sind inzwischen als Test-Synchronisationsfehler behoben: nach einem Reload
+  verlor die Playlist-Auswahl ihren ersten Klick im Circuit-Handover; erste
+  Detailseiten-Klicks oder Tastaturbefehle (etwa das Öffnen des Cover-Panels) konnten
+  im selben Übergang verloren gehen; der Backup-Upload-Test gab den blockierten Chunk
+  frei, bevor die erweiterte Navigation den Upload-Container wirklich entfernt hatte;
+  und der On-Air-Test prüfte `naturalWidth` des Off-Air-Bildes, bevor die Bildantwort
+  decodiert war. Die Tests warten jetzt auf den beobachtbaren Endzustand statt auf
+  Zeitpunkte. Nach diesen Korrekturen lief die vollständig parallele OsInterface-Lane
+  am 2026-12-16 einmal vollständig grün (431 bestanden, 2 übersprungen, 0 Fehler,
+  433 gesamt). Das ist ein Stabilitätsnachweis, aber noch kein Re-Entry-Nachweis im
+  Sinne der zehn aufeinanderfolgenden stabilen Ausführungen.
 - Langsam startende Kindprozesse (ffmpeg unter CI-Last) können Host-Pollfenster
   überziehen — Host-Deadlines sind bewusst größer als die Kind-Budgets, damit ein
   echter Kind-Timeout zuerst im Kind-Exit-Code sichtbar wird.

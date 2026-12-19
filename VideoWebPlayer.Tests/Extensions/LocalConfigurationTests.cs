@@ -122,6 +122,22 @@ public sealed class LocalConfigurationTests : IDisposable
         }
     }
 
+    [Fact]
+    public void LocalFile_Source_EnablesReloadWithoutIgnoredLoadFailureCallback()
+    {
+        var builder = CreateBuilder();
+        builder.AddLocalJsonConfiguration();
+
+        var source = builder.Configuration.Sources
+            .OfType<JsonConfigurationSource>()
+            .Single(candidate => Path.GetFileName(candidate.Path) == "appsettings.Local.json");
+
+        Assert.True(source.Optional);
+        Assert.True(source.ReloadOnChange);
+        Assert.Null(source.OnLoadException);
+        Assert.Same(builder.Environment.ContentRootFileProvider, source.FileProvider);
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(testRoot))

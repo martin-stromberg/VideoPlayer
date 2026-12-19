@@ -133,7 +133,10 @@ public sealed class MediaSourceSwitchE2ETests : IAsyncLifetime
         await Expect(_page.Locator(".media-title-text")).ToContainTextAsync(SecondTitle);
         await Expect(_page.Locator(".media-title-text")).Not.ToContainTextAsync(FirstTitle);
 
-        var severeErrors = BrowserErrorFilter.SevereErrors(_consoleMessages);
+        var severeErrors = _consoleMessages
+            .Where(m => m.StartsWith("[page-error]") ||
+                        (m.StartsWith("[response]") && (m.Contains(" 4") || m.Contains(" 5"))))
+            .ToList();
         Assert.Empty(severeErrors);
     }
 

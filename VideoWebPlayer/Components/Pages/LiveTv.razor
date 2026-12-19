@@ -6,7 +6,6 @@
 @using VideoWebPlayer.Components.Playlists
 @using VideoWebPlayer.Services
 @using VideoWebPlayer.ViewModels
-@inject AuthenticationStateProvider AuthStateProvider
 @inject VideoWebPlayerClient Client
 @inject IProgramGuideApiClient ProgramGuideClient
 @inject ProgramSettingsService ProgramSettings
@@ -255,9 +254,12 @@ else
 
     private string OffAirImageUrl => AssetVersions.Url("images/live-tv-off-air.png");
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
+        var auth = await AuthenticationStateTask;
         isAuthenticated = auth.User.Identity?.IsAuthenticated == true;
         if (!isAuthenticated)
         {
@@ -311,7 +313,7 @@ else
             streamErrorKind = null;
             unsupportedBrowser = false;
             _attachedSlotId = currentSlotId;
-            await JS.InvokeVoidAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
+            await JS.InvokeVoidIgnoringDisconnectAsync("liveTv.attach", _videoRef, streamUrl, HlsScriptUrl, _dotNetRef);
         }
         else
         {
@@ -519,6 +521,11 @@ else
     // ("width:59,38%"), das der Browser verwirft und den Balken voll wirken laesst.
     private static double ProgressPercent(double position, double duration)
         => Math.Clamp(position / duration * 100d, 0d, 100d);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAuthenticated = (await AuthenticationStateTask).User.Identity?.IsAuthenticated == true;
+    }
 
     public async ValueTask DisposeAsync()
     {

@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Components.Authorization;
 using VideoWebPlayer.Client;
 using ApiModels = VideoWebPlayer.Controllers.Models;
 using ClientModels = VideoWebPlayer.Client.Models;
@@ -8,13 +7,11 @@ namespace VideoWebPlayer.ViewModels;
 internal sealed class MediaSourceDetailsViewModel
 {
     private readonly VideoWebPlayerClient _client;
-    private readonly AuthenticationStateProvider _authStateProvider;
     private int _stateVersion;
 
-    public MediaSourceDetailsViewModel(VideoWebPlayerClient client, AuthenticationStateProvider authStateProvider)
+    public MediaSourceDetailsViewModel(VideoWebPlayerClient client)
     {
         _client = client;
-        _authStateProvider = authStateProvider;
     }
 
     public long? ActiveSourceId { get; private set; }
@@ -26,7 +23,12 @@ internal sealed class MediaSourceDetailsViewModel
     public int PageSize { get; } = 30;
 
     public bool IsLoading { get; private set; } = true;
-    public bool? IsAuthenticated { get; private set; }
+
+    // Von der Komponente über den kaskadierenden Auth-Status gesetzt (siehe
+    // MediaSourceDetails.razor OnParametersSetAsync) statt hier selbst beim
+    // AuthenticationStateProvider abgefragt, damit ein Statuswechsel im laufenden Circuit
+    // nicht erst beim naechsten InitializeAsync-Aufruf sichtbar wird.
+    public bool? IsAuthenticated { get; set; }
 
     public string SearchText { get; set; } = "";
     public long? SelectedGenreId { get; private set; }
@@ -43,13 +45,6 @@ internal sealed class MediaSourceDetailsViewModel
         IsLoading = true;
         try
         {
-            var authState = await _authStateProvider.GetAuthenticationStateAsync();
-            if (version != _stateVersion)
-                return;
-
-            var user = authState.User;
-            IsAuthenticated = user?.Identity?.IsAuthenticated == true;
-
             var mediaSource = await _client.RequestSourceAsync(sourceId);
             if (version != _stateVersion)
                 return;
@@ -136,4 +131,5 @@ internal sealed class MediaSourceDetailsViewModel
         Page = 0;
         Entries.Clear();
     }
+
 }

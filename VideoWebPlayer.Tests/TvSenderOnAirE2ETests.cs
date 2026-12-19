@@ -19,6 +19,15 @@ namespace VideoWebPlayer.Tests;
 [OsInterface]
 public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
 {
+    /// <summary>Enables the TV sender with unrated material unrestricted: these tests seed their exact
+    /// broadcast slots without a producing rule, so the schedule worker must not apply the orthogonal
+    /// youth-protection night window for unknown ratings when it revalidates them in the background.</summary>
+    private Task EnableTvSenderWithUnrestrictedUnratedMaterialAsync() => UpdateSetupAsync(s =>
+    {
+        s.TvSenderEnabled = true;
+        s.ProgramScheduleUnknownRatingMode = ProgramScheduleUnknownRatingMode.Unrestricted;
+    });
+
     /// <summary>Seeds a channel with a running broadcast slot (movie + media item) — the
     /// program guide reports a "now" entry, so <c>/live-tv</c> renders the player on air.</summary>
     /// <param name="movieTitle">Movie name to seed and air.</param>
@@ -59,7 +68,7 @@ public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
     public async Task Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage()
     {
         if (SkipBrowser) return;
-        await EnableTvSenderAsync();
+        await EnableTvSenderWithUnrestrictedUnratedMaterialAsync();
         await SeedRunningSlotAsync("Off-Air-Film");
         await OpenAdminPageAsAdminAsync();
 
@@ -89,9 +98,9 @@ public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
         await Page.GotoAsync($"{ServerUrl}/live-tv");
         await Expect(Page.Locator("#live-tv-off-air")).ToBeVisibleAsync(
             new LocatorAssertionsToBeVisibleOptions { Timeout = 30_000 });
-        var naturalWidth = await Page.EvaluateAsync<int>(
-            "() => document.querySelector('#live-tv-off-air')?.naturalWidth ?? 0");
-        Assert.True(naturalWidth > 0, "Das Off-Air-Bild wurde nicht wirklich ausgeliefert.");
+        await Page.WaitForFunctionAsync(
+            "() => (document.querySelector('#live-tv-off-air')?.naturalWidth ?? 0) > 0",
+            options: new PageWaitForFunctionOptions { Timeout = 30_000 });
         await Expect(Page.Locator("#live-tv-now-title")).ToContainTextAsync("Off-Air-Film");
         Assert.Equal(0, await Page.Locator("#live-tv-video").CountAsync());
     }
@@ -100,7 +109,7 @@ public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
     public async Task Admin_TogglesBackOnAir_StreamAndPlayerResume()
     {
         if (SkipBrowser) return;
-        await EnableTvSenderAsync();
+        await EnableTvSenderWithUnrestrictedUnratedMaterialAsync();
         await SeedRunningSlotAsync("On-Air-Film");
         await SetOnAirAsync(false);
         await OpenAdminPageAsAdminAsync();

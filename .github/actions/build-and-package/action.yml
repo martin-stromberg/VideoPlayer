@@ -1,6 +1,6 @@
 name: Build and package
 description: >
-  Provisions the .NET 10 SDK, publishes VideoWebPlayer (Release, self-contained) for both
+  Provisions the .NET 11 SDK, publishes VideoWebPlayer (Release, self-contained) for both
   win-x64 and linux-x64, packages each runtime as its own ZIP, and generates the update
   manifest (update.json, Rezepte-format: SHA-256/size/URL per asset). Used by both the
   "prerelease" job in staging-ci.yml ("Pre-Release") and the "release" job in release.yml,
@@ -20,10 +20,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Setup .NET 10
+    - name: Setup .NET 11 SDK
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: '10.0.x'
+        dotnet-version: 11.0.x
 
     - name: Publish (win-x64, self-contained)
       run: dotnet publish VideoWebPlayer/VideoWebPlayer.csproj -c Release -r win-x64 --self-contained true -o publish/win-x64 -p:Version=${{ inputs.release-version }} -p:NoWarn=NU1903

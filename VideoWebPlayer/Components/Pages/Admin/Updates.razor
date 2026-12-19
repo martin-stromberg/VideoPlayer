@@ -9,7 +9,6 @@
 @inject IAntiforgery Antiforgery
 @inject IHttpContextAccessor HttpContextAccessor
 @inject PersistentComponentState ApplicationState
-@inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @inject UpdateAdminService UpdateAdmin
 @inject IUpdateHostEnvironment UpdateHostEnvironment
@@ -291,10 +290,12 @@ else
 
     private bool IsActionBlocked => status is null || UpdateAdminService.IsBusy(status);
 
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
     protected override async Task OnInitializedAsync()
     {
-        var auth = await AuthStateProvider.GetAuthenticationStateAsync();
-        var user = auth.User;
+        var user = (await AuthenticationStateTask).User;
         isAdmin = user.Identity?.IsAuthenticated == true && user.HasClaim("IsAdmin", "True");
         if (!isAdmin)
             return;
@@ -514,6 +515,12 @@ else
 
     private static string Empty(string? value)
         => string.IsNullOrWhiteSpace(value) ? "-" : value;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        isAdmin = (await AuthenticationStateTask).User.Identity?.IsAuthenticated == true
+            && (await AuthenticationStateTask).User.HasClaim("IsAdmin", "True");
+    }
 
     /// <inheritdoc />
     public void Dispose()

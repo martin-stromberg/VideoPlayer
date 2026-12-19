@@ -205,8 +205,8 @@ Installationsskript (siehe oben; Sicherungen unter `Updates/backup/`).
 
 ## Release-Artefakte
 
-Damit der GitHub-Quelle ein Update erkennbar ist, erzeugt `.github/workflows/main-release.yml` zwei zusätzliche
-Artefakte:
+Damit der GitHub-Quelle ein Update erkennbar ist, erzeugt `.github/workflows/release.yml` über die Composite-Action
+`.github/actions/build-and-package` zwei zusätzliche Artefakte:
 
 - `release-metadata.json` – liegt in jedem Release-Archiv und beschreibt die installierte Version
   (`version`, `publishedAt`, `commitSha`, `repository`, `runtimeIdentifier`). Ohne diese Datei kann der Updater
@@ -217,7 +217,7 @@ Artefakte:
   Installation mit dem Fehlercode `InstallationVerificationInconclusive` quittiert statt als stiller
   Erfolg zu gelten; der persistierte Paket-Deskriptor wird dabei verworfen, damit kein erneuter
   Installationsversuch in Endlosschleife startet.
-- `update.json` – Release-Manifest-Asset, erzeugt von `.github/scripts/create-update-manifest.sh`, mit
+- `update.json` – Release-Manifest-Asset, erzeugt inline durch `.github/actions/build-and-package`, mit
   Plattform, Runtime-Identifier, Asset-URL, SHA256 und Größe der beiden Release-Archive.
 
 Der Updater unterstützt Windows (IIS in beiden Hosting-Modellen, Dienst oder ausführbare Datei) und

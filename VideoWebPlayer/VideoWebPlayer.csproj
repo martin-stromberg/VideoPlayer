@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>aspnet-VideoWebPlayer-d7482f8a-36bd-4416-9261-680904a1c426</UserSecretsId>
@@ -10,25 +10,43 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <Copyright>Copyright (c) Martin Stromberg</Copyright>
     <Authors>Martin Stromberg</Authors>
+    <!--
+      Schaltet die Hot-Reload-Browser-Tools-Assets des .NET-11-SDK im Debug-Build ab (Issue #398):
+      Ohne dotnet watch fordert die Seite sonst "hot-reload-settings.json" an und bekommt 404.
+      Design-Time-Ausnahme: dotnet watch 11.0.101 liest diese Eigenschaft aus seiner
+      Design-Time-Auswertung und bricht dort mit einem SDK-Fehler ab, wenn sie false ist.
+      Das SDK erzeugt in Design-Time-Builds ohnehin keine Browser-Tools-Assets, die Ausnahme
+      aendert daher keine Build-Ausgabe. Opt-in bei Bedarf ueber die gleichnamige
+      Umgebungsvariable oder bei dotnet watch ueber die lang geschriebene Option "property"
+      (nicht die Kurzform, die dort fuer "project" steht). Genauer Befehl siehe
+      docs/GUIDE_Installation.md.
+    -->
+    <EnableHotReloadInRuntimeConfigDevFile Condition="'$(EnableHotReloadInRuntimeConfigDevFile)' == '' and '$(Configuration)' == 'Debug' and '$(DesignTimeBuild)' != 'true'">false</EnableHotReloadInRuntimeConfigDevFile>
+    <!-- Haelt System.IdentityModel.Tokens.Jwt und Microsoft.IdentityModel.Protocols.OpenIdConnect unten an
+         derselben Version fest, statt sie als zwei unabhaengige Literale zu pflegen (siehe Begruendung bei
+         der PackageReference auf Microsoft.IdentityModel.Protocols.OpenIdConnect). Entfernen bzw. durch die
+         jeweils frisch aufgeloeste Version ersetzen, sobald Microsoft.AspNetCore.Authentication.JwtBearer
+         fuer Microsoft.IdentityModel.Protocols.OpenIdConnect dieselbe Version verlangt wie
+         System.IdentityModel.Tokens.Jwt bereits transitiv zieht (dann erledigt NuGet den Gleichlauf von
+         selbst und diese Eigenschaft sowie beide PackageReference-Festlegungen koennen entfallen). -->
+    <IdentityModelVersion>8.25.0</IdentityModelVersion>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="VideoWebPlayer.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.16" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
     <PackageReference Include="Makaretu.Dns.Multicast.New" Version="0.38.0" />
     <PackageReference Include="Nito.AsyncEx" Version="5.1.2" />
     <PackageReference Include="QRCoder" Version="1.10.0" />
@@ -37,11 +55,26 @@
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
     <PackageReference Include="SSH.NET" Version="2026.0.1" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
-    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
-    <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="11.0.1" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="$(IdentityModelVersion)" />
+    <!-- Transitive Festlegung: Microsoft.AspNetCore.Authentication.JwtBearer 11.0.1 verlangt fuer
+         Microsoft.IdentityModel.Protocols.OpenIdConnect nur >= 8.19.2 und zieht damit auch
+         Microsoft.IdentityModel.Protocols 8.19.2 nach, waehrend Tokens/JsonWebTokens/Logging/
+         System.IdentityModel.Tokens.Jwt bereits bei $(IdentityModelVersion) stehen. Microsoft.IdentityModel.Tokens.dll
+         und Microsoft.IdentityModel.Logging.dll $(IdentityModelVersion) gewaehren Protocols/Protocols.OpenIdConnect
+         InternalsVisibleTo; gemischte Versionen auf den JWT-Bearer-/OIDC-Pfaden koennen deshalb
+         MissingMethodException/TypeLoadException ausloesen. Diese Festlegung zieht Protocols auf dieselbe
+         Version wie System.IdentityModel.Tokens.Jwt oben (ueber die gemeinsame Eigenschaft
+         $(IdentityModelVersion)) mit nach, damit beide Pakete nie auseinanderlaufen koennen. -->
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="$(IdentityModelVersion)" />
+    <!-- Transitive Festlegung wegen GHSA-jhxf-6qff-p2jg: Die nuspec von Microsoft.IdentityModel.Tokens 8.25.0
+         verlangt nur >= 10.0.2, nicht 11.0.1. Betroffen von der Advisory sind 10.0.0-10.0.15 und zusaetzlich
+         = 11.0.0 - ohne diese Festlegung wuerde also die verwundbare 10.0.2 aufgeloest. Entfernen bzw.
+         anpassen, sobald die Elternabhaengigkeit selbst >= 11.0.1 verlangt. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <DbSet Include="MediaSource" />
@@ -58,7 +91,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="msTools.Backup" Version="1.1.0-RC.4" />
-    <PackageReference Include="msTools.Updater" Version="0.11.0-rc.6" />
+    <PackageReference Include="msTools.Updater" Version="1.0.0-rc.1" />
     <ProjectReference Include="..\VideoWebPlayer.Client\VideoWebPlayer.Client.csproj" />
   </ItemGroup>
 

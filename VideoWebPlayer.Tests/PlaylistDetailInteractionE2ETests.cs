@@ -37,6 +37,19 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await Page.WaitForTimeoutAsync(500);
     }
 
+    private Task OpenCoverPanelAsync()
+        => DriveUntilStateAsync(
+            async () =>
+            {
+                if (await Page.Locator("#playlist-cover-panel").CountAsync() > 0)
+                    return;
+                var button = Page.Locator("#playlist-detail-cover-button");
+                if (await button.CountAsync() > 0)
+                    await button.ClickAsync(new LocatorClickOptions { Timeout = 10_000 });
+            },
+            () => Page.Locator("#playlist-cover-panel").WaitForAsync(
+                new LocatorWaitForOptions { Timeout = 10_000 }));
+
     // ----- Titelauswahl (D8) ---------------------------------------------------------------------------------
 
     [Fact]
@@ -52,7 +65,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await Expect(tile).ToHaveAttributeAsync("aria-selected", "false");
         await Expect(Page.Locator("#playlist-detail-name")).ToHaveTextAsync("Titelauswahl");
 
-        await tile.ClickAsync();
+        await SelectEntryAsync("Movie", movieId);
 
         await Expect(Page.Locator("#playlist-detail-entry-title")).ToHaveTextAsync("Der lange Film");
         await Expect(Page.Locator("#playlist-detail-entry-type")).ToHaveTextAsync("Film");
@@ -83,9 +96,16 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await ReloadDetailAsync(playlistId);
         var tile = Page.Locator($".playlist-entry-row[data-media-id='{movieId}']");
 
-        await tile.FocusAsync();
-        await Page.Keyboard.PressAsync("Enter");
-        await Expect(tile).ToHaveAttributeAsync("aria-selected", "true");
+        var selectedTile = Page.Locator($".playlist-entry-row[data-media-id='{movieId}'][aria-selected='true']");
+        await DriveUntilStateAsync(
+            async () =>
+            {
+                if (await selectedTile.CountAsync() > 0)
+                    return;
+                await tile.FocusAsync();
+                await Page.Keyboard.PressAsync("Enter");
+            },
+            () => selectedTile.WaitForAsync(new LocatorWaitForOptions { Timeout = 10_000 }));
         await Expect(Page.Locator("#playlist-detail-entry-title")).ToHaveTextAsync("Tastaturfilm");
 
         await Page.Keyboard.PressAsync("Escape");
@@ -108,9 +128,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await ReloadDetailAsync(playlistId);
         var urlBefore = Page.Url;
 
-        await Page.ClickAsync($".playlist-entry-row[data-media-id='{movieId}']");
-
-        await Expect(Page.Locator("#playlist-detail-selected-entry")).ToBeVisibleAsync();
+        await SelectEntryAsync("Movie", movieId);
         Assert.Equal(urlBefore, Page.Url);
         Assert.DoesNotContain("entryId", Page.Url);
         // Sorted by release date (no manual order): the tile carries no button at all.
@@ -177,8 +195,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await Expect(Page.Locator(".playlist-entry-row")).ToHaveCountAsync(1);
         await Expect(Page.Locator(".media-search-input")).ToHaveCountAsync(0);
 
-        await Page.ClickAsync($".playlist-entry-row[data-media-id='{movieId}']");
-        await Expect(Page.Locator("#playlist-detail-selected-entry")).ToBeVisibleAsync();
+        await SelectEntryAsync("Movie", movieId);
 
         await Page.ClickAsync("#playlist-mode-add-button");
         await Expect(Page.Locator(".media-search-input")).ToBeVisibleAsync();
@@ -200,7 +217,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await Expect(Page.Locator("#playlist-detail-upload-cover-button")).ToHaveCountAsync(0);
         await Expect(Page.Locator("#playlist-detail-regenerate-cover-button")).ToHaveCountAsync(0);
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Expect(Page.Locator("#playlist-cover-panel")).ToBeVisibleAsync();
         await Page.SetInputFilesAsync("#playlist-cover-upload-input", new FilePayload { Name = "bild.png", MimeType = "image/png", Buffer = TestImages.Png(1200, 400) });
 
@@ -227,7 +244,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         await OpenNewPlaylistAsync("Bild Erzeugen");
         await SeedMovieWithPosterIntoPlaylistAsync("Bild Erzeugen", "Film mit Poster");
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Page.ClickAsync("#playlist-cover-generate-button");
 
         await Expect(Page.Locator("#playlist-cover-preview")).ToBeVisibleAsync();
@@ -242,7 +259,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         Assert.Null((await GetPlaylistCoverStateAsync("Bild Erzeugen")).CoverPictureId);
 
         // Applying stores the generated image (not flagged as uploaded).
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Page.ClickAsync("#playlist-cover-generate-button");
         await Expect(Page.Locator("#playlist-cover-preview")).ToBeVisibleAsync();
         await Page.ClickAsync("#playlist-cover-apply-button");
@@ -262,7 +279,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
 
         await OpenNewPlaylistAsync("Bild Leer");
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Page.ClickAsync("#playlist-cover-generate-button");
 
         await Expect(Page.Locator("#playlist-cover-error")).ToContainTextAsync("Keine Bilder verfügbar");
@@ -281,7 +298,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         var playlistId = await SetPlaylistCoverAsync("Bild Ersetzen", TestImages.Png(900, 300), isUserUploaded: true);
         await ReloadDetailAsync(playlistId);
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Expect(Page.Locator("#playlist-cover-current")).ToBeVisibleAsync();
         await Page.ClickAsync("#playlist-cover-generate-button");
 
@@ -305,7 +322,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         var playlistId = await SetPlaylistCoverAsync("Bild Entfernen", TestImages.Png(900, 300), isUserUploaded: true);
         await ReloadDetailAsync(playlistId);
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Page.ClickAsync("#playlist-cover-remove-button");
         await Expect(Page.Locator("#confirm-remove-cover-button")).ToBeVisibleAsync();
         Assert.NotNull((await GetPlaylistCoverStateAsync("Bild Entfernen")).CoverPictureId);
@@ -323,7 +340,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         // A merely generated image is removed without a question.
         await SetPlaylistCoverAsync("Bild Entfernen", TestImages.Png(900, 300), isUserUploaded: false);
         await ReloadDetailAsync(playlistId);
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         await Page.ClickAsync("#playlist-cover-remove-button");
         await Expect(Page.Locator("#playlist-cover-panel")).ToHaveCountAsync(0);
         Assert.Null((await GetPlaylistCoverStateAsync("Bild Entfernen")).CoverPictureId);
@@ -337,7 +354,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
 
         await OpenNewPlaylistAsync("Bild Ungültig");
 
-        await Page.ClickAsync("#playlist-detail-cover-button");
+        await OpenCoverPanelAsync();
         // Claims to be a PNG but is not an image: the client-side check passes, the server validation rejects it.
         await Page.SetInputFilesAsync("#playlist-cover-upload-input", new FilePayload { Name = "kaputt.png", MimeType = "image/png", Buffer = System.Text.Encoding.UTF8.GetBytes("das ist kein bild") });
         await Expect(Page.Locator("#playlist-cover-apply-button")).ToBeEnabledAsync();
@@ -421,7 +438,7 @@ public sealed class PlaylistDetailInteractionE2ETests : PlaylistsE2ETestBase
         }
 
         // Selecting works and offers playing, but no removal.
-        await Page.ClickAsync($".playlist-entry-row[data-media-id='{movieId}']");
+        await SelectEntryAsync("Movie", movieId);
         await Expect(Page.Locator("#playlist-detail-entry-title")).ToHaveTextAsync("Öffentlicher Film");
         await Expect(Page.Locator("#playlist-detail-remove-entry-button")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".metadata-action-bar")).ToHaveCountAsync(0);

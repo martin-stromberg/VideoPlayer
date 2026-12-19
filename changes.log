@@ -1,11 +1,32 @@
 # Änderungsprotokoll
 
-## 2026-12-19 — Wöchentliche NuGet-Paketprüfung und Browser-Testfilter (Issue #410)
+## 2026-12-19 — Wöchentliche NuGet-Paketprüfung (Issue #410)
 
-- Wöchentlicher NuGet-Prüfzyklus: Die Microsoft-.NET-10-Zugpakete sind versionsgleich von 10.0.15 auf 10.0.16 gehoben; zusätzlich sichern direkte Referenzen `Microsoft.Bcl.Cryptography` 10.0.16 und `Microsoft.Extensions.Validation` 10.0.16 die zuvor transitiv verwundbar aufgelösten Pakete ab. Damit sind die vier Befunde GHSA-47j5-f64q-w7xc, GHSA-jhxf-6qff-p2jg, GHSA-fq9x-gv3c-8fxr und GHSA-rqwp-67g9-2w53 adressiert.
-- Weitere niedrigriskante Pflegeupdates: `System.IdentityModel.Tokens.Jwt` und `Microsoft.IdentityModel.Protocols.OpenIdConnect` 8.25.0, `Serilog.Sinks.Console` 6.1.2, `QRCoder` 1.10.0, `SkiaSharp` samt `SkiaSharp.NativeAssets.Linux.NoDependencies` 4.159.0 sowie testseitig `Microsoft.NET.Test.Sdk` 18.13.0 und `Microsoft.Playwright` 1.66.1. Die risikoreichen 11.x-/Major-Linien, `SharpCompress` 1.0.0 und die internen `msTools.*`-Pre-releases bleiben begründet zurückgestellt.
-- Die zentrale Browser-Fehlerbewertung der E2E-Tests ignoriert jetzt ausschließlich die exakte Debug-only-Kontrollabfrage `404 /_framework/dotnet-browser-tools/hot-reload-settings.json` ohne Query oder Fragment; alle anderen 4xx/5xx-Antworten, anderen `_framework`-Assets und Seitenfehler bleiben schwere Testfehler und sind über `BrowserErrorFilterTests` abgesichert.
-- Es gibt keine UI-, Verhaltens-, Konfigurations- oder Datenmodelländerung. Eine neue Endanwender-Hilfe wurde deshalb bewusst nicht erzeugt; die bestehende technische Testdokumentation `docs/help/stabilitaet/os-interface-tests.md` wurde stattdessen um die Flake-/Hot-Reload-Interpretation ergänzt.
+- Wöchentlicher NuGet-Prüfzyklus auf dem inzwischen auf .NET 11 migrierten `staging`-Stand: Die ursprünglich auf dem .NET-10-Prüfstand geplanten Microsoft-/Serilog-Sicherheits- und Zugpaket-Updates sind dort bereits durch die .NET-11-Migration enthalten (Microsoft-Zugpaket 11.0.1, Serilog 11.0.1, `Serilog.Sinks.Console` 6.1.2 sowie die transitive Absicherung von `Microsoft.Bcl.Cryptography` und `Microsoft.Extensions.Validation`). Sie werden durch diesen Zyklus bewusst nicht zurückgeworfen.
+- Verbleibende niedrig- bis mittelriskante Pflegeupdates: `System.IdentityModel.Tokens.Jwt` und `Microsoft.IdentityModel.Protocols.OpenIdConnect` versionsgleich von 8.23.0 auf 8.25.0, `QRCoder` 1.10.0, `SkiaSharp` samt `SkiaSharp.NativeAssets.Linux.NoDependencies` 4.159.0 sowie testseitig `Microsoft.NET.Test.Sdk` 18.13.0 und `Microsoft.Playwright` 1.66.1.
+- Die ursprünglich auf dem alten Prüfstand ergänzte enge Testfilter-Ausnahme für die Debug-Hot-Reload-Probe entfällt wieder: Die .NET-11-Migration unterbindet die SDK-Browser-Tools-Assets bereits an der Ursache, sodass die Browser-Fehlerbewertung unverändert streng bleibt.
+- Es gibt keine UI-, Verhaltens-, Konfigurations- oder Datenmodelländerung. `SharpCompress` 1.0.0, `Serilog.Sinks.File` 8.x, das SQLitePCLRaw-Pre-release und `msTools.Backup` bleiben begründet zurückgestellt.
+
+## 2026-12-18 — Auslieferung und Auto-Update unter .NET 11 verifiziert (Issue #398, Schritt 6)
+
+- Reine Verifikation ohne Produktivcodeänderung: Die Windows- und Linux-Pakete `1.20.0-net11.1` wurden mit den Befehlen des Release-Workflows erzeugt und als self-contained `net11.0`-Pakete mit Laufzeit `11.0.1`, nativer SQLite-/SkiaSharp-Ausstattung, korrekten Metadaten und gültigem `update.json` nachgewiesen; `msTools.Updater 1.0.0-rc.1` verarbeitet das Manifest.
+- Der Updatepfad vom letzten .NET-10-Release `v1.19.0` wurde lokal mit realen Installationen nachgestellt. Der fachliche Datenbestand war nach dem Update bereits vor dem Restore unverändert; die vor dem Update erzeugte Sicherung wurde anschließend unter der neuen Version über die echte Browser-Oberfläche erfolgreich wiederhergestellt.
+- Ein neuer End-to-End-Test sichert den bestehenden Restore-Bestätigungsfluss mit deaktiviertem Button, echter Checkbox-Bestätigung, sichtbarem Abschluss und Restore-Historie ab. Release Notes und technische Update-Dokumentation wurden aktualisiert; der reparierte Workflow-Pfad für net10.0-Tags wurde mit SDK `11.0.101` erfolgreich geprüft.
+- Debug-/Release-Builds, statische Prüfungen, Sicherheits-/Lizenzprüfungen, Coverage und die vollständigen Debug-/Release-Testläufe sind grün; Details stehen im Projekt-Handover. Linux-Start, echtes GitHub-Auto-Update und Remote-CI nach dem ersten RC bleiben ausdrücklich dokumentierte Beobachtungspunkte.
+
+## 2026-12-17 — EF-Core-/SQLite-Datenhaltung und Backup-Wiederherstellung unter .NET 11 verifiziert (Issue #398, Schritt 4)
+
+- Reine Verifikation ohne Produktivcode- oder Modelländerung: Die EF-Core-11-Quellen wurden gegen die SQLite-Datenhaltung ausgewertet; es ergab sich kein nachgewiesener Verhaltensbruch und keine neue Migration.
+- Neue SQLite-Tests belegen die Kandidatensuche der Clip-Gruppen, einen vollständigen aktuellen Backup-Export/-Restore mit repräsentativen Typen und Beziehungen sowie den Start einer Bestandsdatenbank über den echten `MigrateDatabase()`-Pfad mit ausstehender Migration.
+- Die Absicherung von Unique-Index, Fremdschlüssel und Cascade-Löschverhalten wurde durch drei vollständig revertierte Mutationsproben nachgewiesen. Vollständige lokale CI-äquivalente Läufe, die volle Debug-Testsuite (3034 erfolgreich, 2 übersprungen, 0 Fehler) sowie Windows-/Linux-Publishes waren erfolgreich; Linux wurde dabei nur cross-erzeugt und nicht gestartet.
+- Beleg: `docs/projects/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak/ef-core-11-verhalten-schritt-4.md`.
+
+## 2026-12-17 — Serilog-Logging auf der 11.x-Linie abgesichert (Issue #398, Schritt 3)
+
+- Reine Wartung ohne Verhaltensänderung: `Serilog.AspNetCore` 10.0.0 → 11.0.1 und `Serilog.Settings.Configuration` 10.0.1 → 11.0.1 (neueste stabile 11.x-Releases mit exaktem `net11.0`-Asset, Apache-2.0); `Serilog.Sinks.Console` 6.1.1 → 6.1.2 als kleinster kohärenter Patch, weil `Serilog.AspNetCore 11.0.1` selbst `>= 6.1.2` verlangt; `Serilog.Sinks.File` bleibt evidenzbasiert auf 7.0.0.
+- Das Logging-Verhalten ist unverändert: Konsole und täglich rotierende Datei `Logs/web-yyyyMMdd.log` mit Aufbewahrung von drei Dateien sowie die dokumentierten Mindestlevel je Umgebung. Es gibt keine neue Oberflächenfunktion und keine Konfigurations- oder Betriebsänderung.
+- Das bisherige `UseSerilog`-Setup wurde unverändert in die interne Erweiterung `SerilogSetupExtensions` ausgelagert, damit Produktion und Tests exakt dieselbe Konfigurationskette ausführen.
+- Neue automatisierte Tests sichern Konfigurationsparität, Konsolen- und Dateiausgabe, Aufbewahrungsverhalten und `LogContext`-Anreicherung ab; ergänzend ein prozessbasierter End-to-End-Test gegen die echte veröffentlichte Anwendung. Beleg: `docs/projects/task/issue-398-69677f545ad2439383c026fe8fe65b51-net-11-migration-microsoft-pak/serilog-paketmatrix-schritt-3.md`.
 
 ## 2026-12-09 — Migration der Testprojekte auf xunit.v3 4.x (VSTest-Weg)
 

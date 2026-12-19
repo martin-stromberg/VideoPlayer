@@ -8,4 +8,5 @@ Quarantäne-/Re-Entry-Regel und Fixture-Cleanup.
 
 - [OS-Schnittstellen-Tests](os-interface-tests.md) — Klassifizierungskriterium,
   `OsInterface`/`Flaky`-Tagging, lokale Befehle, Einmal-Retry, Flake-Statistik,
-  Quarantäne-/Re-Entry-Regel, `TempDirectoryCleanup`-Konvention und CI-Verhalten
+  Quarantäne-/Re-Entry-Regel, Browser-Fehlerbewertung inklusive Hot-Reload-Probe,
+  `TempDirectoryCleanup`-Konvention und CI-Verhalten

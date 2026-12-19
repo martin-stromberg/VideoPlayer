@@ -236,6 +236,32 @@ Bleibt der Fehler bestehen oder meldet der Analyzer Schwellwert-Überschreitung,
 gilt die Quarantäne-Regel oben. Fehler in der regulären Lane werden niemals
 wiederholt — sie gelten immer als Regression.
 
+## Browser-Fehlerbewertung und Hot-Reload-Probe
+
+Mehrere Playwright-E2E-Klassen sammeln Browser-Seitenfehler (`[page-error]`) und
+HTTP-Antworten (`[response]`) und werten sie zentral über
+`BrowserErrorFilter.SevereErrors` aus. Grundsätzlich ist jeder Seitenfehler und
+jede Antwort mit Status 400–599 ein schwerer Testfehler.
+
+Es gibt genau eine bewusst eng gefasste Infrastruktur-Ausnahme: eine Antwort
+`404` auf eine absolute HTTP-/HTTPS-URL mit exakt dem Pfad
+`/_framework/dotnet-browser-tools/hot-reload-settings.json`, ohne Query und ohne
+Fragment. Das SDK-erzeugte Blazor-Hot-Reload-Initialisierungsmodul fragt diese
+Datei in Debug-Builds als Kontrollabfrage ab; eine nicht erfolgreiche Antwort ist
+dort der normale „Hot Reload nicht aktiv"-Pfad. Die zugehörigen Static-Web-Assets
+existieren in Release-Builds nicht. Der 404 ist in diesem exakten Fall daher
+keine Produktivfehlfunktion und auch kein lastabhängiger Flake, sondern erwartbares
+Debug-Infrastruktur-Verhalten.
+
+Die Ausnahme darf nicht verbreitert werden. Andere `_framework`-Assets, andere
+Browser-Tools-Pfade, produktive API-404, dieselbe URL mit Query sowie jeder 5xx
+auf dem Hot-Reload-Pfad bleiben schwere Fehler; `BrowserErrorFilterTests` sichert
+diese Grenzen ab. Ändert das SDK künftig die Form der Abfrage, ist der dann
+wieder sichtbare Fehlschlag zu diagnostizieren — nicht ohne Beleg durch einen
+breiteren Filter zu verdecken. Weil es sich um eine deterministische
+Infrastruktur-Abfrage handelt, ist weder ein `[Flaky]`-Tag noch der
+Flaky-Einmal-Retry die passende Behandlung.
+
 ## Cleanup-Konvention (`TempDirectoryCleanup`)
 
 Fixture-Dispose darf einen Assertion-Fehler nie überdecken. Für Temp-Verzeichnisse
@@ -261,8 +287,11 @@ Prozess, statt ihn verwaist weiterlaufen zu lassen.
 ## Bekannte Fehlerbilder
 
 - `TvSenderOnAirE2ETests.Admin_TogglesOffAir_Stream404_LiveTvShowsOffAirImage`
-  (`[Flaky]`): Timeout beim Warten auf `#live-tv-video` — der
-  Standby/Off-Air-Übergang trifft das Poll-Fenster unter Last zeitweise nicht.
+  (`[Flaky]`): last-/zeitabhängiger Off-Air-Übergang — je nach Timing als Timeout
+  beim Warten auf `#live-tv-video`, fehlgeschlagene `#live-tv-now-title`-Assertion
+  oder nicht wirklich ausgeliefertes Off-Air-Bild (`naturalWidth == 0`). Ein
+  bestandener gezielter Einzelrerun bestätigt den Flake-Charakter; der ursprüngliche
+  Rohfehlschlag bleibt trotzdem im Lauf-Protokoll sichtbar.
 - Browser-E2E-Timeouts unter CI-Last (Playwright-Locator > 30 s).
 - Langsam startende Kindprozesse (ffmpeg unter CI-Last) können Host-Pollfenster
   überziehen — Host-Deadlines sind bewusst größer als die Kind-Budgets, damit ein

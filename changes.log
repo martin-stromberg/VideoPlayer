@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 2026-12-19 — Wöchentliche NuGet-Paketprüfung und Browser-Testfilter (Issue #410)
+
+- Wöchentlicher NuGet-Prüfzyklus: Die Microsoft-.NET-10-Zugpakete sind versionsgleich von 10.0.15 auf 10.0.16 gehoben; zusätzlich sichern direkte Referenzen `Microsoft.Bcl.Cryptography` 10.0.16 und `Microsoft.Extensions.Validation` 10.0.16 die zuvor transitiv verwundbar aufgelösten Pakete ab. Damit sind die vier Befunde GHSA-47j5-f64q-w7xc, GHSA-jhxf-6qff-p2jg, GHSA-fq9x-gv3c-8fxr und GHSA-rqwp-67g9-2w53 adressiert.
+- Weitere niedrigriskante Pflegeupdates: `System.IdentityModel.Tokens.Jwt` und `Microsoft.IdentityModel.Protocols.OpenIdConnect` 8.25.0, `Serilog.Sinks.Console` 6.1.2, `QRCoder` 1.10.0, `SkiaSharp` samt `SkiaSharp.NativeAssets.Linux.NoDependencies` 4.159.0 sowie testseitig `Microsoft.NET.Test.Sdk` 18.13.0 und `Microsoft.Playwright` 1.66.1. Die risikoreichen 11.x-/Major-Linien, `SharpCompress` 1.0.0 und die internen `msTools.*`-Pre-releases bleiben begründet zurückgestellt.
+- Die zentrale Browser-Fehlerbewertung der E2E-Tests ignoriert jetzt ausschließlich die exakte Debug-only-Kontrollabfrage `404 /_framework/dotnet-browser-tools/hot-reload-settings.json` ohne Query oder Fragment; alle anderen 4xx/5xx-Antworten, anderen `_framework`-Assets und Seitenfehler bleiben schwere Testfehler und sind über `BrowserErrorFilterTests` abgesichert.
+- Es gibt keine UI-, Verhaltens-, Konfigurations- oder Datenmodelländerung. Eine neue Endanwender-Hilfe wurde deshalb bewusst nicht erzeugt; die bestehende technische Testdokumentation `docs/help/stabilitaet/os-interface-tests.md` wurde stattdessen um die Flake-/Hot-Reload-Interpretation ergänzt.
+
 ## 2026-12-09 — Migration der Testprojekte auf xunit.v3 4.x (VSTest-Weg)
 
 - Beide Testprojekte (`VideoWebPlayer.Tests`, `tools/MarkdownLinkCheck.Tests`) sind versionsgleich von `xunit.v3` 3.2.2 auf die xunit.v3-4.x-Linie umgestellt: `xunit.v3.mtp-off` 4.0.4 und `xunit.runner.visualstudio` 4.0.2, `Microsoft.NET.Test.Sdk` bleibt unverändert bei 18.12.0.

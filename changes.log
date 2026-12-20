@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 2026-12-20 — Playwright-Chromium ohne Windows-Sprunglisten (Issue #411)
+
+- Temporäre Chromium-Starts verwenden zentral `--disable-custom-jumplist`, damit automatisierte Browserläufe keine zugehörigen Windows-Sprunglisten hinterlassen. Browserfreie Konventionsprüfungen und ein isolierter Windows-Systemtest sichern den Startpfad ab; die technische Dokumentation erläutert lokale Prüfung und Laufzeitbelege.
+
 ## 2026-12-18 — Auslieferung und Auto-Update unter .NET 11 verifiziert (Issue #398, Schritt 6)
 
 - Reine Verifikation ohne Produktivcodeänderung: Die Windows- und Linux-Pakete `1.20.0-net11.1` wurden mit den Befehlen des Release-Workflows erzeugt und als self-contained `net11.0`-Pakete mit Laufzeit `11.0.1`, nativer SQLite-/SkiaSharp-Ausstattung, korrekten Metadaten und gültigem `update.json` nachgewiesen; `msTools.Updater 1.0.0-rc.1` verarbeitet das Manifest.

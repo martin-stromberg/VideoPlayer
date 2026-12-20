@@ -1,7 +1,5 @@
 # Release Notes
 
-- Test infrastructure (Issue #411): Playwright Chromium launches now disable Windows custom jump lists, preventing temporary browser profiles from leaving shell entries. A repository convention guard protects the shared launcher.
-
 ## Important Notes Before Update
 
 ### Nach der Migration zu beobachten

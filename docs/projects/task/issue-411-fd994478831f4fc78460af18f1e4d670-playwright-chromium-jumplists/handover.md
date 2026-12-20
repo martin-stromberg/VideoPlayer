@@ -57,3 +57,5 @@
 
 Erledigt: Gegenbeispiel selbst rot (1 Fehler/21 grün), konservativer Fix und Schutztests 25/25 grün; Debug 0 Fehler/0 Warnungen, Release 0 Fehler/138 vorhandene Warnungen. Details/Befehle/Belege in implementation.md und evidence/nested-interpolation-*. Offen: unabhängige Prüfung, vollständige Suite und Windows-Abnahme auf Endstand. Keine Browserstarts in dieser Phase, keine eigene Abnahme, kein Merge. Keine Änderungen außerhalb Guard/Gegenbeispiele/Dokumentation. Entscheidung: keine C#-String-/Kommentarausblendung, keine neue Abhängigkeit, keine Testdatei-Ausnahme.
 
+
+Ergänzung bei pausiertem Übergabestand: Windows-Laufzeitbelege nach TestResults/chromium-jumplists verschoben (einzeiliger Pfaddiff, gitignored bestätigt); historische Evidence unverändert. Debug 0 Fehler/138 vorhandene Warnungen. Kein Browser gestartet. Unabhängiger Prüfer prüft Diff und Windows-Test isoliert.

@@ -19,7 +19,7 @@ public sealed class ChromiumJumpListWindowsTests
     {
         Assert.SkipUnless(OperatingSystem.IsWindows(), "Windows shell evidence requires Windows.");
         var root = ChromiumLaunchConventionTests.FindRoot();
-        var evidence = Path.Combine(root, "docs", "features", "task", "issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists", "evidence", "windows-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff"));
+        var evidence = Path.Combine(root, "TestResults", "chromium-jumplists", "windows-" + DateTime.UtcNow.ToString("yyyyMMddTHHmmssfff"));
         Directory.CreateDirectory(evidence);
         var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Microsoft", "Windows", "Recent", "CustomDestinations");
         var before = Snapshot(folder);

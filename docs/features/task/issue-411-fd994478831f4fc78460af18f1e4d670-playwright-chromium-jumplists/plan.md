@@ -165,3 +165,7 @@ Keine neue Benutzerinteraktion, Dialoge oder Layouts; deshalb keine neuen fachli
 
 Keine fachlichen Entscheidungslücken. Zugriffsrechte der Testumgebung und konkrete Windows-Nachweistechnik sind während der Umsetzung zu verifizieren; sie berechtigen nicht zum Abschwächen der Akzeptanzkriterien. Dieses Artefakt enthält ausschließlich Planung; keine Builds, Tests oder Browserläufe wurden in dieser Phase ausgeführt.
 
+
+## Zusatz: zweite Guard-Nachbesserung (20.12.2026)
+
+Koordinatorentscheidung nach unabhängig rot reproduziertem Reviewbefund: C#-Strings und Kommentare nicht mehr ausblenden. Die bisherige Regex konnte verschachtelte Anführungszeichen innerhalb ausführbarer Interpolationsausdrücke nicht korrekt abgrenzen und verschluckte einen echten Start. Ein vollständiger C#-Parser oder eine neue Abhängigkeit ist dafür nicht vorgesehen. Konservative Erkennung aller Sink-Tokens ist ausdrücklich gewünscht; auch reine Diagnose-/Kommentartexte mit solchen Tokens werden beanstandet. Launcheraufrufe und die exakte einzige Launcherdatei behalten ihre bestehende Ausnahme, Installationsbefehle bleiben erlaubt. Beispiele verwenden konstante Stringteile; keine pauschale Testdatei-Ausnahme. Startabdeckung und alle 19 Migrationen bleiben erhalten.

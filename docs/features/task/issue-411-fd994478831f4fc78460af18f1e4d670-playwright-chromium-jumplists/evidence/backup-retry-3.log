@@ -1,0 +1,5 @@
+Testlauf für "C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v11.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+Ergebnisdatei: C:\Users\Martin\AppData\Local\Temp\ci411-implement\docs\features\task\issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists\evidence\backup-retry-3.trx
+
+Bestanden!   : Fehler:     0, erfolgreich:     1, übersprungen:     0, gesamt:     1, Dauer: 7 s - VideoWebPlayer.Tests.dll (net11.0)

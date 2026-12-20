@@ -1,0 +1,128 @@
+Testlauf für "C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v11.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+[xUnit.net 00:00:22.44]     VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [SKIP]
+  Übersprungen VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [1 ms]
+[xUnit.net 00:04:18.93]     VideoWebPlayer.Tests.BackupUploadE2ETests.BackupUpload_NonJsonErrorResponse_ShowsFriendlyMessage [FAIL]
+  Fehler VideoWebPlayer.Tests.BackupUploadE2ETests.BackupUpload_NonJsonErrorResponse_ShowsFriendlyMessage [18 s]
+  Fehlermeldung:
+   Microsoft.Playwright.PlaywrightAssertionException : Page URL expected to match regex '/admin/backups\?backupError='
+But was: 'http://127.0.0.1:54656/admin/backups' 
+Call log:
+  - Expect "ToHaveURLAsync" with timeout 5000ms
+    14 × locator resolved to <html lang="en">…</html>
+       - unexpected value "http://127.0.0.1:54656/admin/backups"
+Aria snapshot:
+- button "Menü ein-/ausklappen"
+- link "Martins Videosammlung":
+  - /url: ""
+- link "About":
+  - /url: about
+- link "Legal":
+  - /url: legal
+- navigation:
+  - link "Startseite":
+    - /url: ""
+  - link "Schauspieler":
+    - /url: actors
+  - link "Playlists":
+    - /url: playlists
+  - link "Einrichtung":
+    - /url: admin
+  - link "backup-admin@test.com":
+    - /url: Account/Manage
+  - button "Logout"
+- main:
+  - article:
+    - text: Verwaltung
+    - heading "System Backups" [level=1]
+    - button "Neues Backup"
+    - text: Total Backups
+    - strong: "1"
+    - text: Vorhanden im System Speicherplatz
+    - strong: 6,29 KB
+    - text: Belegt von Backups Automatisch
+    - strong: Aus
+    - text: "GVS: 7 / 4 / 12 Letzte Backups"
+    - heading "Archiv" [level=2]
+    - button "Aktualisieren"
+    - list:
+      - listitem:
+        - strong: seed-20f7a7692de04df3ac87087be40b62ca.bak
+        - text: 20.12.2026 20:12 • 6,29 KB • Erfolgreich
+        - group "Backup-Aktionen":
+          - link "Backup herunterladen":
+            - /url: admin/backups/api/download/seed-20f7a7692de04df3ac87087be40b62ca.bak
+          - button "Backup wiederherstellen"
+          - button "Backup löschen"
+    - text: Import
+    - heading "Backup hochladen" [level=2]
+    - button "Choose File"
+    - button "Backup hochladen"
+    - text: Maximal 4 MB. Nur gültige Backup-Dateien (.bak) werden übernommen. Protokoll
+    - heading "Historie" [level=2]
+    - strong: Keine Backup-Aktionen protokolliert.
+    - text: Neue Sicherungs- und Restore-Aktionen erscheinen hier.
+    - complementary:
+      - text: Konfiguration
+      - heading "Einstellungen" [level=2]
+      - text: Speicherpfad
+      - textbox: C:\Users\Martin\AppData\Local\Temp\vwp-backup-upload-e2e-store-effad56118c34038a71207f8cb49832d
+      - text: Aufbewahrung (GVS) Sohn
+      - spinbutton: "7"
+      - text: Täglich Vater
+      - spinbutton: "4"
+      - text: Wöchentlich Großvater
+      - spinbutton: "12"
+      - text: Monatlich
+      - checkbox "Automatisches Backup aktivieren"
+      - text: Automatisches Backup aktivieren Führt regelmäßig Backups nach dem Generationenprinzip durch. Upload-Limit
+      - spinbutton: "4"
+      - combobox:
+        - option "MB" [selected]
+        - option "GB"
+      - text: "Aktuell: 4 MB"
+      - button "Einstellungen speichern"
+- status "Statusmeldungen"
+  Stapelverfolgung:
+     at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, FrameExpectOptions expectOptions, Object expected, String message, String title) in /_/src/Playwright/Core/AssertionsBase.cs:line 97
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue[] expectedText, Object expected, String message, String title, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 69
+   at Microsoft.Playwright.Core.AssertionsBase.ExpectImplAsync(String expression, ExpectedTextValue textValue, Object expected, String message, String title, FrameExpectOptions options) in /_/src/Playwright/Core/AssertionsBase.cs:line 61
+   at VideoWebPlayer.Tests.BackupUploadE2ETests.BackupUpload_NonJsonErrorResponse_ShowsFriendlyMessage() in C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\BackupUploadE2ETests.cs:line 384
+--- End of stack trace from previous location ---
+  Standardausgabemeldungen:
+ [20:12:21 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels1' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:21 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels2' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:21 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels3' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:21 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels4' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:22 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels5' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:22 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels7' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:22 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaModels18' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:23 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'AddMediaSourceIconUpload' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:24 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'AddEpisodeBackgroundImageProperties' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:24 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'RenameEpisodeBackgroundImageColumns' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:25 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'MakePictureMediaItemIdNullable' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:25 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'UpdateMediaItemNavigations' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:26 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'AddPlaylistIdToContinueWatchingEntry' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:26 WRN] The migration operation 'PRAGMA foreign_keys = 0;
+ ' from migration 'AddPlaylistCoverFields' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+ [20:12:30 WRN] Overriding address(es) 'http://127.0.0.1:0'. Binding to endpoints defined via IConfiguration and/or UseKestrel() instead.
+
+
+[xUnit.net 00:04:19.72]     VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [SKIP]
+  Übersprungen VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [1 ms]
+Ergebnisdatei: C:\Users\Martin\AppData\Local\Temp\ci411-implement\docs\features\task\issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists\evidence\full.trx
+
+Fehler!      : Fehler:     1, erfolgreich:  3087, übersprungen:     2, gesamt:  3090, Dauer: 8 m 48 s - VideoWebPlayer.Tests.dll (net11.0)

@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a8700cad-6a00-43b2-8327-12df85b25fe8" name="Martin@DESKTOP-CM8OBSG 2026-12-20 20:03:31" runUser="DESKTOP-CM8OBSG\Martin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-20T20:03:31.2680119+01:00" queuing="2026-12-20T20:03:31.2680121+01:00" start="2026-12-20T20:03:23.6110888+01:00" finish="2026-12-20T20:03:31.3422386+01:00" />
+  <TestSettings name="default" id="358ba50e-575a-4edb-a4a9-f1bf893c378f">
+    <Deployment runDeploymentRoot="Martin_DESKTOP-CM8OBSG_2026-12-20_20_03_31" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="54ef855d-abe5-44d6-a173-c93ffae993dd" testId="6b51f176-918e-35eb-06a0-d20bfb2594f0" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;var t = p.Chromium; await t.LaunchAsync(new());&quot;, extension: &quot;.cs&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2535996+01:00" endTime="2026-12-20T20:03:31.2536376+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54ef855d-abe5-44d6-a173-c93ffae993dd" />
+    <UnitTestResult executionId="c9ef7311-45e3-476f-baef-7aff78f3ea40" testId="3642be72-ae85-0d39-1e3f-9041e9936bd8" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b = p.chromium; b.launch()&quot;, extension: &quot;.py&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2512094+01:00" endTime="2026-12-20T20:03:31.2523535+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9ef7311-45e3-476f-baef-7aff78f3ea40" />
+    <UnitTestResult executionId="7f8f38c4-9f83-4a87-b5d9-f91c5f08b131" testId="2d008035-133c-f808-6b76-c8e83de753df" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;// p.Chromium.LaunchAsync(new());\nvar text = \&quot;b.La&quot;···, extension: &quot;.cs&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2575783+01:00" endTime="2026-12-20T20:03:31.2578330+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f8f38c4-9f83-4a87-b5d9-f91c5f08b131" />
+    <UnitTestResult executionId="80e0a31e-fcae-47dc-8558-b2c4de7b0664" testId="69576e67-3c06-9041-38db-930253a9dbfd" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b['launch']()&quot;, extension: &quot;.js&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2531315+01:00" endTime="2026-12-20T20:03:31.2531792+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80e0a31e-fcae-47dc-8558-b2c4de7b0664" />
+    <UnitTestResult executionId="cc2a0277-87ef-46ef-8045-287e5fc70543" testId="5ed777e1-3f5c-d133-ba5f-7f632a6909b1" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;await ChromiumTestLauncher.LaunchAsync(p);&quot;, extension: &quot;.cs&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2579619+01:00" endTime="2026-12-20T20:03:31.2580027+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc2a0277-87ef-46ef-8045-287e5fc70543" />
+    <UnitTestResult executionId="e47f6c81-3a65-41ce-bfa1-109714a6d550" testId="b308cf53-5c75-ab3a-b7ec-f2da05583028" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b.launch_persistent_context(path)&quot;, extension: &quot;.py&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2526810+01:00" endTime="2026-12-20T20:03:31.2528413+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e47f6c81-3a65-41ce-bfa1-109714a6d550" />
+    <UnitTestResult executionId="4b1dd071-99c9-41a4-bfa0-411fc0658ac0" testId="e3bca236-767c-c37a-99e2-571ed2591412" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;playwright.ps1 install chromium&quot;, extension: &quot;.ps1&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0020000" startTime="2026-12-20T20:03:31.2551019+01:00" endTime="2026-12-20T20:03:31.2573000+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b1dd071-99c9-41a4-bfa0-411fc0658ac0" />
+    <UnitTestResult executionId="1de1be2a-4062-4840-8c22-914403198cc5" testId="adbccf53-9773-0245-270c-6e3797320ce8" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher" computerName="DESKTOP-CM8OBSG" duration="00:00:03.3800000" startTime="2026-12-20T20:03:27.8453476+01:00" endTime="2026-12-20T20:03:31.2441064+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1de1be2a-4062-4840-8c22-914403198cc5">
+      <Output>
+        <ErrorInfo>
+          <Message>VideoWebPlayer.Tests/AccountRegisterPageE2ETests.cs:49
+VideoWebPlayer.Tests/AgeRatingE2ETests.cs:100
+VideoWebPlayer.Tests/BackupUploadE2ETests.cs:87
+VideoWebPlayer.Tests/DevicePairingE2ETests.cs:67
+VideoWebPlayer.Tests/MediaSourceAdminFullScanE2ETests.cs:84
+VideoWebPlayer.Tests/MediaSourceDeleteE2ETests.cs:75
+VideoWebPlayer.Tests/MediaSourceExplorerRescanE2ETests.cs:93
+VideoWebPlayer.Tests/MediaSourceHiddenInMenuE2ETests.cs:84
+VideoWebPlayer.Tests/MediaSourceLocalDirectoryE2ETests.cs:75
+VideoWebPlayer.Tests/MediaSourceSwitchE2ETests.cs:79
+VideoWebPlayer.Tests/MovieCollectionEditE2ETests.cs:74
+VideoWebPlayer.Tests/PairingBootstrapE2ETests.cs:67
+VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:76
+VideoWebPlayer.Tests/SeasonalGenresE2ETests.cs:69
+VideoWebPlayer.Tests/UnlockedMediaE2ETests.cs:75
+VideoWebPlayer.Tests/UnlockedSourceE2ETests.cs:77
+VideoWebPlayer.Tests/UpdatesPageE2ETests.cs:85
+VideoWebPlayer.Tests/Helpers/MediaBoxContextMenuE2ETestBase.cs:74
+VideoWebPlayer.Tests/Helpers/PlaylistsE2ETestBase.cs:97</Message>
+          <StackTrace>   at VideoWebPlayer.Tests.ChromiumLaunchConventionTests.ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher() in C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumLaunchConventionTests.cs:line 51&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3a9cdc14-b127-4444-a6a0-ada76650eecf" testId="460b8d78-0e0c-7f0d-d969-93fb3aaff3dd" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;await p.Chromium\n .LaunchAsync(new());&quot;, extension: &quot;.cs&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2542220+01:00" endTime="2026-12-20T20:03:31.2542598+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a9cdc14-b127-4444-a6a0-ada76650eecf" />
+    <UnitTestResult executionId="99e7a8cd-74a5-4229-9291-2ca4514d121d" testId="3994e23a-cb0c-d99d-5cc7-c550a86a64b1" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;$b.LaunchAsync($opts)&quot;, extension: &quot;.ps1&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2533253+01:00" endTime="2026-12-20T20:03:31.2533708+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99e7a8cd-74a5-4229-9291-2ca4514d121d" />
+    <UnitTestResult executionId="f1cdb085-755c-4e85-9e40-05495428dc54" testId="cafda82d-43e3-46ae-bc7b-cae72060d8d0" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsNewFilesAndAllowsOnlyCentralLauncher" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0170000" startTime="2026-12-20T20:03:31.2582811+01:00" endTime="2026-12-20T20:03:31.2755886+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1cdb085-755c-4e85-9e40-05495428dc54" />
+    <UnitTestResult executionId="2dfd582f-e91a-43fd-b4fd-88924aab4697" testId="b597c764-622b-51cc-bb24-c4d7e60a7779" testName="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;t.LaunchPersistentContextAsync(path);&quot;, extension: &quot;.cs&quot;)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:03:31.2539163+01:00" endTime="2026-12-20T20:03:31.2539544+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2dfd582f-e91a-43fd-b4fd-88924aab4697" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsNewFilesAndAllowsOnlyCentralLauncher" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="cafda82d-43e3-46ae-bc7b-cae72060d8d0">
+      <Execution id="f1cdb085-755c-4e85-9e40-05495428dc54" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsNewFilesAndAllowsOnlyCentralLauncher" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b['launch']()&quot;, extension: &quot;.js&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="69576e67-3c06-9041-38db-930253a9dbfd">
+      <Execution id="80e0a31e-fcae-47dc-8558-b2c4de7b0664" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;// p.Chromium.LaunchAsync(new());\nvar text = \&quot;b.La&quot;···, extension: &quot;.cs&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="2d008035-133c-f808-6b76-c8e83de753df">
+      <Execution id="7f8f38c4-9f83-4a87-b5d9-f91c5f08b131" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_AllowsNonLaunchCode" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;playwright.ps1 install chromium&quot;, extension: &quot;.ps1&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="e3bca236-767c-c37a-99e2-571ed2591412">
+      <Execution id="4b1dd071-99c9-41a4-bfa0-411fc0658ac0" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_AllowsNonLaunchCode" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;var t = p.Chromium; await t.LaunchAsync(new());&quot;, extension: &quot;.cs&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="6b51f176-918e-35eb-06a0-d20bfb2594f0">
+      <Execution id="54ef855d-abe5-44d6-a173-c93ffae993dd" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b.launch_persistent_context(path)&quot;, extension: &quot;.py&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="b308cf53-5c75-ab3a-b7ec-f2da05583028">
+      <Execution id="e47f6c81-3a65-41ce-bfa1-109714a6d550" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="adbccf53-9773-0245-270c-6e3797320ce8">
+      <Execution id="1de1be2a-4062-4840-8c22-914403198cc5" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_AllowsNonLaunchCode(source: &quot;await ChromiumTestLauncher.LaunchAsync(p);&quot;, extension: &quot;.cs&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="5ed777e1-3f5c-d133-ba5f-7f632a6909b1">
+      <Execution id="cc2a0277-87ef-46ef-8045-287e5fc70543" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_AllowsNonLaunchCode" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;t.LaunchPersistentContextAsync(path);&quot;, extension: &quot;.cs&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="b597c764-622b-51cc-bb24-c4d7e60a7779">
+      <Execution id="2dfd582f-e91a-43fd-b4fd-88924aab4697" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;await p.Chromium\n .LaunchAsync(new());&quot;, extension: &quot;.cs&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="460b8d78-0e0c-7f0d-d969-93fb3aaff3dd">
+      <Execution id="3a9cdc14-b127-4444-a6a0-ada76650eecf" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;$b.LaunchAsync($opts)&quot;, extension: &quot;.ps1&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="3994e23a-cb0c-d99d-5cc7-c550a86a64b1">
+      <Execution id="99e7a8cd-74a5-4229-9291-2ca4514d121d" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumLaunchConventionTests.Guard_RejectsDirectAndAliasedLaunches(source: &quot;b = p.chromium; b.launch()&quot;, extension: &quot;.py&quot;)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="3642be72-ae85-0d39-1e3f-9041e9936bd8">
+      <Execution id="c9ef7311-45e3-476f-baef-7aff78f3ea40" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumLaunchConventionTests" name="Guard_RejectsDirectAndAliasedLaunches" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6b51f176-918e-35eb-06a0-d20bfb2594f0" executionId="54ef855d-abe5-44d6-a173-c93ffae993dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3642be72-ae85-0d39-1e3f-9041e9936bd8" executionId="c9ef7311-45e3-476f-baef-7aff78f3ea40" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d008035-133c-f808-6b76-c8e83de753df" executionId="7f8f38c4-9f83-4a87-b5d9-f91c5f08b131" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="69576e67-3c06-9041-38db-930253a9dbfd" executionId="80e0a31e-fcae-47dc-8558-b2c4de7b0664" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ed777e1-3f5c-d133-ba5f-7f632a6909b1" executionId="cc2a0277-87ef-46ef-8045-287e5fc70543" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b308cf53-5c75-ab3a-b7ec-f2da05583028" executionId="e47f6c81-3a65-41ce-bfa1-109714a6d550" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3bca236-767c-c37a-99e2-571ed2591412" executionId="4b1dd071-99c9-41a4-bfa0-411fc0658ac0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adbccf53-9773-0245-270c-6e3797320ce8" executionId="1de1be2a-4062-4840-8c22-914403198cc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="460b8d78-0e0c-7f0d-d969-93fb3aaff3dd" executionId="3a9cdc14-b127-4444-a6a0-ada76650eecf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3994e23a-cb0c-d99d-5cc7-c550a86a64b1" executionId="99e7a8cd-74a5-4229-9291-2ca4514d121d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cafda82d-43e3-46ae-bc7b-cae72060d8d0" executionId="f1cdb085-755c-4e85-9e40-05495428dc54" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b597c764-622b-51cc-bb24-c4d7e60a7779" executionId="2dfd582f-e91a-43fd-b4fd-88924aab4697" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="11" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)&#xD;
+[xUnit.net 00:00:02.10]   Discovering: VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:03.01]   Discovered:  VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:03.18]   Starting:    VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:06.66]       VideoWebPlayer.Tests/AccountRegisterPageE2ETests.cs:49
+VideoWebPlayer.Tests/AgeRatingE2ETests.cs:100
+VideoWebPlayer.Tests/BackupUploadE2ETests.cs:87
+VideoWebPlayer.Tests/DevicePairingE2ETests.cs:67
+VideoWebPlayer.Tests/MediaSourceAdminFullScanE2ETests.cs:84
+VideoWebPlayer.Tests/MediaSourceDeleteE2ETests.cs:75
+VideoWebPlayer.Tests/MediaSourceExplorerRescanE2ETests.cs:93
+VideoWebPlayer.Tests/MediaSourceHiddenInMenuE2ETests.cs:84
+VideoWebPlayer.Tests/MediaSourceLocalDirectoryE2ETests.cs:75
+VideoWebPlayer.Tests/MediaSourceSwitchE2ETests.cs:79
+VideoWebPlayer.Tests/MovieCollectionEditE2ETests.cs:74
+VideoWebPlayer.Tests/PairingBootstrapE2ETests.cs:67
+VideoWebPlayer.Tests/ProgramSettingsE2ETests.cs:76
+VideoWebPlayer.Tests/SeasonalGenresE2ETests.cs:69
+VideoWebPlayer.Tests/UnlockedMediaE2ETests.cs:75
+VideoWebPlayer.Tests/UnlockedSourceE2ETests.cs:77
+VideoWebPlayer.Tests/UpdatesPageE2ETests.cs:85
+VideoWebPlayer.Tests/Helpers/MediaBoxContextMenuE2ETestBase.cs:74
+VideoWebPlayer.Tests/Helpers/PlaylistsE2ETestBase.cs:97&#xD;
+[xUnit.net 00:00:06.66]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.66]         C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumLaunchConventionTests.cs(51,0): at VideoWebPlayer.Tests.ChromiumLaunchConventionTests.ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher()&#xD;
+[xUnit.net 00:00:06.66]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:06.66]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:06.71]   Finished:    VideoWebPlayer.Tests (ID = '1f9959e5b1f5f07a356d53cc9ad5628feece05b4d731b944d402622c82abf2e7')&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Error" timestamp="2026-12-20T20:03:31.2494433+01:00">
+        <Text>[xUnit.net 00:00:06.65]     VideoWebPlayer.Tests.ChromiumLaunchConventionTests.ChromiumStarts_WhenTemporaryProfilesAreUsed_MustUseProtectedLauncher [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

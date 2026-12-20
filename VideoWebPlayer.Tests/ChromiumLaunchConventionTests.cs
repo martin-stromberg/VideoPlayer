@@ -36,21 +36,21 @@ public sealed class ChromiumLaunchConventionTests
         return results;
     }
 
-    /// <summary>Detects launch sinks conservatively; C# literals and comments cannot execute.</summary>
+    /// <summary>Detects launch sinks conservatively; interpolated strings retain executable expressions.</summary>
     /// <param name="source">Source text to inspect.</param>
     /// <param name="extension">Source language extension.</param>
     /// <returns>One-based line numbers of launch sinks.</returns>
     internal static IEnumerable<int> FindStarts(string source, string extension)
     {
         if (extension is ".cs" or ".csx")
-            source = Regex.Replace(source, "\"\"\"[\\s\\S]*?\"\"\"|@\"(?:\"\"|[^\"])*\"|\"(?:\\\\.|[^\"\\\\])*\"|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/", m => Regex.Replace(m.Value, "[^\\r\\n]", " "));
+            source = Regex.Replace(source, "\\$+\"\"\"[\\s\\S]*?\"\"\"|(?:\\$@|@\\$)\"(?:\"\"|[^\"])*\"|\\$\"(?:\\\\.|[^\"\\\\])*\"|\"\"\"[\\s\\S]*?\"\"\"|@\"(?:\"\"|[^\"])*\"|\"(?:\\\\.|[^\"\\\\])*\"|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/", m => m.Value.StartsWith('$') || m.Value.StartsWith("@$") ? m.Value : Regex.Replace(m.Value, "[^\\r\\n]", " "));
         if (extension is ".cs" or ".csx")
             source = Regex.Replace(source, @"\bChromiumTestLauncher\s*\.\s*LaunchAsync\s*\(", m => Regex.Replace(m.Value, @"[^\r\n]", " "));
         var pattern = extension is ".cs" or ".csx"
             ? @"\.\s*(?:LaunchAsync|LaunchPersistentContextAsync)\s*\("
             : @"\.\s*(?:launch|launch_async|launchPersistentContext|launch_persistent_context|LaunchAsync|LaunchPersistentContextAsync)\s*\(|\[\s*['""`](?:launch|launch_persistent_context)['""`]\s*\]|getattr\s*\([^\r\n]*['""']launch";
         if (extension is not (".cs" or ".csx") && Regex.IsMatch(source, @"\b(?:chromium|playwright)\b", RegexOptions.IgnoreCase))
-            pattern += @"|\[[^\r\n\]]+\]\s*\(|getattr\s*\(|\bplaywright\s+(?:screenshot|pdf|open|codegen)\b";
+            pattern += @"|\[[^\r\n\]]+\]\s*\(|getattr\s*\(|\bplaywright(?:\.(?:ps1|cmd|bat|sh|py|js|mjs|cjs|exe))?['""`]?\s+(?:screenshot|pdf|open|codegen)\b";
         foreach (Match match in Regex.Matches(source, pattern))
             yield return 1 + source[..match.Index].Count(c => c == '\n');
     }
@@ -68,6 +68,7 @@ public sealed class ChromiumLaunchConventionTests
     [InlineData("await p.Chromium\n .LaunchAsync(new());", ".cs")]
     [InlineData("t.LaunchPersistentContextAsync(path);", ".cs")]
     [InlineData("FakeChromiumTestLauncher.LaunchAsync(p)", ".cs")]
+    [InlineData("var alias = p.Chromium; var text = $\"{await alias.LaunchAsync(new())}\";", ".cs")]
     [InlineData("b = p.chromium; b.launch()", ".py")]
     [InlineData("b.launch_persistent_context(path)", ".py")]
     [InlineData("b['launch']()", ".js")]
@@ -76,6 +77,9 @@ public sealed class ChromiumLaunchConventionTests
     [InlineData("const b = playwright.chromium; b[method]()", ".js")]
     [InlineData("b = p.chromium; getattr(b, method)()", ".py")]
     [InlineData("playwright screenshot https://example.test out.png", ".sh")]
+    [InlineData("pwsh ./bin/playwright.ps1 screenshot https://example.test out.png", ".ps1")]
+    [InlineData("./playwright.ps1 open https://example.test", ".sh")]
+    [InlineData("pwsh \"./path with spaces/playwright.ps1\" screenshot https://example.test out.png", ".ps1")]
     public void Guard_RejectsDirectAndAliasedLaunches(string source, string extension)
         => Assert.NotEmpty(FindStarts(source, extension));
 

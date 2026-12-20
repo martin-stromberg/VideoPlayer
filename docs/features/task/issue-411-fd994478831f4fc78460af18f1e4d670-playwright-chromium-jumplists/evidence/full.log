@@ -123,3 +123,6 @@ Aria snapshot:
 
 [xUnit.net 00:04:19.72]     VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [SKIP]
   Übersprungen VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [1 ms]
+Ergebnisdatei: C:\Users\Martin\AppData\Local\Temp\ci411-implement\docs\features\task\issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists\evidence\full.trx
+
+Fehler!      : Fehler:     1, erfolgreich:  3087, übersprungen:     2, gesamt:  3090, Dauer: 8 m 48 s - VideoWebPlayer.Tests.dll (net11.0)

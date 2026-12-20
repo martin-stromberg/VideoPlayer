@@ -6,6 +6,8 @@
 |---------|------------|--------|--------|------|
 | Koordination | Codex | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists` | aktiv | 2026-12-20 |
 
+| Unabhängige Prüfung | Codex Prüfagenten (sequenziell) | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists` | aktiv | 2026-12-20 |
+
 ## Übergabestand
 
 - Lifecycle-Phasen laufen sequenziell in getrennten Worktrees im Windows-Temp-Verzeichnis (`ci411-*`).
@@ -18,3 +20,4 @@
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
 | 1: Umsetzung | Codex Implementierung | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists-schritt-1-launcher` | aktiv | 2026-12-20 |
+

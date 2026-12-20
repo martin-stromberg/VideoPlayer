@@ -1,0 +1,15 @@
+Testlauf für "C:\Users\Martin\AppData\Local\Temp\ci411-test\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" (.NETCoreApp,Version=v11.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster überein.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)
+[xUnit.net 00:00:00.27]   Discovering: VideoWebPlayer.Tests
+[xUnit.net 00:00:01.16]   Discovered:  VideoWebPlayer.Tests
+[xUnit.net 00:00:01.32]   Starting:    VideoWebPlayer.Tests
+TempDirectoryCleanup: 'C:\Users\Martin\AppData\Local\Temp\vwp-playlists-e2e-104bda0d-715a-4367-81d0-a36be1dac815.db' konnte nach 5 Versuchen nicht geloescht werden: The process cannot access the file 'C:\Users\Martin\AppData\Local\Temp\vwp-playlists-e2e-104bda0d-715a-4367-81d0-a36be1dac815.db' because it is being used by another process.
+[xUnit.net 00:00:14.85]   Finished:    VideoWebPlayer.Tests (ID = '9c8649ac82c2f8e5194a944eb7b42b4780fe2bf9aa87c1ebf78854b58d549c3d')
+  Bestanden VideoWebPlayer.Tests.PlaylistReorderE2ETests.E2E_SortModeChange_Manual_ToByReleaseDate_Cancel_KeepsManualMode [13 s]
+
+Der Testlauf war erfolgreich.
+Gesamtzahl Tests: 1
+     Bestanden: 1
+ Gesamtzeit: 15,1458 Sekunden
+Ergebnisdatei: C:\Users\Martin\AppData\Local\Temp\ci411-test\docs\features\task\issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists\evidence\acceptance-playlist-2\playlist-2.trx

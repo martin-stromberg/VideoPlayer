@@ -9,7 +9,7 @@
 
 | Befehl | Exit-Code | Erfolgreich | Fehlgeschlagen | Übersprungen | Nachweis |
 |---|---:|---|---|---|---|
-| `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --logger 'trx;LogFileName=baseline.trx' --results-directory docs/features/task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists/inventory/test-results` | 1 | unbekannt | unbekannt | unbekannt | [Log](test-results/baseline.log) |
+| `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --logger 'trx;LogFileName=baseline.trx' --results-directory docs/features/task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists/inventory/test-results` | 1 | unbekannt | unbekannt | unbekannt | `test-results/baseline.log` (Original verbleibt unversioniert im Bestandsaufnahme-Worktree; fehlgeschlagener Restore ohne Test-/Browserlauf) |
 
 Restore scheitert an fehlender Leseberechtigung für C:/Users/Martin/AppData/Roaming/NuGet/NuGet.Config. Es wurden keine Testfälle ausgeführt und kein TRX erzeugt. Kein bestehender Testfehler nachgewiesen; über den Zustand der nicht ausgeführten Suite ist keine Aussage möglich. Chromium und Windows-Sprunglisten wurden in dieser Phase nicht ausgeführt beziehungsweise gemessen.
 

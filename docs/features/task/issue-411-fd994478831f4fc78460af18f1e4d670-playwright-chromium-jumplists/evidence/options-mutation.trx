@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="aa8d9325-b3e9-4a9d-9661-10ac9c29de3d" name="Martin@DESKTOP-CM8OBSG 2026-12-20 20:05:35" runUser="DESKTOP-CM8OBSG\Martin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-20T20:05:35.0497050+01:00" queuing="2026-12-20T20:05:35.0497054+01:00" start="2026-12-20T20:05:33.1953095+01:00" finish="2026-12-20T20:05:35.0527171+01:00" />
+  <TestSettings name="default" id="5960e490-1cbe-43c7-aee0-9e50e6430247">
+    <Deployment runDeploymentRoot="Martin_DESKTOP-CM8OBSG_2026-12-20_20_05_35" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="98f92c8f-8fbd-4510-9e3d-e0c0b5a50622" testId="62224fdf-6e5a-b8d0-3c24-33747c4a499e" testName="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: True)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:05:34.9771027+01:00" endTime="2026-12-20T20:05:34.9774106+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98f92c8f-8fbd-4510-9e3d-e0c0b5a50622">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Item not found in collection&#xD;
+Collection: ["--mutation-removed"]&#xD;
+Not found:  "--disable-custom-jumplist"</Message>
+          <StackTrace>   at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Boolean headless) in C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs:line 17&#xD;
+   at InvokeStub_ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f8a71bfa-2730-4e1c-991c-f05f8b5c1904" testId="6eaf422d-590c-ce08-04a4-a624934507cd" testName="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ReturnsIndependentOptions" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0130000" startTime="2026-12-20T20:05:34.9388772+01:00" endTime="2026-12-20T20:05:34.9694698+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8a71bfa-2730-4e1c-991c-f05f8b5c1904">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Item not found in collection&#xD;
+Collection: ["--mutation-removed"]&#xD;
+Not found:  "--disable-custom-jumplist"</Message>
+          <StackTrace>   at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ReturnsIndependentOptions() in C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs:line 31&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6f4ce442-2a92-4a7a-800a-9dcac2c328fe" testId="2c1ac1c4-deef-f73d-abe1-1ab5efdd947d" testName="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: False)" computerName="DESKTOP-CM8OBSG" duration="00:00:00.0010000" startTime="2026-12-20T20:05:34.9747618+01:00" endTime="2026-12-20T20:05:34.9768133+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f4ce442-2a92-4a7a-800a-9dcac2c328fe">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Item not found in collection&#xD;
+Collection: ["--mutation-removed"]&#xD;
+Not found:  "--disable-custom-jumplist"</Message>
+          <StackTrace>   at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Boolean headless) in C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs:line 17&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: False)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="2c1ac1c4-deef-f73d-abe1-1ab5efdd947d">
+      <Execution id="6f4ce442-2a92-4a7a-800a-9dcac2c328fe" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumTestLauncherTests" name="CreateLaunchOptions_ContainsRequiredArgumentAndHeadless" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ReturnsIndependentOptions" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="6eaf422d-590c-ce08-04a4-a624934507cd">
+      <Execution id="f8a71bfa-2730-4e1c-991c-f05f8b5c1904" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumTestLauncherTests" name="CreateLaunchOptions_ReturnsIndependentOptions" />
+    </UnitTest>
+    <UnitTest name="VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: True)" storage="c:\users\martin\appdata\local\temp\ci411-implement\videowebplayer.tests\bin\debug\net11.0\videowebplayer.tests.dll" id="62224fdf-6e5a-b8d0-3c24-33747c4a499e">
+      <Execution id="98f92c8f-8fbd-4510-9e3d-e0c0b5a50622" />
+      <TestMethod codeBase="C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\bin\Debug\net11.0\VideoWebPlayer.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="VideoWebPlayer.Tests.ChromiumTestLauncherTests" name="CreateLaunchOptions_ContainsRequiredArgumentAndHeadless" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="62224fdf-6e5a-b8d0-3c24-33747c4a499e" executionId="98f92c8f-8fbd-4510-9e3d-e0c0b5a50622" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6eaf422d-590c-ce08-04a4-a624934507cd" executionId="f8a71bfa-2730-4e1c-991c-f05f8b5c1904" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c1ac1c4-deef-f73d-abe1-1ab5efdd947d" executionId="6f4ce442-2a92-4a7a-800a-9dcac2c328fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="3" executed="3" passed="0" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.13]   Discovered:  VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.28]   Starting:    VideoWebPlayer.Tests&#xD;
+[xUnit.net 00:00:01.38]       Assert.Contains() Failure: Item not found in collection&#xD;
+[xUnit.net 00:00:01.38]       Collection: ["--mutation-removed"]&#xD;
+[xUnit.net 00:00:01.38]       Not found:  "--disable-custom-jumplist"&#xD;
+[xUnit.net 00:00:01.38]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.38]         C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs(31,0): at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ReturnsIndependentOptions()&#xD;
+[xUnit.net 00:00:01.38]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.38]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.39]       Assert.Contains() Failure: Item not found in collection&#xD;
+[xUnit.net 00:00:01.39]       Collection: ["--mutation-removed"]&#xD;
+[xUnit.net 00:00:01.39]       Not found:  "--disable-custom-jumplist"&#xD;
+[xUnit.net 00:00:01.39]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.39]         C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs(17,0): at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Boolean headless)&#xD;
+[xUnit.net 00:00:01.39]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:01.39]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:01.39]       Assert.Contains() Failure: Item not found in collection&#xD;
+[xUnit.net 00:00:01.39]       Collection: ["--mutation-removed"]&#xD;
+[xUnit.net 00:00:01.39]       Not found:  "--disable-custom-jumplist"&#xD;
+[xUnit.net 00:00:01.39]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.39]         C:\Users\Martin\AppData\Local\Temp\ci411-implement\VideoWebPlayer.Tests\ChromiumTestLauncherTests.cs(17,0): at VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Boolean headless)&#xD;
+[xUnit.net 00:00:01.39]            at InvokeStub_ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(Object, Span`1)&#xD;
+[xUnit.net 00:00:01.39]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:01.41]   Finished:    VideoWebPlayer.Tests (ID = '1f9959e5b1f5f07a356d53cc9ad5628feece05b4d731b944d402622c82abf2e7')&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Error" timestamp="2026-12-20T20:05:34.9742237+01:00">
+        <Text>[xUnit.net 00:00:01.38]     VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ReturnsIndependentOptions [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Error" timestamp="2026-12-20T20:05:34.9810644+01:00">
+        <Text>[xUnit.net 00:00:01.39]     VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-CM8OBSG" outcome="Error" timestamp="2026-12-20T20:05:34.9817119+01:00">
+        <Text>[xUnit.net 00:00:01.39]     VideoWebPlayer.Tests.ChromiumTestLauncherTests.CreateLaunchOptions_ContainsRequiredArgumentAndHeadless(headless: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

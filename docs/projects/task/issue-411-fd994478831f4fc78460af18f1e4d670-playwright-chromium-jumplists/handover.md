@@ -51,6 +51,9 @@
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---|---|---|---|---|
-| Guard-Korrektur | Codex Implementierung 2 | schritt-1-launcher-korrektur | aktiv | 2026-12-20 |
+| Guard-Korrektur | Codex Implementierung 2 | schritt-1-launcher-korrektur | pausiert | 2026-12-20 |
 
 Übernommen: verschachtelte Strings in Interpolationsausdrücken verdecken Starts. Nur Guard und Gegenbeispiele ändern; unabhängige Abnahme folgt.
+
+Erledigt: Gegenbeispiel selbst rot (1 Fehler/21 grün), konservativer Fix und Schutztests 25/25 grün; Debug 0 Fehler/0 Warnungen, Release 0 Fehler/138 vorhandene Warnungen. Details/Befehle/Belege in implementation.md und evidence/nested-interpolation-*. Offen: unabhängige Prüfung, vollständige Suite und Windows-Abnahme auf Endstand. Keine Browserstarts in dieser Phase, keine eigene Abnahme, kein Merge. Keine Änderungen außerhalb Guard/Gegenbeispiele/Dokumentation. Entscheidung: keine C#-String-/Kommentarausblendung, keine neue Abhängigkeit, keine Testdatei-Ausnahme.
+

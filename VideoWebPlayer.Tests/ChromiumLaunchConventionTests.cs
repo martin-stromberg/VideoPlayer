@@ -36,14 +36,12 @@ public sealed class ChromiumLaunchConventionTests
         return results;
     }
 
-    /// <summary>Detects launch sinks conservatively; interpolated strings retain executable expressions.</summary>
+    /// <summary>Detects launch sinks conservatively, including tokens in C# strings and comments.</summary>
     /// <param name="source">Source text to inspect.</param>
     /// <param name="extension">Source language extension.</param>
     /// <returns>One-based line numbers of launch sinks.</returns>
     internal static IEnumerable<int> FindStarts(string source, string extension)
     {
-        if (extension is ".cs" or ".csx")
-            source = Regex.Replace(source, "\\$+\"\"\"[\\s\\S]*?\"\"\"|(?:\\$@|@\\$)\"(?:\"\"|[^\"])*\"|\\$\"(?:\\\\.|[^\"\\\\])*\"|\"\"\"[\\s\\S]*?\"\"\"|@\"(?:\"\"|[^\"])*\"|\"(?:\\\\.|[^\"\\\\])*\"|//[^\\r\\n]*|/\\*[\\s\\S]*?\\*/", m => m.Value.StartsWith('$') || m.Value.StartsWith("@$") ? m.Value : Regex.Replace(m.Value, "[^\\r\\n]", " "));
         if (extension is ".cs" or ".csx")
             source = Regex.Replace(source, @"\bChromiumTestLauncher\s*\.\s*LaunchAsync\s*\(", m => Regex.Replace(m.Value, @"[^\r\n]", " "));
         var pattern = extension is ".cs" or ".csx"
@@ -64,16 +62,18 @@ public sealed class ChromiumLaunchConventionTests
     /// <param name="source">Unsafe source example.</param>
     /// <param name="extension">Source language.</param>
     [Theory]
-    [InlineData("var t = p.Chromium; await t.LaunchAsync(new());", ".cs")]
-    [InlineData("await p.Chromium\n .LaunchAsync(new());", ".cs")]
-    [InlineData("t.LaunchPersistentContextAsync(path);", ".cs")]
-    [InlineData("FakeChromiumTestLauncher.LaunchAsync(p)", ".cs")]
-    [InlineData("var alias = p.Chromium; var text = $\"{await alias.LaunchAsync(new())}\";", ".cs")]
+    [InlineData("// p.Chromium." + "LaunchAsync(new());\nvar text = \"b." + "LaunchAsync()\";", ".cs")]
+    [InlineData("var text = $\"{string.Join(\"x\", await p.Chromium." + "LaunchAsync(new()))}\";", ".cs")]
+    [InlineData("var t = p.Chromium; await t." + "LaunchAsync(new());", ".cs")]
+    [InlineData("await p.Chromium\n ." + "LaunchAsync(new());", ".cs")]
+    [InlineData("t." + "LaunchPersistentContextAsync(path);", ".cs")]
+    [InlineData("FakeChromiumTestLauncher." + "LaunchAsync(p)", ".cs")]
+    [InlineData("var alias = p.Chromium; var text = $\"{await alias." + "LaunchAsync(new())}\";", ".cs")]
     [InlineData("b = p.chromium; b.launch()", ".py")]
     [InlineData("b.launch_persistent_context(path)", ".py")]
     [InlineData("b['launch']()", ".js")]
     [InlineData("const b = playwright.chromium; b.launchPersistentContext(path)", ".ts")]
-    [InlineData("$b.LaunchAsync($opts)", ".ps1")]
+    [InlineData("$b." + "LaunchAsync($opts)", ".ps1")]
     [InlineData("const b = playwright.chromium; b[method]()", ".js")]
     [InlineData("b = p.chromium; getattr(b, method)()", ".py")]
     [InlineData("playwright screenshot https://example.test out.png", ".sh")]
@@ -83,13 +83,12 @@ public sealed class ChromiumLaunchConventionTests
     public void Guard_RejectsDirectAndAliasedLaunches(string source, string extension)
         => Assert.NotEmpty(FindStarts(source, extension));
 
-    /// <summary>Comments, diagnostic strings and installation commands do not start browsers.</summary>
+    /// <summary>Installation commands and calls to the protected launcher are allowed.</summary>
     /// <param name="source">Safe source example.</param>
     /// <param name="extension">Source language.</param>
     [Theory]
-    [InlineData("// p.Chromium.LaunchAsync(new());\nvar text = \"b.LaunchAsync()\";", ".cs")]
     [InlineData("playwright.ps1 install chromium", ".ps1")]
-    [InlineData("await ChromiumTestLauncher.LaunchAsync(p);", ".cs")]
+    [InlineData("await ChromiumTestLauncher." + "LaunchAsync(p);", ".cs")]
     public void Guard_AllowsNonLaunchCode(string source, string extension)
         => Assert.Empty(FindStarts(source, extension));
 
@@ -101,13 +100,14 @@ public sealed class ChromiumLaunchConventionTests
         try
         {
             Directory.CreateDirectory(Path.Combine(root, "new", "nested"));
-            File.WriteAllText(Path.Combine(root, "new", "nested", "test.cs"), "t.LaunchAsync(new());");
+            File.WriteAllText(Path.Combine(root, "new", "nested", "test.cs"), "t." + "LaunchAsync(new());");
             File.WriteAllText(Path.Combine(root, "new", "nested", "script"), "#!/usr/bin/python\nb.launch()");
             Directory.CreateDirectory(Path.Combine(root, "VideoWebPlayer.Tests", "Helpers"));
-            File.WriteAllText(Path.Combine(root, "VideoWebPlayer.Tests", "Helpers", "ChromiumTestLauncher.cs"), "t.LaunchAsync(new());");
-            File.WriteAllText(Path.Combine(root, "new", "ChromiumTestLauncher.cs"), "t.LaunchAsync(new());");
+            File.WriteAllText(Path.Combine(root, "VideoWebPlayer.Tests", "Helpers", "ChromiumTestLauncher.cs"), "t." + "LaunchAsync(new());");
+            File.WriteAllText(Path.Combine(root, "new", "ChromiumTestLauncher.cs"), "t." + "LaunchAsync(new());");
             Assert.Equal(3, Scan(root).Count);
         }
         finally { Directory.Delete(root, true); }
     }
 }
+

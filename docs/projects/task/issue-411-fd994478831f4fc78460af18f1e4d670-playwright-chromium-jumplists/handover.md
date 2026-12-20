@@ -46,3 +46,11 @@
 
 **Achtung**
 - Builds/Tests benötigen in dieser Umgebung erhöhten Zugriff auf NuGet/Browser/AppData. Keine ungeschützten Chromium-Baseline-Läufe, keine fremden Profile/Sprunglisten/Prozesse verändern. Testnachweis mit nicht parallelisierter Collection; externe parallele Browseraktivität vermeiden.
+
+### Zweite Nachbesserung
+
+| Schritt | Bearbeiter | Branch | Status | Seit |
+|---|---|---|---|---|
+| Guard-Korrektur | Codex Implementierung 2 | schritt-1-launcher-korrektur | aktiv | 2026-12-20 |
+
+Übernommen: verschachtelte Strings in Interpolationsausdrücken verdecken Starts. Nur Guard und Gegenbeispiele ändern; unabhängige Abnahme folgt.

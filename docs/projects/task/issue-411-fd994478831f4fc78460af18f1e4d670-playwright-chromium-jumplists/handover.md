@@ -10,8 +10,9 @@
 
 ## CI-Nachprüfung vom 2026-12-21
 
-- Status: aktiv; Bearbeiter Codex CI-Korrektur, unabhängige Nachprüfung folgt.
-- Frischer Build mit der CI-Warnungsregel reproduziert 11 xUnit1051-Fehler im neuen Windows-Test. Gezielte Korrektur der CancellationToken-Übergabe; keine Unterdrückung von Warnungen.
+- Status: pausiert; Bearbeiter Codex CI-Korrektur, unabhängige Nachprüfung folgt.
+- Frischer Build mit der CI-Warnungsregel reproduziert 9 xUnit1051- und 2 xUnit2031-Fehler im neuen Windows-Test. Gezielte Korrektur der CancellationToken-Übergabe; keine Unterdrückung von Warnungen.
+- CI-Korrektur umgesetzt: CancellationTokens und äquivalente Assert.Single-Prädikat-Overloads. Cleanup verwendet begründet ungekündigten Token. Strenger Debug-Rebuild und Release je 127 Warnungen/0 Fehler; browserfreie Schutztests 25/25 grün. Repro vor Fix: 11 Fehler. Bericht/Logs unter docs/features/task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists/ci-fix.md. Offen: unabhängige Nachprüfung; keine eigene Abnahme/kein Merge. Keine auftragsfremden Änderungen.
 - Historische Browser-/Vollsuiteabnahme bleibt dokumentiert. Endgültiger Abschluss erst nach strengem frischem Build und selektiver unabhängiger Nachprüfung.
 
 ## Ergebnis

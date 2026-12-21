@@ -1,0 +1,11 @@
+registration-abgleich.csv: Datenzeilen=147, eindeutige Pakete=147, Statusverteilung={'stabiler Nachfolger vorhanden': 26, 'aktuell': 119, 'scope-ausschluss (lokaler Feed)': 2}
+scan-outdated-transitive-workaround.txt: Paketzeilen=53, eindeutige Pakete=35
+list-all-transitive.txt: Paketzeilen=231, eindeutige Pakete=147
+Konsistenzprobe: scriptseitige stabile Nachfolger=26, im Workaround-Scan enthalten=26, fehlend=0
+scan-outdated-transitive-toolbug.txt: enthaelt Sequence-Fehler=True
+scan-restore.txt: vorhanden=True, Null-Befund-Text erkannt=False, Zeichen=123
+scan-vulnerable.txt: vorhanden=True, Null-Befund-Text erkannt=True, Zeichen=959
+scan-vulnerable-final.txt: vorhanden=True, Null-Befund-Text erkannt=True, Zeichen=959
+scan-deprecated.txt: vorhanden=True, Null-Befund-Text erkannt=True, Zeichen=959
+scan-deprecated-transitive.txt: vorhanden=True, Null-Befund-Text erkannt=True, Zeichen=959
+scan-outdated-direct.txt: vorhanden=True, Null-Befund-Text erkannt=False, Zeichen=1607

@@ -1,0 +1,27 @@
+VideoWebPlayer.Tests — Summary-Zeilen:
+Der Testlauf war erfolgreich.
+Gesamtzahl Tests: 3100
+     Bestanden: 3098
+    Übersprungen: 2
+ Gesamtzeit: 9,1849 Minuten
+
+SerilogFileTests:
+  Bestanden VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: "Production") [47 ms]
+  Bestanden VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesCategoryOverrides(environmentName: "Development") [20 ms]
+  Bestanden VideoWebPlayer.Tests.SerilogFileTests.FileSink_WritesDatedLogFile_WithExpectedVisibleAndHiddenMarkers [52 ms]
+  Bestanden VideoWebPlayer.Tests.SerilogFileTests.LogContextProperty_IsPresentOnCapturedLogEvent [24 ms]
+  Bestanden VideoWebPlayer.Tests.SerilogFileTests.FileSink_AppliesRetainedFileCountLimit_WhenOpeningFile [56 ms]
+
+Übersprungene Tests:
+[xUnit.net 00:03:00.17]     VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [SKIP]
+  Übersprungen VideoWebPlayer.Tests.DevicePlaylistE2ETests_Playback.PairedDevice_ReportsProgressForMovieWithoutCollection_ContinueWatchingListStillLoads [1 ms]
+[xUnit.net 00:03:08.66]     VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [SKIP]
+  Übersprungen VideoWebPlayer.Tests.Services.FfmpegToolDownloadServiceTests_Install.Run_OnUnix_SetsExecutableBit [1 ms]
+
+MarkdownLinkCheck.Tests — Summary-Zeilen:
+Der Testlauf war erfolgreich.
+Gesamtzahl Tests: 6
+     Bestanden: 6
+ Gesamtzeit: 0,9506 Sekunden
+
+Exit-Codes: build-debug=0 build-release=0 vulnerable=0 format=0 videowebplayer-tests=0 markdownlinkcheck-tests=0

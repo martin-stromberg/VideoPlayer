@@ -1,0 +1,20 @@
+grep Serilog.Sinks.File in csproj-Dateien:
+VideoWebPlayer/VideoWebPlayer.csproj:61:    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+
+git show --stat b534ccc1:
+b534ccc1 deps: Serilog.Sinks.File 7.0.0 -> 8.0.0 (Issue #419)
+ VideoWebPlayer/VideoWebPlayer.csproj | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Diff des Update-Commits:
+diff --git a/VideoWebPlayer/VideoWebPlayer.csproj b/VideoWebPlayer/VideoWebPlayer.csproj
+index 2f5b0beb..a33727b6 100644
+--- a/VideoWebPlayer/VideoWebPlayer.csproj
++++ b/VideoWebPlayer/VideoWebPlayer.csproj
+@@ -59,5 +59,5 @@
+     <PackageReference Include="Serilog.Settings.Configuration" Version="11.0.1" />
+     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2" />
+-    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
++    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="$(IdentityModelVersion)" />
+     <!-- Transitive Festlegung: Microsoft.AspNetCore.Authentication.JwtBearer 11.0.1 verlangt fuer

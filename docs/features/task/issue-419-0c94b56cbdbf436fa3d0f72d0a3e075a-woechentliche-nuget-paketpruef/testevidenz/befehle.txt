@@ -1,0 +1,20 @@
+Ausgeführte Kernbefehle des /run-tests-Laufs (2026-12-21, Arbeitsverzeichnis: Repository-Wurzel):
+
+1. dotnet build VideoPlayer.sln
+   Ergebnisprotokoll: build-debug.txt; Exit-Code: build-debug.exitcode.txt
+2. dotnet build VideoPlayer.sln -c Release
+   Ergebnisprotokoll: build-release.txt; Exit-Code: build-release.exitcode.txt
+3. dotnet list VideoPlayer.sln package --vulnerable --include-transitive
+   Ergebnisprotokoll: vulnerable-scan.txt; Exit-Code: vulnerable-scan.exitcode.txt
+4. dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error
+   Ergebnisprotokoll: format-verify.txt (bei Erfolg leer); Exit-Code: format-verify.exitcode.txt
+5. dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-build --logger "console;verbosity=normal" --collect "XPlat Code Coverage" --results-directory "<testevidenz>/coverage"
+   Ergebnisprotokoll: videowebplayer-tests.txt; Exit-Code: videowebplayer-tests.exitcode.txt
+6. dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj --no-build --logger "console;verbosity=normal"
+   Ergebnisprotokoll: markdownlinkcheck-tests.txt; Exit-Code: markdownlinkcheck-tests.exitcode.txt
+
+Zusätzlich ausgewertete, bereits vorhandene Scan-Artefakte des Implementierungslaufs:
+ergebnisse/scan-restore.txt, scan-vulnerable.txt, scan-vulnerable-final.txt, scan-deprecated.txt,
+scan-deprecated-transitive.txt, scan-outdated-direct.txt, scan-outdated-transitive-toolbug.txt,
+scan-outdated-transitive-workaround.txt, list-all-transitive.txt, registration-abgleich.csv.
+Auswertung: scan-evidence-verification.txt

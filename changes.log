@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 2026-12-21 — Wöchentliche NuGet-Paketprüfung (Issue #419)
+
+- Reine Wartung ohne fachliche Änderung: Vollständige Prüfung aller direkten und transitiven NuGet-Abhängigkeiten (147 eindeutige Pakete, paketweise gegen die nuget.org-Registration abgeglichen); einziges umgesetztes Update ist `Serilog.Sinks.File` 7.0.0 → 8.0.0 — der Major-Sprung erklärt sich aus der Konsolidierung ins serilog-Monorepo, die Release Notes enthalten keine relevanten Breaking Changes, Lizenz (Apache-2.0) und Kompatibilität mit `Serilog.AspNetCore` 11.0.1 sind verifiziert. Logging-Verhalten, Konfiguration und UI bleiben unverändert.
+- Begründet zurückgestellt bleiben `QRCoder` 1.10.0 und `Microsoft.Playwright` 1.66.1 (Reifezeit zum Bewertungsdatum nicht erfüllt; bei Playwright zusätzlich dokumentierte Breaking Changes der 1.66-Linie) sowie `SQLitePCLRaw.lib.e_sqlite3` (nur Pre-release-Nachfolger); `SharpCompress` 1.0.0 ist als unlisted/deprecated verifiziert. Vulnerable- und Deprecated-Scans ohne Befund; die bestehenden Security-/Konsistenz-Pins bleiben nachweislich erforderlich.
+
 ## 2026-12-20 — Playwright-Chromium ohne Windows-Sprunglisten (Issue #411)
 
 - Temporäre Chromium-Starts verwenden zentral `--disable-custom-jumplist`, damit automatisierte Browserläufe keine zugehörigen Windows-Sprunglisten hinterlassen. Browserfreie Konventionsprüfungen und ein isolierter Windows-Systemtest sichern den Startpfad ab; die technische Dokumentation erläutert lokale Prüfung und Laufzeitbelege.

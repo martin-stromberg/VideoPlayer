@@ -123,6 +123,8 @@ dotnet test tools/MarkdownLinkCheck.Tests/MarkdownLinkCheck.Tests.csproj
 
 Die `VideoWebPlayer.Tests`-Suite ist in zwei Lanes getrennt: die deterministische reguläre Lane (`--filter "Category!=E2E&Category!=OsInterface"`, blockierend, Coverage-Gate) und die best-effort-OS-Lane (`--filter "Category=OsInterface"`: Browser-E2E via Playwright, echte Prozesse/Ports/Dateibanken). Tagging-Konvention, Flaky-Einmal-Retry und Flake-Statistik: [docs/help/stabilitaet/os-interface-tests.md](./docs/help/stabilitaet/os-interface-tests.md).
 
+Chromium-Starts in Tests verwenden den gemeinsamen `ChromiumTestLauncher`, der das Pflichtflag `--disable-custom-jumplist` setzt und damit Windows-Custom-Jump-Lists für temporäre Testprofile unterbindet. `ChromiumLaunchConventionTests` prüft die Einhaltung dieser Konvention; der separate Windows-OS-Test prüft den tatsächlichen Browserstart und den Shell-Zustand.
+
 Der versionierte Pre-Commit-Hook unter `.githooks/pre-commit` blockiert direkte Commits auf `main`/`staging` und führt Übersetzungsprüfung, Secret-Scan und Markdown-Linkcheck aus. Details zur Aktivierung stehen in [docs/GUIDE_Installation.md](./docs/GUIDE_Installation.md).
 
 ## Lizenz

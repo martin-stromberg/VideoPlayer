@@ -66,7 +66,7 @@ public sealed class SeasonalGenresE2ETests : IAsyncLifetime
         await SeedAsync();
         playwright = await Playwright.CreateAsync();
         // A missing browser is a failed test, never a silent successful skip.
-        browser = await playwright.Chromium.LaunchAsync(new() { Headless = true });
+        browser = await ChromiumTestLauncher.LaunchAsync(playwright);
         context = await browser.NewContextAsync();
         page = await context.NewPageAsync();
         page.SetDefaultTimeout(30_000);

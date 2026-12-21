@@ -4,7 +4,7 @@
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1: staging integrieren | Codex | `task/issue-410-f7dae0c1593a4c3b99b9fdfd055aac44-woechentliche-nuget-paketpruef-schritt-1-staging-konflikte` | aktiv | 2026-12-21 |
+| 1: staging integrieren | Codex | `task/issue-410-f7dae0c1593a4c3b99b9fdfd055aac44-woechentliche-nuget-paketpruef-schritt-1-staging-konflikte` | pausiert | 2026-12-21 |
 | Unabhängige Nachprüfung | frischer Codex-Prüfer | eigener Prüfworktree | vorgesehen | 2026-12-21 |
 
 ## Auftrag und Ausgangsstand
@@ -20,3 +20,9 @@ Nutzerauftrag: Konflikte in https://github.com/martin-stromberg/VideoPlayer/pull
 ## Offen
 
 Konflikt lösen, tatsächlichen Merge unabhängig prüfen, Push-Hooks ausführen, alle aktuellen PR-Actions abwarten. Bei Erfolg Merge nach staging; erforderliche Adminrechte sind über den bereits eingerichteten Eigentümerzugang verfügbar. Keine globale Anmeldekonfiguration ändern, keine Tokens ausgeben. Main-Promotion nicht mergen.
+
+## Übergabe der Konfliktauflösung
+
+- Einziger Textkonflikt in changes.log gelöst: Eintrag #411 vom 20.12. vor Eintrag #410 vom 19.12.; beide Blöcke unverändert erhalten.
+- Eigene strukturelle Kontrolle: alle drei Paketprojektdateien und Release Notes exakt wie PR-Head 9f3941dc; C#-/Razor-/JS-/TS-Dateien exakt wie staging 49db7355. Keine zusätzliche Produkt-/Testcodeänderung.
+- Restore erfolgreich. Merge wird als eigener Schritt-Commit gesichert; frische unabhängige Nachprüfung und sämtliche aktuellen Checks stehen noch aus. Keine eigene Abnahme geschrieben.

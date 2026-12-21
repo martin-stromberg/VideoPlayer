@@ -46,7 +46,7 @@ public sealed class AccountRegisterPageE2ETests : IAsyncLifetime
         _serverUrl = addressFeature!.Addresses.First().TrimEnd('/');
 
         _playwright = await Playwright.CreateAsync();
-        _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+        _browser = await ChromiumTestLauncher.LaunchAsync(_playwright);
         _context = await _browser.NewContextAsync(new BrowserNewContextOptions
         {
             ViewportSize = new ViewportSize { Width = 1280, Height = 720 }

@@ -4,8 +4,8 @@
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1: staging integrieren | Codex | `task/issue-410-f7dae0c1593a4c3b99b9fdfd055aac44-woechentliche-nuget-paketpruef-schritt-1-staging-konflikte` | pausiert | 2026-12-21 |
-| Unabhängige Nachprüfung | frischer Codex-Prüfer | eigener Prüfworktree | vorgesehen | 2026-12-21 |
+| 1: staging integrieren | Codex | `task/issue-410-f7dae0c1593a4c3b99b9fdfd055aac44-woechentliche-nuget-paketpruef-schritt-1-staging-konflikte` | fertig | 2026-12-21 |
+| Unabhängige Nachprüfung | frischer Codex-Prüfer | eigener Prüfworktree | fertig | 2026-12-21 |
 
 ## Auftrag und Ausgangsstand
 
@@ -26,3 +26,8 @@ Konflikt lösen, tatsächlichen Merge unabhängig prüfen, Push-Hooks ausführen
 - Einziger Textkonflikt in changes.log gelöst: Eintrag #411 vom 20.12. vor Eintrag #410 vom 19.12.; beide Blöcke unverändert erhalten.
 - Eigene strukturelle Kontrolle: alle drei Paketprojektdateien und Release Notes exakt wie PR-Head 9f3941dc; C#-/Razor-/JS-/TS-Dateien exakt wie staging 49db7355. Keine zusätzliche Produkt-/Testcodeänderung.
 - Restore erfolgreich. Merge wird als eigener Schritt-Commit gesichert; frische unabhängige Nachprüfung und sämtliche aktuellen Checks stehen noch aus. Keine eigene Abnahme geschrieben.
+
+## Freigabe und Veröffentlichung
+
+- Unabhängige Nachprüfung erfüllt; acceptance-konflikt-pr-416.md. Eigene Prüfergebnisse: Debug/Release je0Fehler, Format0,25Schutztests und1echterWindowslauf grün. Keine zusätzlich manuell geänderte Produkt-/Testlogik oder Paketversion.
+- Bearbeiter Veröffentlichung: Codex, Status aktiv. Nächste Schritte: Push-Hooks vollständig ausführen, neue PR-Actions für den aktualisierten Head abwarten, dann nach staging mergen. Vorhandenes Closes #410 bleibt erhalten. Keine ungeprüfte Admin-Ausnahme von CI-Fehlern.

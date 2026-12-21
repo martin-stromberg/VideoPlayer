@@ -71,7 +71,7 @@ public abstract class MediaBoxContextMenuE2ETestBase : IAsyncLifetime
         try
         {
             _playwright = await Playwright.CreateAsync();
-            _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+            _browser = await ChromiumTestLauncher.LaunchAsync(_playwright);
             _context = await _browser.NewContextAsync();
             Page = await _context.NewPageAsync();
             Page.SetDefaultTimeout(30_000);

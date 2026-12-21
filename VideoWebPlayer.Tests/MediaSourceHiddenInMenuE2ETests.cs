@@ -81,7 +81,7 @@ public sealed class MediaSourceHiddenInMenuE2ETests : IAsyncLifetime
         try
         {
             _playwright = await Playwright.CreateAsync();
-            _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+            _browser = await ChromiumTestLauncher.LaunchAsync(_playwright);
             _context = await _browser.NewContextAsync();
             _page = await _context.NewPageAsync();
             _page.SetDefaultTimeout(120_000);

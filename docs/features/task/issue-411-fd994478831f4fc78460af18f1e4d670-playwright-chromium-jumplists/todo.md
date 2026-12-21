@@ -15,4 +15,5 @@ Branch: `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jum
 | [x] | 9b | Abhängigkeiten/Lizenzen prüfen | license-check.md |
 | [x] | 10 | Builds, Tests und kontrollierte Windows-Abnahme | test-results.md |
 | [x] | 12 | Dokumentation, README und Release Notes | Repository |
+| [x] | CI | Frischen strengen Build und unabhängigen Windows-Lauf abschließen | ci-verification.md |
 | [x] | Abschluss | Artefakte sichern und Änderung committen | Git |

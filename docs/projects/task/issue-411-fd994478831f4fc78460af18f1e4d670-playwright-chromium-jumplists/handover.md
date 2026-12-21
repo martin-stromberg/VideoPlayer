@@ -6,14 +6,14 @@
 |---------|------------|--------|--------|------|
 | Koordination | Codex | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists` | fertig | 2026-12-20 |
 | 1: Umsetzung und Nachbesserungen | Codex Implementierung / Implementierung 2 | Schritt-Branches `-schritt-1-launcher` und `-schritt-1-launcher-korrektur` | fertig | 2026-12-20 |
-| Unabhängige Prüfung | Codex Prüfagenten (getrennte Worktrees, frischer Kontext) | Code-Endstand `6b37fdf5` | fertig | 2026-12-20 |
+| Unabhängige Prüfung | Codex Prüfagenten (getrennte Worktrees, frischer Kontext) | Code-Endstand `12111dec` | fertig | 2026-12-20 |
 
 ## CI-Nachprüfung vom 2026-12-21
 
-- Status: pausiert; Bearbeiter Codex CI-Korrektur, unabhängige Nachprüfung folgt.
+- Status: fertig; Bearbeiter Codex CI-Korrektur und frischer unabhängiger Prüfer.
 - Frischer Build mit der CI-Warnungsregel reproduziert 9 xUnit1051- und 2 xUnit2031-Fehler im neuen Windows-Test. Gezielte Korrektur der CancellationToken-Übergabe; keine Unterdrückung von Warnungen.
-- CI-Korrektur umgesetzt: CancellationTokens und äquivalente Assert.Single-Prädikat-Overloads. Cleanup verwendet begründet ungekündigten Token. Strenger Debug-Rebuild und Release je 127 Warnungen/0 Fehler; browserfreie Schutztests 25/25 grün. Repro vor Fix: 11 Fehler. Bericht/Logs unter docs/features/task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists/ci-fix.md. Offen: unabhängige Nachprüfung; keine eigene Abnahme/kein Merge. Keine auftragsfremden Änderungen.
-- Historische Browser-/Vollsuiteabnahme bleibt dokumentiert. Endgültiger Abschluss erst nach strengem frischem Build und selektiver unabhängiger Nachprüfung.
+- CI-Korrektur umgesetzt: CancellationTokens und äquivalente Assert.Single-Prädikat-Overloads. Cleanup verwendet begründet ungekündigten Token. Strenger Debug-Rebuild und Release je 127 Warnungen/0 Fehler; browserfreie Schutztests 25/25 grün. Repro vor Fix: 11 Fehler. Bericht/Logs unter docs/features/task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists/ci-fix.md. Unabhängig nachgeprüft und ohne Konflikt integriert. Keine auftragsfremden Änderungen.
+- Historische Browser-/Vollsuiteabnahme bleibt dokumentiert. Ergänzende unabhängige Abnahme: [acceptance-schritt-1-ci.md](acceptance-schritt-1-ci.md), **Erfüllt**. Frischer strenger Debug-Rebuild und Release jeweils 127 Bestandswarnungen/0 Fehler; 26/26 Fälle einschließlich echtem headed Windows-Lauf grün. Letzter Lauf: 204 Sprunglistendateien vor und nachher exakt unverändert, eigenes Profil entfernt.
 
 ## Ergebnis
 
@@ -34,7 +34,7 @@
 
 ## Historie und Dokumentation
 
-- Ausgangscommit `cd5ffaab`; geprüfter Code `6b37fdf5`; konfliktfreie Integration `a9f7a034`.
+- Ausgangscommit `cd5ffaab`; geprüfter Code nach CI-Korrektur `12111dec`; beide Integrationen ohne Konflikte.
 - Vollständige unabhängige Testprotokolle/Manifeste: Sicherungscommit `8b771236`; Umsetzungsbelege bleiben ebenfalls in der Git-Historie erhalten.
 - Abschlussindex: `docs/projects/archiv/chromium-jumplists-411.md` (mit Erhaltungscommit nach abschließender Sicherung).
 - Technische Konvention und lokale Befehle: `docs/help/stabilitaet/os-interface-tests.md`; README und changes.log ergänzt. Interne Teständerung benötigt keinen Eintrag in den Endanwender-Release-Notes.

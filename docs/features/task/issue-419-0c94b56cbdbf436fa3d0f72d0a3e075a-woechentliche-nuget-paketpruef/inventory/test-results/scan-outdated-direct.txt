@@ -1,0 +1,25 @@
+  Wiederherzustellende Projekte werden ermittelt...
+  Alle Projekte sind für die Wiederherstellung auf dem neuesten Stand.
+
+Die folgenden Quellen wurden verwendet:
+   https://api.nuget.org/v3/index.json
+   D:\Repositories\softwareschmiede\0c94b56c-bdbf-436f-a3d0-f72d0a3e075a\lib\packages
+
+Für das Projekt "VideoWebPlayer" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net11.0]: 
+   Paket oberster Ebene      Angefordert   Aufgelöst    Neueste                      
+   > msTools.Backup          1.1.0-RC.4    1.1.0-RC.4   Nicht in den Quellen gefunden
+   > msTools.Updater         1.0.0-rc.1    1.0.0-rc.1   Nicht in den Quellen gefunden
+   > QRCoder                 1.9.0         1.9.0        1.10.0                       
+   > Serilog.Sinks.File      7.0.0         7.0.0        8.0.0                        
+
+Für das angegebene Projekt "VideoWebPlayer.Client" liegen gemäß den aktuellen Quellen keine Updates vor.
+Für das Projekt "VideoWebPlayer.Tests" liegen die folgenden Updates für zugehörige Pakete vor.
+   [net11.0]: 
+   Paket oberster Ebene        Angefordert   Aufgelöst    Neueste                      
+   > Microsoft.Playwright      1.65.2        1.65.2       1.66.1                       
+   > msTools.Updater           1.0.0-rc.1    1.0.0-rc.1   Nicht in den Quellen gefunden
+
+Für das angegebene Projekt "MarkdownLinkCheck" liegen gemäß den aktuellen Quellen keine Updates vor.
+Für das angegebene Projekt "MarkdownLinkCheck.Tests" liegen gemäß den aktuellen Quellen keine Updates vor.
+Für das angegebene Projekt "SecretScan" liegen gemäß den aktuellen Quellen keine Updates vor.

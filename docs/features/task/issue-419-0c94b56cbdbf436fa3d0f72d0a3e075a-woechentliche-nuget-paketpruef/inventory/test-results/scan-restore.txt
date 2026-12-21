@@ -1,0 +1,5 @@
+  Wiederherzustellende Projekte werden ermittelt...
+  "D:\Repositories\softwareschmiede\0c94b56c-bdbf-436f-a3d0-f72d0a3e075a\tools\SecretScan\SecretScan.csproj" wiederhergestellt (in 73 ms.).
+  "D:\Repositories\softwareschmiede\0c94b56c-bdbf-436f-a3d0-f72d0a3e075a\tools\MarkdownLinkCheck\MarkdownLinkCheck.csproj" wiederhergestellt (in 73 ms.).
+  "D:\Repositories\softwareschmiede\0c94b56c-bdbf-436f-a3d0-f72d0a3e075a\tools\MarkdownLinkCheck.Tests\MarkdownLinkCheck.Tests.csproj" wiederhergestellt (in 497 ms.).
+  3 von 6 Projekten sind für die Wiederherstellung auf dem neuesten Stand.

@@ -236,6 +236,62 @@ Bleibt der Fehler bestehen oder meldet der Analyzer Schwellwert-Überschreitung,
 gilt die Quarantäne-Regel oben. Fehler in der regulären Lane werden niemals
 wiederholt — sie gelten immer als Regression.
 
+## Chromium-Starts ohne Windows-Sprunglisten
+
+Alle temporären Playwright-Chromium-Starts in Tests und unterstützendem
+Repository-Code führen über `ChromiumTestLauncher.LaunchAsync(playwright)` in
+`VideoWebPlayer.Tests/Helpers/ChromiumTestLauncher.cs`. Der Standard ist
+`headless: true`; für sichtbare Browser wird `headless: false` übergeben.
+`CreateLaunchOptions` erzeugt pro Aufruf frische Optionen mit dem Pflichtargument
+`--disable-custom-jumplist`. Browser und Playwright-Instanz bleiben im Besitz des
+Aufrufers und müssen von ihm geschlossen werden. Der Helfer ist auf diese
+Startkonvention beschränkt.
+
+`ChromiumTestLauncherTests` prüft die Optionen ohne Browserstart.
+`ChromiumLaunchConventionTests` sichert ebenfalls browserfrei ab, dass Startstellen
+den zentralen Helfer verwenden. Der Guard durchsucht unterstützte Quell- und
+Skriptdateien rekursiv, einschließlich neuer Verzeichnisse, Build-/Workflow-Dateien
+und endungsloser Shebang-Skripte. Buildausgaben, Abhängigkeiten und eingebundene
+Webbibliotheken werden ausgelassen; nur der exakte Pfad des zentralen Launchers
+ist als Startimplementierung ausgenommen.
+
+Die Prüfung ist bewusst konservativ und tokenbasiert: Sie meldet auch passende
+Starttokens in Strings und Kommentaren sowie direkte, mehrzeilige und aliasierte
+Startaufrufe und persistente Starts. Sie erfasst außerdem Playwright-CLI-Starts
+mit `screenshot`, `pdf`, `open` und `codegen`, einschließlich `playwright.ps1`
+mit Pfaden in Anführungszeichen. `playwright.ps1 install chromium` bleibt erlaubt.
+Ein Treffer verlangt eine Prüfung der Fundstelle; der Guard ist keine vollständige
+Sprachanalyse. Beispiele mit unerlaubten Starttokens müssen gegebenenfalls wie in
+den Guard-Tests aus Teilstrings aufgebaut werden.
+
+### Kontrollierter Windows-Systemtest
+
+`ChromiumJumpListWindowsTests.ProtectedLaunch_OnWindows_DoesNotCreateProfileJumpLists`
+ist als `OsInterface` markiert, läuft in einer nicht parallelisierten Collection
+und wird außerhalb von Windows übersprungen. Für einen aussagekräftigen lokalen
+Nachweis keine anderen Browserläufe oder Shell-Aktivitäten gleichzeitig starten:
+
+```powershell
+dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj -c Release --filter "FullyQualifiedName~ChromiumJumpListWindowsTests"
+```
+
+Der Test startet Chromium sichtbar über den Helfer, liest die tatsächliche
+Prozesskommandozeile über PowerShell/CIM und prüft Pflichtflag, fehlendes
+Headless-Flag und vorhandenes temporäres Profil. Er öffnet eine lokale Datenseite,
+prüft deren Titel, schließt den Browser und prüft die Entfernung des Profils.
+Vorher sowie dreimal nach dem Schließen werden Existenz, Dateipfade,
+Änderungszeiten, Größen und SHA-256-Hashes in
+`%AppData%/Microsoft/Windows/Recent/CustomDestinations` verglichen. Jede Änderung
+lässt den Test fehlschlagen, weil die Zuordnung dann mehrdeutig ist; in diesem
+Fall die Belege prüfen und den Lauf isoliert wiederholen. Vorhandene Shell-Dateien
+werden weder gelöscht noch verändert.
+
+Die Laufzeitbelege liegen pro Lauf unter
+`TestResults/chromium-jumplists/windows-<UTC-Zeitstempel>/`: `before.json`,
+`run.json` (Versionen, Prozess und effektive Argumente), `page.txt`,
+`cleanup.json` und `after-0.json` bis `after-2.json`. Diese Dateien sind über
+`TestResults/` Git-ignoriert und werden nicht als Quelldokumentation eingecheckt.
+
 ## Cleanup-Konvention (`TempDirectoryCleanup`)
 
 Fixture-Dispose darf einen Assertion-Fehler nie überdecken. Für Temp-Verzeichnisse

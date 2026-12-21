@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## 2026-12-20 — Playwright-Chromium ohne Windows-Sprunglisten (Issue #411)
+
+- Temporäre Chromium-Starts verwenden zentral `--disable-custom-jumplist`, damit automatisierte Browserläufe keine zugehörigen Windows-Sprunglisten hinterlassen. Browserfreie Konventionsprüfungen und ein isolierter Windows-Systemtest sichern den Startpfad ab; die technische Dokumentation erläutert lokale Prüfung und Laufzeitbelege.
+
 ## 2026-12-19 — Wöchentliche NuGet-Paketprüfung (Issue #410)
 
 - Wöchentlicher NuGet-Prüfzyklus auf dem inzwischen auf .NET 11 migrierten `staging`-Stand: Die ursprünglich auf dem .NET-10-Prüfstand geplanten Microsoft-/Serilog-Sicherheits- und Zugpaket-Updates sind dort bereits durch die .NET-11-Migration enthalten (Microsoft-Zugpaket 11.0.1, Serilog 11.0.1, `Serilog.Sinks.Console` 6.1.2 sowie die transitive Absicherung von `Microsoft.Bcl.Cryptography` und `Microsoft.Extensions.Validation`). Sie werden durch diesen Zyklus bewusst nicht zurückgeworfen.

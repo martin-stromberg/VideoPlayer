@@ -8,6 +8,12 @@
 | 1: Umsetzung und Nachbesserungen | Codex Implementierung / Implementierung 2 | Schritt-Branches `-schritt-1-launcher` und `-schritt-1-launcher-korrektur` | fertig | 2026-12-20 |
 | Unabhängige Prüfung | Codex Prüfagenten (getrennte Worktrees, frischer Kontext) | Code-Endstand `6b37fdf5` | fertig | 2026-12-20 |
 
+## CI-Nachprüfung vom 2026-12-21
+
+- Status: aktiv; Bearbeiter Codex CI-Korrektur, unabhängige Nachprüfung folgt.
+- Frischer Build mit der CI-Warnungsregel reproduziert 11 xUnit1051-Fehler im neuen Windows-Test. Gezielte Korrektur der CancellationToken-Übergabe; keine Unterdrückung von Warnungen.
+- Historische Browser-/Vollsuiteabnahme bleibt dokumentiert. Endgültiger Abschluss erst nach strengem frischem Build und selektiver unabhängiger Nachprüfung.
+
 ## Ergebnis
 
 - Alle 19 vorhandenen Chromium-Starts verwenden `ChromiumTestLauncher`; dieser setzt immer `--disable-custom-jumplist`.

@@ -36,7 +36,10 @@ public sealed class ChromiumJumpListWindowsTests
             var pid = Assert.Single(processes.GetProperty("processInfo").EnumerateArray(), p => p.GetProperty("type").GetString() == "browser").GetProperty("id").GetInt32();
             using var query = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("powershell.exe")
             {
-                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
                 ArgumentList = { "-NoProfile", "-Command", $"(Get-CimInstance Win32_Process -Filter 'ProcessId = {pid}').CommandLine" }
             }) ?? throw new InvalidOperationException("Cannot query browser process");
             var command = (await query.StandardOutput.ReadToEndAsync(cancellationToken)).Trim();

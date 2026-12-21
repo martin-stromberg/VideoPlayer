@@ -42,3 +42,11 @@
 ## Änderungen außerhalb des Auftrags
 
 Keine auftragsfremden Produktcodeänderungen. Ein defekter Link im eigenen Planungsartefakt wurde für den Commit-Hook in einen Klartextverweis korrigiert. Das fremd zugeordnete unversionierte Baselinelog wurde nach automatischer Ablehnung nicht übernommen. Die akzeptierten technischen Nachbesserungen und Runtime-Ablagekorrektur sind getrennt committed.
+
+## Veröffentlichung ab 2026-12-21
+
+- Bearbeiter: Codex; Status: aktiv. Nutzerauftrag: PR gegen `staging`, Konflikte beheben, sämtliche Actions prüfen, bei Erfolg Admin-Merge und Pre-Release abwarten; Ursachen von Fehlern korrigieren.
+- Closing-Tag im PR: `Closes #411`. Kein Merge des anschließenden Promotion-PR nach `main` beauftragt.
+- Startstand: `origin/staging` = `cd5ffaab`, Featurebranch ohne Rückstand und konfliktfrei. Vorhandener anderer PR #416 gehört nicht zu diesem Auftrag und wird nicht geändert.
+- Quelle für den Ablauf: `docs/STAGING_WORKFLOW.md`. Die frühere Implementierungs- und Abnahmehistorie bleibt unverändert erhalten.
+- PR und Workflow-Läufe sind über GitHub anhand dieses Featurebranches eindeutig auffindbar. Veröffentlichung erst nach erfolgreicher Prüfung als abgeschlossen melden.

@@ -11,8 +11,8 @@
 | Schritt | Bearbeiter | Branch | Status |
 |---------|------------|--------|--------|
 | Veröffentlichung koordinieren | Codex | Aufgabenbranch | aktiv |
-| CI-Formatierung | Codex Format-Korrektur | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists-schritt-1-ci-format` | pausiert |
-| Unabhängige Format-Nachprüfung | frischer Codex-Prüfer | eigener Prüfworktree | vorgesehen |
+| CI-Formatierung | Codex Format-Korrektur | `task/issue-411-fd994478831f4fc78460af18f1e4d670-playwright-chromium-jumplists-schritt-1-ci-format` | fertig |
+| Unabhängige Format-Nachprüfung | frischer Codex-Prüfer | eigener Prüfworktree | fertig |
 
 Keine Formatregeln, Warnungen oder Tests unterdrücken. Nur die gemeldete Formatierung korrigieren; Codeverhalten und Testaussagen bleiben erhalten. Nach Nachprüfung Push, vollständige neue Actions und Admin-Merge; anschließend Pre-Release prüfen. Promotion nach main nicht beauftragt.
 
@@ -25,3 +25,4 @@ Keine Formatregeln, Warnungen oder Tests unterdrücken. Nur die gemeldete Format
 - `dotnet format VideoPlayer.sln --verify-no-changes --no-restore --severity error`: Exit 0, gesamte Solution ohne Formatdiagnosen.
 - Whitespace-normalisierter Vergleich von `git show HEAD:VideoWebPlayer.Tests/ChromiumJumpListWindowsTests.cs` und Arbeitsdatei (`-replace '\s',''`, case-sensitiv): identisch, Exit 0. `git diff -w --exit-code -- '*.cs'` bleibt wegen der Zeilenaufteilung ungleich leer; Git ignoriert damit keine Zeilengrenzen. Der konkrete Minimaldiff muss daher zusätzlich gelesen werden.
 - Keine Unit-/Browsertests für diese reine Formatkorrektur ausgeführt. Offene Schritte: unabhängige Lesenachprüfung, Integration durch Koordination, Pre-Push-Hook und vollständige GitHub Actions. Keine eigene Abnahme, kein Push/Merge/PR durch den Implementierer.
+Unabhängige Nachprüfung durch frischen Prüfer erfüllt: eigener Restore und vollständiger Solution-Formatcheck Exit 0; nur Trenn-Leerraum der vier Properties geändert. Bericht: acceptance-pr-format.md. Die Regeln, Optionen und Testaussagen sind unverändert. Nächster Schritt: erneuter Push und neue Actions für PR #417.

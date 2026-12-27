@@ -54,9 +54,44 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1: Race-Fix, Audit-Korrekturen und Regression | Codex Implementierung | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp-schritt-1-race-fix` | aktiv | 2026-12-27 |
+| 1: Race-Fix, Audit-Korrekturen und Regression | Codex Implementierung | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp-schritt-1-race-fix` | pausiert | 2026-12-27 |
 
 - Planung abgeschlossen und unabhängig nachgeprüft: `plan-check.md`, Status Plan vollständig. Erste Runde nur formaler Scope-Status, korrigiert.
 - Umsetzung in eigenem Worktree; Hauptagent koordiniert. Kein anderer aktiver Bearbeiter für Schritt 1.
 - Planungsartefakte unter docs/features/ mit entsprechendem Aufgabenbranchnamen; technisch keine offenen Fragen. Frischer Prüflauf nach Umsetzung erforderlich.
 - Ursprungsrepo: `dotnet restore VideoPlayer.sln --ignore-failed-sources` Exit 0. Inventar-Worktree hatte zuvor ausschließlich einen NuGet.Config-Sandboxfehler, keine ausgeführten Tests.
+
+## Übergabestand Schritt 1: Implementierung zur unabhängigen Prüfung
+
+- **Stand vom:** 2026-12-27; Basis `cdc5b422`.
+- **Bearbeiter:** Codex Implementierung; exklusiver Worktree `C:/Users/Martin/AppData/Local/Temp/issue403-impl`.
+- **Erledigt:** Synchronisierter Eventpuffer, gepaarte Warmup-Responses,
+  benannte Handler/finally/geordneter Aufnahmeabschluss, finale 404-Prüfung
+  nach allen DOM-Abfragen; sämtliche Audit-Assertion-/Diagnoseraces in den
+  geplanten acht Diagnoseklassen; vollständiges Playlistbild-Fenster;
+  methodisch nur Warmup neu Flaky; Off-Air-Prädikat complete und positive Breite.
+  Hilfe-Audit/Re-Entry vorbereitet.
+- **Nachweise:** Kompilierende erste rote Collectionregression, danach grün;
+  zusätzliche Mutation am final integrierten Assert-Pfad erneut Collectionfehler.
+  Reale Browser-404 vor erster200, nach200 und innerhalb finalem Hintcheck;
+  echtes verzögertes/defektes Bild. Drei Fokus-Primärläufe jeweils61/61,
+  finale Regressionen/Browser/Konventionen45/45, Markdown6/6;
+  Debug und Release Build0Fehler. Temporäre Mutationen4/4 erwartete Fehler,
+  bytegenau zurückgenommen. Kein Fokus-Primär-Flake/Retry.
+- **Entscheidungen:** Bestehende fachliche Assertions/Filter/Zeitfenster erhalten.
+  Snapshot ist intern eine Arraykopie hinter IReadOnlyList. Readonly-Rückgabetyp
+  erlaubt den kompilierenden Live-List-Mutationsnachweis. Browser-Negativtests
+  verwenden denselben privaten Warmup-Prüfpfad mit kontrollierten Hookpunkten.
+- **Offen:** Frische Plan-/Code-/Lizenz-/Test-/Dokumentationsprüfung einschließlich
+  vollständiger Hauptsuite und unabhängiger Schlussabnahme. Schritt damit noch
+  nicht gemäß Definition of Done fertig; Implementierer schreibt keinen eigenen
+  Abnahmebericht. Zehn erfolgreiche OS-Primärläufe bleiben Re-Entry-Aufgabe.
+- **Außerhalb des Auftrags:** Keine Produkt-, Paket-, Schema-, Backup-, CI- oder
+  Retryänderungen. README/Release Notes ohne passende Produktänderung unverändert;
+  Testwartung steht in bestehender Stabilitätsdokumentation.
+- **Wiederaufnahme:** Exakte Befehle/Filter/Zähler in
+  [implementation.md](../../../features/task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp/implementation.md).
+  Logs/TRX/Prozessnachweis ignoriert unter `TestResults/issue403/` im Worktree.
+  Benutzer-NuGet/Browser-Zugriff erfordert hier eskalierten Toollauf. Unveränderte
+  Hooks nutzen Python aus `C:/Users/Martin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python`
+  über den Prozess-PATH; keine Hookumgehung.

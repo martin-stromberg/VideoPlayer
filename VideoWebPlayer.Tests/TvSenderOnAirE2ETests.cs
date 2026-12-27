@@ -99,7 +99,7 @@ public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
         await Expect(Page.Locator("#live-tv-off-air")).ToBeVisibleAsync(
             new LocatorAssertionsToBeVisibleOptions { Timeout = 30_000 });
         await Page.WaitForFunctionAsync(
-            "() => (document.querySelector('#live-tv-off-air')?.naturalWidth ?? 0) > 0",
+            OffAirImageReadyPredicate,
             options: new PageWaitForFunctionOptions { Timeout = 30_000 });
         await Expect(Page.Locator("#live-tv-now-title")).ToContainTextAsync("Off-Air-Film");
         Assert.Equal(0, await Page.Locator("#live-tv-video").CountAsync());
@@ -131,4 +131,52 @@ public sealed class TvSenderOnAirE2ETests : TVSenderAdminE2ETestBase
         var playlist = await response.TextAsync();
         Assert.Contains("#EXTM3U", playlist);
     }
+
+    [Fact]
+    public async Task OffAirImage_IncompleteOrBroken_IsNotAccepted()
+    {
+        Assert.False(SkipBrowser, "Image regression requires an actual Chromium instance.");
+        var requested = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var png = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=");
+        await Page.RouteAsync("**/issue403-image/**", async route =>
+        {
+            if (route.Request.Url.EndsWith("broken.png", StringComparison.Ordinal))
+            {
+                await route.FulfillAsync(new() { Status = 404, Body = "missing image" });
+                return;
+            }
+            requested.TrySetResult();
+            await release.Task;
+            await route.FulfillAsync(new() { Status = 200, ContentType = "image/png", BodyBytes = png });
+        });
+        try
+        {
+            await Page.SetContentAsync("<img id='live-tv-off-air' src='http://image-regression.test/issue403-image/delayed.png'>",
+                new() { WaitUntil = WaitUntilState.DOMContentLoaded });
+            await requested.Task.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+            await Assert.ThrowsAsync<TimeoutException>(() => Page.WaitForFunctionAsync(OffAirImageReadyPredicate,
+                options: new() { Timeout = 300 }));
+            release.TrySetResult();
+            await Page.WaitForFunctionAsync(OffAirImageReadyPredicate, options: new() { Timeout = 10_000 });
+            Assert.True(await Page.EvaluateAsync<bool>("() => document.querySelector('#live-tv-off-air').naturalWidth > 0"));
+
+            // Isolate the complete requirement while the decoded width remains positive.
+            await Page.EvaluateAsync("() => Object.defineProperty(document.querySelector('#live-tv-off-air'), 'complete', { configurable: true, get: () => false })");
+            await Assert.ThrowsAsync<TimeoutException>(() => Page.WaitForFunctionAsync(OffAirImageReadyPredicate,
+                options: new() { Timeout = 300 }));
+            await Page.EvaluateAsync("() => { const img = document.querySelector('#live-tv-off-air'); delete img.complete; img.src = 'http://image-regression.test/issue403-image/broken.png'; }");
+            await Page.WaitForFunctionAsync("() => document.querySelector('#live-tv-off-air').complete", options: new() { Timeout = 10_000 });
+            Assert.Equal(0, await Page.EvaluateAsync<int>("() => document.querySelector('#live-tv-off-air').naturalWidth"));
+            await Assert.ThrowsAsync<TimeoutException>(() => Page.WaitForFunctionAsync(OffAirImageReadyPredicate,
+                options: new() { Timeout = 300 }));
+        }
+        finally
+        {
+            release.TrySetResult();
+            await Page.UnrouteAsync("**/issue403-image/**");
+        }
+    }
+
+    internal const string OffAirImageReadyPredicate = "() => { const img = document.querySelector('#live-tv-off-air'); return !!img && img.complete && img.naturalWidth > 0; }";
 }

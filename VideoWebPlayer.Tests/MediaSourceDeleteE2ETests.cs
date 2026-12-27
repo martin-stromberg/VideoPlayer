@@ -33,7 +33,7 @@ public sealed class MediaSourceDeleteE2ETests : IAsyncLifetime
     private IPage _page = null!;
     private string _serverUrl = null!;
     private bool _skipBrowser;
-    private readonly List<string> _consoleMessages = [];
+    private readonly SynchronizedEventBuffer<string> _consoleMessages = new();
 
     public MediaSourceDeleteE2ETests()
     {
@@ -77,13 +77,9 @@ public sealed class MediaSourceDeleteE2ETests : IAsyncLifetime
             _page = await _context.NewPageAsync();
             _page.SetDefaultTimeout(120_000);
 
-            _page.Console += (_, e) => _consoleMessages.Add($"[console] {e.Type}: {e.Text}");
-            _page.PageError += (_, e) => _consoleMessages.Add($"[page-error] {e}");
-            _page.Response += (_, e) =>
-            {
-                if (e.Status >= 400)
-                    _consoleMessages.Add($"[response] {e.Status} {e.Url}");
-            };
+            _page.Console += OnConsole;
+            _page.PageError += OnPageError;
+            _page.Response += OnResponse;
         }
         catch (PlaywrightException)
         {
@@ -95,7 +91,15 @@ public sealed class MediaSourceDeleteE2ETests : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         if (_page is not null)
+        {
+            await _consoleMessages.CompleteAsync(() =>
+            {
+                _page.Console -= OnConsole;
+                _page.PageError -= OnPageError;
+                _page.Response -= OnResponse;
+            });
             await _page.CloseAsync();
+        }
         if (_context is not null)
             await _context.CloseAsync();
         if (_browser is not null)
@@ -153,7 +157,7 @@ public sealed class MediaSourceDeleteE2ETests : IAsyncLifetime
             var deleteButtons = await _page.GetByRole(AriaRole.Button, new() { Name = "Löschen" }).CountAsync();
             var bodyText = await _page.Locator("body").TextContentAsync() ?? string.Empty;
             var bodyPreview = bodyText.Length <= 1000 ? bodyText : bodyText[..1000];
-            var recentConsole = _consoleMessages.Count <= 20 ? _consoleMessages : _consoleMessages[^20..];
+            var recentConsole = _consoleMessages.Snapshot().TakeLast(20);
 
             Assert.Fail($"Delete did not complete. Rows: {rowCount}, progress: {progressCount}, deleteButtons: {deleteButtons}, error: {error}, body: {bodyPreview}, console: {string.Join(" | ", recentConsole)}");
         }
@@ -327,5 +331,17 @@ public sealed class MediaSourceDeleteE2ETests : IAsyncLifetime
             CreatedAt = DateTime.UtcNow
         });
         await db.SaveChangesAsync();
+    }
+
+    private void OnConsole(object? sender, IConsoleMessage e)
+        => _consoleMessages.Capture(() => $"[console] {e.Type}: {e.Text}");
+
+    private void OnPageError(object? sender, string e)
+        => _consoleMessages.Add($"[page-error] {e}");
+
+    private void OnResponse(object? sender, IResponse e)
+    {
+        if (e.Status >= 400)
+            _consoleMessages.Add($"[response] {e.Status} {e.Url}");
     }
 }

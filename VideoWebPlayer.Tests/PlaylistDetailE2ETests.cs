@@ -375,34 +375,39 @@ public sealed class PlaylistDetailE2ETests : PlaylistsE2ETestBase
         if (SkipBrowser)
             return;
 
-        var failedImageResponses = new List<string>();
-        Page.Response += (_, response) =>
+        var failedImageResponses = new SynchronizedEventBuffer<(string Url, int Status)>();
+        void OnResponse(object? _, IResponse response)
+            => failedImageResponses.Capture(() => (response.Url, response.Status));
+        Page.Response += OnResponse;
+        try
         {
-            if (response.Status >= 400 && response.Url.Contains("/api/pictures/"))
-                failedImageResponses.Add($"{response.Status} {response.Url}");
-        };
+            await LoginAsync(UserAEmail);
+            var row = await CreatePlaylistViaUiAsync("Bildspalte-Test");
+            var moviePosterId = await SeedMovieWithPosterIntoPlaylistAsync("Bildspalte-Test", "Film Mit Poster");
+            // Eine Episode ohne eigenes Poster statt einer TVShow direkt: seit dem UI-Redesign (Kundenfeedback)
+            // erhalten nur noch Filme/Episoden eine eigene Kachel, eine TVShow-Kachel gibt es nicht mehr (siehe
+            // PlaylistEntriesList.IsRenderableEntry).
+            var (episodeWithoutPosterId, _) = await SeedTvShowEpisodeIntoPlaylistAsync("Bildspalte-Test", "Serie Ohne Poster");
+            await row.ClickAsync();
+            await Page.WaitForSelectorAsync("#playlist-detail-name");
+            await Page.WaitForTimeoutAsync(1500);
 
-        await LoginAsync(UserAEmail);
-        var row = await CreatePlaylistViaUiAsync("Bildspalte-Test");
-        var moviePosterId = await SeedMovieWithPosterIntoPlaylistAsync("Bildspalte-Test", "Film Mit Poster");
-        // Eine Episode ohne eigenes Poster statt einer TVShow direkt: seit dem UI-Redesign (Kundenfeedback)
-        // erhalten nur noch Filme/Episoden eine eigene Kachel, eine TVShow-Kachel gibt es nicht mehr (siehe
-        // PlaylistEntriesList.IsRenderableEntry).
-        var (episodeWithoutPosterId, _) = await SeedTvShowEpisodeIntoPlaylistAsync("Bildspalte-Test", "Serie Ohne Poster");
-        await row.ClickAsync();
-        await Page.WaitForSelectorAsync("#playlist-detail-name");
-        await Page.WaitForTimeoutAsync(1500);
+            // Movie and TVShowEpisode ids are independently auto-incremented, so the media type must be
+            // included in the selector to uniquely identify each row.
+            var posterImage = Page.Locator($".playlist-entry-row[data-media-type='{MediaTypeValues.Movie}'][data-media-id='{moviePosterId}'] .playlist-entry-image");
+            await Expect(posterImage).ToHaveCountAsync(1);
+            await Expect(posterImage).ToHaveAttributeAsync("src", new Regex("api/pictures/"));
 
-        // Movie and TVShowEpisode ids are independently auto-incremented, so the media type must be
-        // included in the selector to uniquely identify each row.
-        var posterImage = Page.Locator($".playlist-entry-row[data-media-type='{MediaTypeValues.Movie}'][data-media-id='{moviePosterId}'] .playlist-entry-image");
-        await Expect(posterImage).ToHaveCountAsync(1);
-        await Expect(posterImage).ToHaveAttributeAsync("src", new Regex("api/pictures/"));
+            var placeholderImage = Page.Locator($".playlist-entry-row[data-media-type='{MediaTypeValues.TVShowEpisode}'][data-media-id='{episodeWithoutPosterId}'] .playlist-entry-image");
+            await Expect(placeholderImage).ToHaveCountAsync(1);
+            await Expect(placeholderImage).ToHaveAttributeAsync("src", new Regex("images/placeholder.png"));
 
-        var placeholderImage = Page.Locator($".playlist-entry-row[data-media-type='{MediaTypeValues.TVShowEpisode}'][data-media-id='{episodeWithoutPosterId}'] .playlist-entry-image");
-        await Expect(placeholderImage).ToHaveCountAsync(1);
-        await Expect(placeholderImage).ToHaveAttributeAsync("src", new Regex("images/placeholder.png"));
-
-        Assert.Empty(failedImageResponses);
+            await failedImageResponses.CompleteAsync(() => Page.Response -= OnResponse);
+            Assert.DoesNotContain(failedImageResponses.Snapshot(), r => r.Status >= 400 && r.Url.Contains("/api/pictures/"));
+        }
+        finally
+        {
+            await failedImageResponses.CompleteAsync(() => Page.Response -= OnResponse);
+        }
     }
 }

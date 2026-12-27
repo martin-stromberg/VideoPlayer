@@ -4,7 +4,7 @@
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| Koordination / Lifecycle-Planung | Codex | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp` | aktiv | 2026-12-27 |
+| Koordination / Lifecycle-Planung | Codex | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp` | fertig | 2026-12-27 |
 
 Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme sind später getrennten Bearbeitern und eigenen Schritt-Branches zuzuordnen.
 
@@ -54,7 +54,7 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
 
 | Schritt | Bearbeiter | Branch | Status | Seit |
 |---------|------------|--------|--------|------|
-| 1: Race-Fix, Audit-Korrekturen und Regression | Codex Implementierung | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp-schritt-1-race-fix` | pausiert | 2026-12-27 |
+| 1: Race-Fix, Audit-Korrekturen und Regression | Codex Implementierung | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp-schritt-1-race-fix` | fertig | 2026-12-27 |
 
 - Planung abgeschlossen und unabhängig nachgeprüft: `plan-check.md`, Status Plan vollständig. Erste Runde nur formaler Scope-Status, korrigiert.
 - Umsetzung in eigenem Worktree; Hauptagent koordiniert. Kein anderer aktiver Bearbeiter für Schritt 1.
@@ -90,7 +90,7 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
   Retryänderungen. README/Release Notes ohne passende Produktänderung unverändert;
   Testwartung steht in bestehender Stabilitätsdokumentation.
 - **Wiederaufnahme:** Exakte Befehle/Filter/Zähler in
-  [implementation.md](../../../features/task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp/implementation.md).
+  `implementation.md` (im Erhaltungscommit über den Archivindex auffindbar).
   Logs/TRX/Prozessnachweis ignoriert unter `TestResults/issue403/` im Worktree.
   Benutzer-NuGet/Browser-Zugriff erfordert hier eskalierten Toollauf. Unveränderte
   Hooks nutzen Python aus `C:/Users/Martin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python`
@@ -108,3 +108,14 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
 - Hilfe verweist derzeit auf den vorhandenen Einzelstellen-Anhang. Bei späterer
   Lifecycle-Bereinigung des Featureverzeichnisses diesen Link in der unabhängigen
   Dokumentationsprüfung auf einen dann dauerhaft verfügbaren Audit richten.
+
+## Abschlussstand 2026-12-27
+
+- Schritt 1 fertig: unabhängige Abnahme **Erfüllt**, Planreview **Vollständig umgesetzt**, Codeprüfung **Keine Befunde**, Lizenzprüfung **Keine Unstimmigkeiten**.
+- Umsetzung cf66bc33 konfliktfrei integriert; `git diff cf66bc33 HEAD -- VideoWebPlayer.Tests` unmittelbar nach Merge leer. Kein Test-/Produktcode nach der Abnahme geändert.
+- Debug und Release: jeweils 0 Fehler/127 Warnungen. Vollsuite: 3111 gesamt, 3109 bestanden, 0 Fehler, 2 bestehende Skips. Markdown: 6/6. Frischer Fokus 96/96 und finaler Greenlauf 45/45. Vier Schutzmutationen erzeugten fünf erwartete Fehler; danach bytegenau rückgenommen. Drei frühere Fokusläufe je 61/61.
+- Erstprüfer am Nutzungslimit unterbrochen; frischer Ersatzprüfer hat fertige Full-/Build-/Markdownartefakte selbst geprüft, eigene Fokus-/Mutations-/Greenläufe ausgeführt und den unabhängigen Abnahmebericht geschrieben. Keine fremden Erfolgsbehauptungen ungeprüft übernommen.
+- Dauerhafter Audit: `docs/help/stabilitaet/os-interface-audit-403.md`, vollständige Parität 446/446. Hilfe und changes.log aktualisiert. README und Endanwender-Release-Notes nach frischer Prüfung begründet unverändert.
+- Technische Berichte bleiben über den Erhaltungscommit im Archivindex auffindbar. Lokale Rohartefakte zusätzlich unter `TestResults/issue403/{implementation,acceptance,code-review}` gesichert; ursprüngliche isolierte Worktrees bleiben für Belege erhalten.
+- Re-Entry: erst nach zehn erfolgreichen enthaltenen OS-Primärläufen Flaky erneut bewerten. Dies ist keine offene Voraussetzung für den aktuellen Fix.
+- Keine auftragsfremden Änderungen, keine Paket-/Schema-/Produktänderungen, kein Push/PR oder Merge in Haupt-/Integrationsbranches.

@@ -1,0 +1,6 @@
+  Wiederherzustellende Projekte werden ermittelt...
+C:\Program Files\dotnet\sdk\11.0.101\NuGet.targets(784,5): error : Fehler beim Lesen von NuGet.Config aufgrund eines nicht autorisierten Zugriffs. Pfad: "C:\Users\Martin\AppData\Roaming\NuGet\NuGet.Config". [C:\Users\Martin\AppData\Local\Temp\issue403-plan\tools\MarkdownLinkCheck\MarkdownLinkCheck.csproj]
+C:\Program Files\dotnet\sdk\11.0.101\NuGet.targets(784,5): error :   Access to the path 'C:\Users\Martin\AppData\Roaming\NuGet\NuGet.Config' is denied. [C:\Users\Martin\AppData\Local\Temp\issue403-plan\tools\MarkdownLinkCheck\MarkdownLinkCheck.csproj]
+C:\Program Files\dotnet\sdk\11.0.101\NuGet.targets(784,5): error : Fehler beim Lesen von NuGet.Config aufgrund eines nicht autorisierten Zugriffs. Pfad: "C:\Users\Martin\AppData\Roaming\NuGet\NuGet.Config". [C:\Users\Martin\AppData\Local\Temp\issue403-plan\tools\MarkdownLinkCheck.Tests\MarkdownLinkCheck.Tests.csproj]
+C:\Program Files\dotnet\sdk\11.0.101\NuGet.targets(784,5): error :   Access to the path 'C:\Users\Martin\AppData\Roaming\NuGet\NuGet.Config' is denied. [C:\Users\Martin\AppData\Local\Temp\issue403-plan\tools\MarkdownLinkCheck.Tests\MarkdownLinkCheck.Tests.csproj]
+ExitCode=1

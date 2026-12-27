@@ -377,8 +377,8 @@ Fehl-Positive und bleiben regulär.
 Der statische Audit des Ausgangsstands `4311f53e` umfasst 446 effektiv
 `OsInterface`-markierte Methoden ohne `Flaky` in 98 Klassen, einschließlich
 Basisklassen und Fixtures. Er ist eine Quellcodeprüfung, kein Nachweis bestandener
-Browserläufe. Die Entscheidungen je Methode stehen im
-[Plan-Anhang](../../features/task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp/plan-audit.md).
+Browserläufe. Gruppierte Befunde und die vollständige Zuordnung jeder Methode stehen im
+[dauerhaften Audit-Inventar](os-interface-audit-403.md).
 
 | Pfad | Befund und Korrektur |
 |---|---|

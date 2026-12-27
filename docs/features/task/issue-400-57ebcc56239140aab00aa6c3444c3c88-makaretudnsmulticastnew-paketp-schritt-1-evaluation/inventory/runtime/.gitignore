@@ -1,8 +1,0 @@
-# Große Rohdaten verbleiben lokal. Fokussierte Nachweise werden explizit aufgenommen.
-/test-results*/
-/*.gz
-/*.log
-/*.exit
-/lan-attempt-*.jsonl
-/ci-current-base-details.json
-/ci-history.json

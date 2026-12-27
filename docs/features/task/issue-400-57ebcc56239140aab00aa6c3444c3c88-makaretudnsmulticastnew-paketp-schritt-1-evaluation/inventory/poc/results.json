@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-27",
+  "browser": "Python 3.13.14 / zeroconf 0.154.1",
+  "network": "Windows Ethernet IPv4",
+  "runs": [
+    {
+      "framework": "net11.0",
+      "package": "haukcode",
+      "runtime": ".NET 11.0.1",
+      "instance": "Issue400Poc-d09796a9",
+      "profile": "matched",
+      "positive_query_types": [
+        12,
+        16,
+        33
+      ],
+      "goodbye_ttl0_types": [
+        12
+      ],
+      "post_exit_query_seconds": 6,
+      "post_exit_positive_records": 0,
+      "exit": 0
+    },
+    {
+      "framework": "net11.0",
+      "package": "makaretu",
+      "runtime": ".NET 11.0.1",
+      "instance": "Issue400Poc-72ceb7d4",
+      "profile": "matched",
+      "positive_query_types": [
+        12,
+        16,
+        33
+      ],
+      "goodbye_ttl0_types": [
+        12,
+        16,
+        33
+      ],
+      "post_exit_query_seconds": 6,
+      "post_exit_positive_records": 0,
+      "exit": 0
+    },
+    {
+      "framework": "net10.0",
+      "package": "haukcode",
+      "runtime": ".NET 10.0.16",
+      "instance": "Issue400Poc-337e37ac",
+      "profile": "matched",
+      "positive_query_types": [
+        12,
+        16,
+        33
+      ],
+      "goodbye_ttl0_types": [
+        12
+      ],
+      "post_exit_query_seconds": 6,
+      "post_exit_positive_records": 0,
+      "exit": 0
+    },
+    {
+      "framework": "net10.0",
+      "package": "makaretu",
+      "runtime": ".NET 10.0.16",
+      "instance": "Issue400Poc-d2763976",
+      "profile": "matched",
+      "positive_query_types": [
+        12,
+        16,
+        33
+      ],
+      "goodbye_ttl0_types": [
+        12,
+        16,
+        33
+      ],
+      "post_exit_query_seconds": 6,
+      "post_exit_positive_records": 0,
+      "exit": 0
+    }
+  ]
+}

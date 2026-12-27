@@ -1,0 +1,221 @@
+[
+  {
+    "package": "makaretu.dns.multicast.new",
+    "version": "0.38.0",
+    "retrievedUtc": "2026-12-26T23:39:49.4288610Z",
+    "catalogUrl": "https://api.nuget.org/v3/catalog0/data/2024.11.23.22.03.44/makaretu.dns.multicast.new.0.38.0.json",
+    "published": "2024-11-23T22:00:38.107Z",
+    "license": "MIT",
+    "packageSha256": "B56C23F2F508607F3A24EED1B7411A61D06ACE02F27C2406181613B22B98497F",
+    "catalogVulnerabilities": null,
+    "totalDownloads": 379509,
+    "versionDownloads": 285836,
+    "repository": {
+      "full_name": "jdomnitz/net-mdns",
+      "html_url": "https://github.com/jdomnitz/net-mdns",
+      "created_at": "2023-04-12T22:29:55Z",
+      "pushed_at": "2025-05-16T13:12:35Z",
+      "archived": false,
+      "stargazers_count": 44,
+      "forks_count": 16,
+      "open_issues_count": 8
+    },
+    "head": {
+      "sha": "dee54e83fd1b1667f7d051b3b0efa96bdfa4ff94",
+      "committed": "2025-05-16T13:12:35Z",
+      "message": "Merge pull request #75 from mrx-00/master\n\nSupport all IPv6 multicast address scopes"
+    },
+    "openIssues": [
+      {
+        "number": 78,
+        "title": "Unadvertise does not fully retract advertised services",
+        "html_url": "https://github.com/jdomnitz/net-mdns/issues/78",
+        "created_at": "2026-05-30T11:18:56Z",
+        "updated_at": "2026-05-30T11:18:56Z",
+        "body": "Hi, and first of all: thank you for this library — it has been extremely helpful, especially for someone like me who didn’t have much prior experience with mDNS/DNS‑SD.\n\nI’m using net-mdns inside an IPP server where printers can be created and removed dynamically. Everything works great, but I’ve noticed that removed printers still show up in service discovery even after calling `Unadvertise()`.\n\nIt seems that `Unadvertise()` only handles the main PTR record. However, `Advertise()` adds additional records for subtype that are not retracted and remain in the `NameServer.Catalog` \n\nIn short, `Advertise()` publishes a full set of DNS‑SD records, but `Unadvertise()` only retracts a subset of them, which results in inconsistent behavior.\n\nIf you’re open to it, I’d be happy to prepare a PR that adds complete goodbye handling for all associated records (PTR, subtype PTRs, SRV, TXT, and optionally A/AAAA), following the recommendations in RFC 6762.\n\nThanks again for your work on this project!"
+      },
+      {
+        "number": 76,
+        "title": "Issue in HostName Generation in ServiceProfil Class",
+        "html_url": "https://github.com/jdomnitz/net-mdns/issues/76",
+        "created_at": "2025-06-25T09:39:57Z",
+        "updated_at": "2025-06-25T09:41:10Z",
+        "body": "this.hostName = DomainName.Join(InstanceName, simpleServiceName, Domain);\n\nFor some device they expect Instance Name as \"UniqueIdentifier_Name\". So in General if there is \" _ \" in instance name then it generates invalid Hostname if not explicitly passed. Here InstanceName also need to replace \" _ \" with \" - \" similar to simpleServiceName.\n\n"
+      },
+      {
+        "number": 74,
+        "title": "build(deps): bump Microsoft.NETFramework.ReferenceAssemblies and MSTest.TestFramework",
+        "html_url": "https://github.com/jdomnitz/net-mdns/pull/74",
+        "created_at": "2025-03-24T01:29:06Z",
+        "updated_at": "2025-03-24T01:29:07Z",
+        "body": "Bumps [Microsoft.NETFramework.ReferenceAssemblies](https://github.com/Microsoft/dotnet) and [MSTest.TestFramework](https://github.com/microsoft/testfx). These dependencies needed to be updated together.\nUpdates `Microsoft.NETFramework.ReferenceAssemblies` from 1.0.3 to 1.0.3\n<details>\n<summary>Commits</summary>\n<ul>\n<li>See full diff in <a href=\"https://github.com/Microsoft/dotnet/commits\">compare view</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `MSTest.TestFramework` from 3.7.2 to 3.8.3\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/microsoft/testfx/releases\">MSTest.TestFramework's releases</a>.</em></p>\n<blockquote>\n<h2>v3.8.3</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.8.3\">here</a></p>\n<h2>v3.8.2</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.8.2\">here</a></p>\n<h2>v3.8.1</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.8.1\">here</a></p>\n<h2>v3.8.0</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.8.0\">here</a></p>\n<h2>Announcements</h2>\n<ul>\n<li>This release adds new Assert APIs related to throwing exceptions, collections, and strings. Refer to the changelog for more information.</li>\n<li>This release adds support for generic test methods.</li>\n<li>This release adds few new analyzers.</li>\n<li>We added <a href=\"https://learn.microsoft.com/en-us/dotnet/core/testing/mstest-analyzers/overview#mstestanalysismode\"><code>MSTestAnalysisMode</code></a>. We encourage you to set this property to at least <code>Recommended</code>.</li>\n<li>This release adds <code>RetryAttribute</code></li>\n<li><a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport\">Microsoft.Testing.Extensions.TrxReport</a> and <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.CodeCoverage\">Microsoft.Testing.Extensions.CodeCoverage</a> are now a dependency of MSTest metapackage</li>\n</ul>\n<h2>v3.7.3</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.7.3\">here</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md\">MSTest.TestFramework's changelog</a>.</em></p>\n<blockquote>\n<h2><!-- raw HTML omitted -->[3.8.3] - 2025-03-17</h2>\n<p>See full log <a href=\"https://github.com/microsoft/testfx/compare/v3.8.2...v3.8.3\">here</a></p>\n<h3>Fixed</h3>\n<ul>\n<li>Fix discard handling for newer Assert.Throws codefix by <a href=\"https://github.com/Youssef1313\"><code>@​Youssef1313</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5118\">#5118</a></li>\n<li>Fix <code>parallelism:enabled</code> incorrectly setting <code>OrderTestsByNameInClass</code> by <a href=\"https://github.com/Youssef1313\"><code>@​Youssef1313</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5114\">#5114</a></li>\n<li>Ship props/targets of MSTest.TestFramework and MSTest.TestAdapter in both build and buildTransitive by <a href=\"https://github.com/Youssef1313\"><code>@​Youssef1313</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5221\">#5221</a></li>\n<li>Fix TestFailedException outcome not propagating to TestResult outcome by <a href=\"https://github.com/Youssef1313\"><code>@​Youssef1313</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5244\">#5244</a></li>\n<li>Remove extra space by <a href=\"https://github.com/nohwnd\"><code>@​nohwnd</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5252\">#5252</a></li>\n</ul>\n<h3>Artifacts</h3>\n<ul>\n<li>MSTest: <a href=\"https://www.nuget.org/packages/MSTest/3.8.3\">3.8.3</a></li>\n<li>MSTest.TestFramework: <a href=\"https://www.nuget.org/packages/MSTest.TestFramework/3.8.3\">3.8.3</a></li>\n<li>MSTest.TestAdapter: <a href=\"https://www.nuget.org/packages/MSTest.TestAdapter/3.8.3\">3.8.3</a></li>\n<li>MSTest.Analyzers: <a href=\"https://www.nuget.org/packages/MSTest.Analyzers/3.8.3\">3.8.3</a></li>\n<li>MSTest.Sdk: <a href=\"https://www.nuget.org/packages/MSTest.Sdk/3.8.3\">3.8.3</a></li>\n<li>Microsoft.Testing.Extensions.CrashDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.CrashDump/1.6.3\">1.6.3</a></li>\n<li>Microsoft.Testing.Extensions.HangDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HangDump/1.6.3\">1.6.3</a></li>\n<li>Microsoft.Testing.Extensions.HotReload: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HotReload/1.6.3\">1.6.3</a></li>\n<li>Microsoft.Testing.Extensions.Retry: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.Retry/1.6.3\">1.6.3</a></li>\n<li>Microsoft.Testing.Extensions.TrxReport: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport/1.6.3\">1.6.3</a></li>\n<li>MSTest.SourceGeneration: <a href=\"https://www.nuget.org/packages/MSTest.SourceGeneration/1.0.0-alpha.25167.5\">1.0.0-alpha.25167.5</a></li>\n<li>MSTest.Engine: <a href=\"https://www.nuget.org/packages/MSTest.Engine/1.0.0-alpha.25167.5\">1.0.0-alpha.25167.5</a></li>\n</ul>\n<h2><!-- raw HTML omitted -->[3.8.2] - 2025-02-19</h2>\n<p>See full log <a href=\"https://github.com/microsoft/testfx/compare/v3.8.1...v3.8.2\">here</a></p>\n<h3>Fixed</h3>\n<ul>\n<li>Fix ClassCleanup not called when the first test in class is ignored by <a href=\"https://github.com/Youssef1313\"><code>@​Youssef1313</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/5071\">#5071</a></li>\n</ul>\n<h3>Artifacts</h3>\n<ul>\n<li>MSTest: <a href=\"https://www.nuget.org/packages/MSTest/3.8.2\">3.8.2</a></li>\n<li>MSTest.TestFramework: <a href=\"https://www.nuget.org/packages/MSTest.TestFramework/3.8.2\">3.8.2</a></li>\n<li>MSTest.TestAdapter: <a href=\"https://www.nuget.org/packages/MSTest.TestAdapter/3.8.2\">3.8.2</a></li>\n<li>MSTest.Analyzers: <a href=\"https://www.nuget.org/packages/MSTest.Analyzers/3.8.2\">3.8.2</a></li>\n<li>MSTest.Sdk: <a href=\"https://www.nuget.org/packages/MSTest.Sdk/3.8.2\">3.8.2</a></li>\n<li>Microsoft.Testing.Extensions.CrashDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.CrashDump/1.6.2\">1.6.2</a></li>\n<li>Microsoft.Testing.Extensions.HangDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HangDump/1.6.2\">1.6.2</a></li>\n<li>Microsoft.Testing.Extensions.HotReload: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HotReload/1.6.2\">1.6.2</a></li>\n<li>Microsoft.Testing.Extensions.Retry: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.Retry/1.6.2\">1.6.2</a></li>\n<li>Microsoft.Testing.Extensions.TrxReport: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport/1.6.2\">1.6.2</a></li>\n<li>MSTest.SourceGeneration: <a href=\"https://www.nuget.org/packages/MSTest.SourceGeneration/1.0.0-alpha.25119.7\">1.0.0-alpha.25119.7</a></li>\n<li>MSTest.Engine: <a href=\"https://www.nuget.org/packages/MSTest.Engine/1.0.0-alpha.25119.7\">1.0.0-alpha.25119.7</a></li>\n</ul>\n<!-- raw HTML omitted -->\n</blockquote>\n<p>... (truncated)</p>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/microsoft/testfx/commit/5354e77dc47f233239dfddf6d2be620b9e14b171\"><code>5354e77</code></a> [rel/3.8] Remove extra space (<a href=\"https://redirect.github.com/microsoft/testfx/issues/5252\">#5252</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/2175165f61a2c7321ddef7bed2fd5ba5acbbf477\"><code>2175165</code></a> [rel/3.8] Add assembly name (<a href=\"https://redirect.github.com/microsoft/testfx/issues/5247\">#5247</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/5f788a5c27da7ec677e4ab19355554f5c0939a90\"><code>5f788a5</code></a> [rel/3.8] Fix TestFailedException outcome not propagating to TestResult outco...</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/e71432acf496639db593f0004e769c2d4d7a01fe\"><code>e71432a</code></a> [rel/3.8] Move logic relevant to core MTP out of MTP.MSBuild (<a href=\"https://redirect.github.com/microsoft/testfx/issues/5223\">#5223</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/181dd82bd85a842c7cc6c6c42da6f53b769e017b\"><code>181dd82</code></a> [rel/3.8] Try out props/targets refactoring (<a href=\"https://redirect.github.com/microsoft/testfx/issues/5219\">#5219</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/94c71bf6566c040df026338ac28e75b0351531e0\"><code>94c71bf</code></a> [rel/3.8] Ship props/targets of MSTest.TestFramework and MSTest.TestAdapter i...</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/ccbaf506f4851745ede091611c77e558ab593723\"><code>ccbaf50</code></a> [rel/3.8] Consider <code>--results-directory</code> before configuration (<a href=\"https://redirect.github.com/microsoft/testfx/issues/5204\">#5204</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/ec34a472bdb781391d55c24fa79ea26a14c1fcbc\"><code>ec34a47</code></a> Fix build</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/b0bebf3b67c8b0fa43bb446c561a8f1cc3bd01e4\"><code>b0bebf3</code></a> Fix merge conflict</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/bc08ddb13042ecee9d35acef22d58168de3cd2ba\"><code>bc08ddb</code></a> Fix tests</li>\n<li>Additional commits viewable in <a href=\"https://github.com/microsoft/testfx/compare/v3.7.2...v3.8.3\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot merge` will merge this PR after your CI passes on it\n- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it\n- `@dependabot cancel merge` will cancel a previously requested merge and block automerging\n- `@dependabot reopen` will reopen this PR if it is closed\n- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>"
+      },
+      {
+        "number": 73,
+        "title": "MulticastService network change detection supported on multiple platforms",
+        "html_url": "https://github.com/jdomnitz/net-mdns/pull/73",
+        "created_at": "2025-03-23T17:55:31Z",
+        "updated_at": "2025-06-04T15:45:09Z",
+        "body": "NetworkAddressChanged event is supported on other platform than Windows. "
+      },
+      {
+        "number": 69,
+        "title": "build(deps): bump MSTest.TestAdapter from 3.7.2 to 3.7.3",
+        "html_url": "https://github.com/jdomnitz/net-mdns/pull/69",
+        "created_at": "2025-02-03T02:02:41Z",
+        "updated_at": "2025-02-03T02:02:41Z",
+        "body": "Bumps [MSTest.TestAdapter](https://github.com/microsoft/testfx) from 3.7.2 to 3.7.3.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a href=\"https://github.com/microsoft/testfx/releases\">MSTest.TestAdapter's releases</a>.</em></p>\n<blockquote>\n<h2>v3.7.3</h2>\n<p>See the release notes <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md#3.7.3\">here</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a href=\"https://github.com/microsoft/testfx/blob/main/docs/Changelog.md\">MSTest.TestAdapter's changelog</a>.</em></p>\n<blockquote>\n<h2><!-- raw HTML omitted -->[3.7.3] - 2025-01-27</h2>\n<p>See full log <a href=\"https://github.com/microsoft/testfx/compare/v3.7.2...v3.7.3\">here</a></p>\n<h3>Fixed</h3>\n<ul>\n<li>Fix <code>Could not load type 'System.Threading.Lock'</code> error for WinUI when using net9.0 by <a href=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a href=\"https://redirect.github.com/microsoft/testfx/pull/4794\">#4794</a></li>\n</ul>\n<h3>Artifacts</h3>\n<ul>\n<li>MSTest: <a href=\"https://www.nuget.org/packages/MSTest/3.7.3\">3.7.3</a></li>\n<li>MSTest.TestFramework: <a href=\"https://www.nuget.org/packages/MSTest.TestFramework/3.7.3\">3.7.3</a></li>\n<li>MSTest.TestAdapter: <a href=\"https://www.nuget.org/packages/MSTest.TestAdapter/3.7.3\">3.7.3</a></li>\n<li>MSTest.Analyzers: <a href=\"https://www.nuget.org/packages/MSTest.Analyzers/3.7.3\">3.7.3</a></li>\n<li>MSTest.Sdk: <a href=\"https://www.nuget.org/packages/MSTest.Sdk/3.7.3\">3.7.3</a></li>\n<li>Microsoft.Testing.Extensions.CrashDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.CrashDump/1.5.3\">1.5.3</a></li>\n<li>Microsoft.Testing.Extensions.HangDump: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HangDump/1.5.3\">1.5.3</a></li>\n<li>Microsoft.Testing.Extensions.HotReload: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.HotReload/1.5.3\">1.5.3</a></li>\n<li>Microsoft.Testing.Extensions.Retry: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.Retry/1.5.3\">1.5.3</a></li>\n<li>Microsoft.Testing.Extensions.TrxReport: <a href=\"https://www.nuget.org/packages/Microsoft.Testing.Extensions.TrxReport/1.5.3\">1.5.3</a></li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a href=\"https://github.com/microsoft/testfx/commit/c4e412179c220247427c09b9c703f3f7d2eb741d\"><code>c4e4121</code></a> [rel/3.7] Update dependencies from microsoft/testanywhere (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4802\">#4802</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/2a34431d753f39463aadf19674237f6c4e5b6865\"><code>2a34431</code></a> [rel/3.7] Add tests for Polyfill type forwarding (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4797\">#4797</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/e886418dccae76b17bad2bc69e56d1a614b4003c\"><code>e886418</code></a> [rel/3.7] [main] Bump Polyfill from 7.5.0 to 7.14.0 (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4794\">#4794</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/d68ba6cd71e58156db212181918c4352960ae802\"><code>d68ba6c</code></a> [rel/3.7] Update dependencies from microsoft/testanywhere (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4785\">#4785</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/9ef8f8381da096e90f638fb22f0facefced4da49\"><code>9ef8f83</code></a> [rel/3.7] Update dependencies from microsoft/testanywhere (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4770\">#4770</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/3a6784e882a706d2a424a76b3bfb2eaf02212bc5\"><code>3a6784e</code></a> [rel/3.7] Update dependencies from microsoft/testanywhere (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4760\">#4760</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/58b2f5fc94d24bdabc9d543fc31d812a8a9dc0fc\"><code>58b2f5f</code></a> [rel/3.7] Update dependencies from microsoft/testanywhere (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4752\">#4752</a>)</li>\n<li><a href=\"https://github.com/microsoft/testfx/commit/743cb432374db6aa20ffa031f51597e6704e0818\"><code>743cb43</code></a> Bump patch version for 3.7 (<a href=\"https://redirect.github.com/microsoft/testfx/issues/4747\">#4747</a>)</li>\n<li>See full diff in <a href=\"https://github.com/microsoft/testfx/compare/v3.7.2...v3.7.3\">compare view</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=MSTest.TestAdapter&package-manager=nuget&previous-version=3.7.2&new-version=3.7.3)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it\n- `@dependabot merge` will merge this PR after your CI passes on it\n- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it\n- `@dependabot cancel merge` will cancel a previously requested merge and block automerging\n- `@dependabot reopen` will reopen this PR if it is closed\n- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually\n- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)\n\n\n</details>"
+      },
+      {
+        "number": 46,
+        "title": "Implement Known Answers in Service Queries",
+        "html_url": "https://github.com/jdomnitz/net-mdns/issues/46",
+        "created_at": "2024-08-14T13:58:52Z",
+        "updated_at": "2024-08-14T13:58:52Z",
+        "body": "Required per rfc"
+      },
+      {
+        "number": 40,
+        "title": "Filter response address records by network interface ",
+        "html_url": "https://github.com/jdomnitz/net-mdns/issues/40",
+        "created_at": "2024-07-09T21:37:34Z",
+        "updated_at": "2026-05-17T22:05:53Z",
+        "body": "Per https://datatracker.ietf.org/doc/html/rfc6762#section-6.2:\r\n> When a Multicast DNS responder sends a Multicast DNS response message\r\n   containing its own address records, it MUST include all addresses\r\n   that are valid on the interface on which it is sending the message,\r\n   and MUST NOT include addresses that are not valid on that interface\r\n   (such as addresses that may be configured on the host's other\r\n   interfaces).\r\n\r\nI have this [mostly working](https://github.com/cyanfish/net-mdns/commit/96327fe217303540d7bcf2eead55d93f53dcf137) in my fork but I'm not sure it's the best way to handle this."
+      },
+      {
+        "number": 39,
+        "title": "Delay query responses",
+        "html_url": "https://github.com/jdomnitz/net-mdns/issues/39",
+        "created_at": "2024-07-09T21:34:05Z",
+        "updated_at": "2024-07-09T23:29:01Z",
+        "body": "Per https://datatracker.ietf.org/doc/html/rfc6762#section-6:\r\n> In any case where there may be multiple responses, such as queries\r\n   where the answer is a member of a shared resource record set, each\r\n   responder SHOULD delay its response by a random amount of time\r\n   selected with uniform random distribution in the range 20-120 ms.\r\n\r\nI [implemented](https://github.com/cyanfish/net-mdns/commit/ca65a82c26c7f90c26801f174aacc086ad71b7ea) this in my fork but perhaps it's worth making it configurable."
+      }
+    ],
+    "advisoryQuery": "https://api.github.com/advisories?ecosystem=nuget&affects=makaretu.dns.multicast.new&per_page=100",
+    "advisories": []
+  },
+  {
+    "package": "haukcode.mdns",
+    "version": "1.1.24",
+    "retrievedUtc": "2026-12-26T23:39:51.8529166Z",
+    "catalogUrl": "https://api.nuget.org/v3/catalog0/data/2026.11.10.05.36.16/haukcode.mdns.1.1.24.json",
+    "published": "2026-11-10T05:32:37.173Z",
+    "license": "MIT",
+    "packageSha256": "5F8D3011F143AFB762FB4182CB91A59F0277E75941D07C9713709096F02B7EEA",
+    "catalogVulnerabilities": null,
+    "totalDownloads": 40983,
+    "versionDownloads": 1832,
+    "repository": {
+      "full_name": "HakanL/Haukcode.Mdns",
+      "html_url": "https://github.com/HakanL/Haukcode.Mdns",
+      "created_at": "2026-04-16T05:18:05Z",
+      "pushed_at": "2026-11-10T05:32:38Z",
+      "archived": false,
+      "stargazers_count": 6,
+      "forks_count": 2,
+      "open_issues_count": 0
+    },
+    "head": {
+      "sha": "71d4ba2ea4e032398b3453928d456220bacea5a3",
+      "committed": "2026-11-10T05:21:08Z",
+      "message": "Publish with NuGet Trusted Publishing instead of the NUGET_KEY secret. nuget.org API keys now expire after 30 days; NuGet/login exchanges the job's GitHub OIDC token for a one-hour key, checked against the trusted-publishing policy for this repository and workflow file on the HakanL account. The publishing job gets id-token: write; the NUGET_KEY secret is no longer used and can be deleted."
+    },
+    "openIssues": [],
+    "advisoryQuery": "https://api.github.com/advisories?ecosystem=nuget&affects=haukcode.mdns&per_page=100",
+    "advisories": []
+  },
+  {
+    "package": "tinydns",
+    "version": "0.9.0",
+    "retrievedUtc": "2026-12-26T23:39:54.4729998Z",
+    "catalogUrl": "https://api.nuget.org/v3/catalog0/data/2024.09.01.04.02.55/tinydns.0.9.0.json",
+    "published": "2024-09-01T03:59:50.66Z",
+    "license": "AGPL-3.0-or-later",
+    "packageSha256": "598FC2953B1ABE5566A93876211EE2A50CF960201AD4FCB507A2B6369AF7776E",
+    "catalogVulnerabilities": null,
+    "totalDownloads": 3612,
+    "versionDownloads": 1898,
+    "repository": {
+      "full_name": "SmartHomeOS/TinyDNS",
+      "html_url": "https://github.com/SmartHomeOS/TinyDNS",
+      "created_at": "2024-07-17T00:12:26Z",
+      "pushed_at": "2024-09-13T05:47:22Z",
+      "archived": false,
+      "stargazers_count": 5,
+      "forks_count": 1,
+      "open_issues_count": 2
+    },
+    "head": {
+      "sha": "c9844c000d5b9553cee6348d6e37fed1facd307a",
+      "committed": "2024-09-13T05:47:19Z",
+      "message": "Documentation Update"
+    },
+    "openIssues": [
+      {
+        "number": 4,
+        "title": "fix mdns crash on scoped IPv6 link-local",
+        "html_url": "https://github.com/SmartHomeOS/TinyDNS/pull/4",
+        "created_at": "2025-03-23T22:29:13Z",
+        "updated_at": "2025-03-23T22:29:13Z",
+        "body": "fixes #3 \r\n\r\nBefore this change the library will always crash with `SocketException: no route to host` when mdns is used on IPv6 interface with a scoped address e.g. `[fe80::1]`\r\n\r\nThe root cause was because the multicast address for IPv6 didn't specify a scope ID for such cases.\r\n\r\nThis commit fixes it by first checking if the local endpoint is an IPv6 link local, if true, then it will create and use a scoped multicast address. The resulting multicast address is then stored for reuse."
+      },
+      {
+        "number": 3,
+        "title": "mdns crash on multiple IPv6 link-local",
+        "html_url": "https://github.com/SmartHomeOS/TinyDNS/issues/3",
+        "created_at": "2025-03-23T22:26:20Z",
+        "updated_at": "2025-03-23T22:30:55Z",
+        "body": "Hi, while playing around with the DNS-SD demo on my mac, the demo immediately crashes.\n\nOn a default mac os install, there are multiple interfaces with IPv6 link-local addresses. The addresses have scope in them, here's an example:\n\n```\nen0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n        <snip>\n        inet6 fe80::1n0 prefixlen 64 secured scopeid 0xb\n        <snip>\n```\n\nWith this setup, the library immediately crash with `SocketException: no route to host`.\n\n"
+      }
+    ],
+    "advisoryQuery": "https://api.github.com/advisories?ecosystem=nuget&affects=tinydns&per_page=100",
+    "advisories": []
+  },
+  {
+    "package": "tmds.mdns",
+    "version": "0.10.1",
+    "retrievedUtc": "2026-12-26T23:39:57.1648500Z",
+    "catalogUrl": "https://api.nuget.org/v3/catalog0/data/2026.09.28.09.02.41/tmds.mdns.0.10.1.json",
+    "published": "2026-09-28T08:59:51.92Z",
+    "license": "MIT",
+    "packageSha256": "0C9F2883AE3843FA3B66C689E7DDA86F8B37BDC2BFE8726AB96A1FB1B0430784",
+    "catalogVulnerabilities": null,
+    "totalDownloads": 322895,
+    "versionDownloads": 16019,
+    "repository": {
+      "full_name": "tmds/Tmds.MDns",
+      "html_url": "https://github.com/tmds/Tmds.MDns",
+      "created_at": "2013-11-08T18:19:57Z",
+      "pushed_at": "2026-09-28T08:59:37Z",
+      "archived": false,
+      "stargazers_count": 103,
+      "forks_count": 35,
+      "open_issues_count": 2
+    },
+    "head": {
+      "sha": "2c3c6c55fb74c5c0d5d92e8e7d4b7f348d3e03a8",
+      "committed": "2026-09-28T08:56:57Z",
+      "message": "Bump version to 0.10.1."
+    },
+    "openIssues": [
+      {
+        "number": 34,
+        "title": "Support for mDNS advertising?",
+        "html_url": "https://github.com/tmds/Tmds.MDns/issues/34",
+        "created_at": "2019-08-04T16:53:08Z",
+        "updated_at": "2026-07-26T14:19:10Z",
+        "body": "Hi,\r\nI was wondering if this library has support for mDNS advertising. \r\nThank you,\r\nDevin"
+      },
+      {
+        "number": 33,
+        "title": "Wildcard queries",
+        "html_url": "https://github.com/tmds/Tmds.MDns/issues/33",
+        "created_at": "2019-07-16T20:51:21Z",
+        "updated_at": "2026-07-26T14:19:18Z",
+        "body": "Is there a way to to browse all service types?\r\n\r\nI don't know much about mDNS although using \"ANY\" should work....\r\n\r\nTaken from: https://tools.ietf.org/html/rfc6762\r\n\r\n> 6.5.  Wildcard Queries (qtype \"ANY\" and qclass \"ANY\")\r\n\r\n>    When responding to queries using qtype \"ANY\" (255) and/or qclass\r\n>    \"ANY\" (255), a Multicast DNS responder MUST respond with *ALL* of its\r\n>    records that match the query.  This is subtly different from how\r\n>    qtype \"ANY\" and qclass \"ANY\" work in Unicast DNS."
+      }
+    ],
+    "advisoryQuery": "https://api.github.com/advisories?ecosystem=nuget&affects=tmds.mdns&per_page=100",
+    "advisories": []
+  }
+]

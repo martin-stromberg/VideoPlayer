@@ -1,0 +1,5 @@
+# Datenschutz der veröffentlichten Nachweise
+
+Die neuen Belege dieses PR sind vor Veröffentlichung pseudonymisiert. Der tatsächliche Rechnername, lokale IPv4-/VPN-Adressen, Link-Local-IPv6-Identifikatoren, Benutzerprofil und absolute Arbeitsverzeichnisse wurden durch Testbezeichnungen, Dokumentationsadressen (192.0.2.10 / 198.51.100.10), generische Link-Local-Adressen und [WORKSPACE]/[USERPROFILE] ersetzt. Die sichtbaren Adressen sind keine gemessenen realen Zieladressen; sie dürfen nicht als wiederverwendbare Testkonfiguration verstanden werden. Timing, TTL, Typen, Zähler und Testresultate bleiben unverändert. Die unveränderten Rohbelege und die ursprüngliche lokale Arbeitsgeschichte verbleiben lokal, sie werden nicht mit diesem Branch veröffentlicht.
+
+Die unabhängige Prüfung kann die lokalen Originalbelege mit den veröffentlichten Befunden abgleichen. Reproduktion erfordert den eigenen Adapter/Hostname und eine eigene isolierte Testinstanz. Diese Bereinigung ändert keine Netzwerk- oder Produkteigenschaft und ersetzt keinen Testnachweis.

@@ -1,0 +1,1106 @@
+[
+  {
+    "file": "VideoWebPlayer.Client/Models/DtoRecentEntry.cs",
+    "covered": 0,
+    "valid": 6,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer.Client/Models/DtoSource.cs",
+    "covered": 9,
+    "valid": 12,
+    "rate": 75.0
+  },
+  {
+    "file": "VideoWebPlayer.Client/Models/ImpersonateRequest.cs",
+    "covered": 0,
+    "valid": 1,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer.Client/VideoWebPlayerClient.cs",
+    "covered": 304,
+    "valid": 420,
+    "rate": 72.38
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs",
+    "covered": 94,
+    "valid": 136,
+    "rate": 69.12
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/IdentityNoOpEmailSender.cs",
+    "covered": 0,
+    "valid": 4,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/IdentityRedirectManager.cs",
+    "covered": 26,
+    "valid": 43,
+    "rate": 60.47
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/IdentityUserAccessor.cs",
+    "covered": 6,
+    "valid": 9,
+    "rate": 66.67
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ConfirmEmail.razor",
+    "covered": 0,
+    "valid": 20,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ConfirmEmailChange.razor",
+    "covered": 0,
+    "valid": 29,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ExternalLogin.razor",
+    "covered": 0,
+    "valid": 97,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ForgotPassword.razor",
+    "covered": 0,
+    "valid": 20,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Login.razor",
+    "covered": 3,
+    "valid": 6,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/LoginWith2fa.razor",
+    "covered": 0,
+    "valid": 30,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/LoginWithRecoveryCode.razor",
+    "covered": 0,
+    "valid": 28,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/ChangePassword.razor",
+    "covered": 0,
+    "valid": 30,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/DeletePersonalData.razor",
+    "covered": 0,
+    "valid": 32,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/Disable2fa.razor",
+    "covered": 0,
+    "valid": 25,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/Email.razor",
+    "covered": 0,
+    "valid": 47,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/EnableAuthenticator.razor",
+    "covered": 0,
+    "valid": 72,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/ExternalLogins.razor",
+    "covered": 0,
+    "valid": 71,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/GenerateRecoveryCodes.razor",
+    "covered": 0,
+    "valid": 24,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/Index.razor",
+    "covered": 0,
+    "valid": 28,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/PersonalData.razor",
+    "covered": 5,
+    "valid": 7,
+    "rate": 71.43
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/ResetAuthenticator.razor",
+    "covered": 0,
+    "valid": 17,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/SetPassword.razor",
+    "covered": 0,
+    "valid": 28,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Manage/TwoFactorAuthentication.razor",
+    "covered": 0,
+    "valid": 45,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/RegisterConfirmation.razor",
+    "covered": 19,
+    "valid": 28,
+    "rate": 67.86
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ResendEmailConfirmation.razor",
+    "covered": 0,
+    "valid": 20,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/ResetPassword.razor",
+    "covered": 0,
+    "valid": 28,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Pages/Shared/LoginForm.razor",
+    "covered": 6,
+    "valid": 13,
+    "rate": 46.15
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Shared/AccountLayout.razor",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Shared/RedirectToLogin.razor",
+    "covered": 0,
+    "valid": 5,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Shared/ShowRecoveryCodes.razor",
+    "covered": 0,
+    "valid": 6,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Account/Shared/StatusMessage.razor",
+    "covered": 9,
+    "valid": 17,
+    "rate": 52.94
+  },
+  {
+    "file": "VideoWebPlayer/Components/Layout/NavMenu.razor",
+    "covered": 69,
+    "valid": 89,
+    "rate": 77.53
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Actors/ActorDetails.razor",
+    "covered": 1,
+    "valid": 28,
+    "rate": 3.57
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Actors/Actors.razor",
+    "covered": 1,
+    "valid": 129,
+    "rate": 0.78
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/Backups.razor",
+    "covered": 278,
+    "valid": 408,
+    "rate": 68.14
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/GenreAdmin.razor",
+    "covered": 104,
+    "valid": 163,
+    "rate": 63.8
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/MediaSources/MediaSourceAdmin.razor",
+    "covered": 94,
+    "valid": 124,
+    "rate": 75.81
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/MediaSources/MediaSourceAdminDetails.razor",
+    "covered": 156,
+    "valid": 255,
+    "rate": 61.18
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/MediaSources/MediaSourceExplorer.razor",
+    "covered": 132,
+    "valid": 171,
+    "rate": 77.19
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/Security.razor",
+    "covered": 29,
+    "valid": 51,
+    "rate": 56.86
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Admin/UserManagement.razor",
+    "covered": 1,
+    "valid": 148,
+    "rate": 0.68
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Errors/Error.razor",
+    "covered": 0,
+    "valid": 8,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/MediaSources/MediaSourceDetails.razor",
+    "covered": 87,
+    "valid": 142,
+    "rate": 61.27
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Movies/MovieCollectionDetails.razor",
+    "covered": 247,
+    "valid": 393,
+    "rate": 62.85
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Samples/Auth.razor",
+    "covered": 0,
+    "valid": 1,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Samples/Counter.razor",
+    "covered": 1,
+    "valid": 6,
+    "rate": 16.67
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/Samples/Weather.razor",
+    "covered": 0,
+    "valid": 27,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Pages/TV/TVShowDetails.razor",
+    "covered": 174,
+    "valid": 486,
+    "rate": 35.8
+  },
+  {
+    "file": "VideoWebPlayer/Components/Playlists/PlaylistGenreEditor.razor",
+    "covered": 28,
+    "valid": 55,
+    "rate": 50.91
+  },
+  {
+    "file": "VideoWebPlayer/Components/Playlists/PlaylistSortModeIcon.razor",
+    "covered": 6,
+    "valid": 8,
+    "rate": 75.0
+  },
+  {
+    "file": "VideoWebPlayer/Components/Shared/Home/FavoritesList.razor",
+    "covered": 66,
+    "valid": 112,
+    "rate": 58.93
+  },
+  {
+    "file": "VideoWebPlayer/Components/Shared/Home/RecentEntriesList.razor",
+    "covered": 40,
+    "valid": 128,
+    "rate": 31.25
+  },
+  {
+    "file": "VideoWebPlayer/Components/Shared/Media/ActorList.razor",
+    "covered": 3,
+    "valid": 19,
+    "rate": 15.79
+  },
+  {
+    "file": "VideoWebPlayer/Components/Shared/Media/UnlockButton.razor",
+    "covered": 68,
+    "valid": 90,
+    "rate": 75.56
+  },
+  {
+    "file": "VideoWebPlayer/Components/Shared/Media/VideoPlayer.razor",
+    "covered": 167,
+    "valid": 230,
+    "rate": 72.61
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/ActorsController.cs",
+    "covered": 339,
+    "valid": 485,
+    "rate": 69.9
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/AdminSourcesController.cs",
+    "covered": 15,
+    "valid": 26,
+    "rate": 57.69
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/Attributes/ConnectionCheckAttribute.cs",
+    "covered": 0,
+    "valid": 14,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/AuthController.cs",
+    "covered": 32,
+    "valid": 44,
+    "rate": 72.73
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/BackupsController.cs",
+    "covered": 100,
+    "valid": 138,
+    "rate": 72.46
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/Exceptions/ForbiddenAccessException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/Exceptions/RecordNotFoundException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/FavoritesController.cs",
+    "covered": 20,
+    "valid": 51,
+    "rate": 39.22
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/HomeController.cs",
+    "covered": 6,
+    "valid": 9,
+    "rate": 66.67
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/ItemsController.cs",
+    "covered": 401,
+    "valid": 516,
+    "rate": 77.71
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/MediaFileContentTypes.cs",
+    "covered": 4,
+    "valid": 8,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/PicturesController.cs",
+    "covered": 30,
+    "valid": 52,
+    "rate": 57.69
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/SourceGenresController.cs",
+    "covered": 41,
+    "valid": 120,
+    "rate": 34.17
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/SourceIconsController.cs",
+    "covered": 19,
+    "valid": 29,
+    "rate": 65.52
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/SourcesController.cs",
+    "covered": 39,
+    "valid": 57,
+    "rate": 68.42
+  },
+  {
+    "file": "VideoWebPlayer/Controllers/UnlockedMediaController.cs",
+    "covered": 29,
+    "valid": 48,
+    "rate": 60.42
+  },
+  {
+    "file": "VideoWebPlayer/Data/ApplicationDbContext.PlaylistBackfillMarking.cs",
+    "covered": 163,
+    "valid": 210,
+    "rate": 77.62
+  },
+  {
+    "file": "VideoWebPlayer/Data/ApplicationDbContext.cs",
+    "covered": 240,
+    "valid": 340,
+    "rate": 70.59
+  },
+  {
+    "file": "VideoWebPlayer/Data/Entities/ContinueWatchingEntry.cs",
+    "covered": 9,
+    "valid": 12,
+    "rate": 75.0
+  },
+  {
+    "file": "VideoWebPlayer/Data/Entities/WatchedEntry.cs",
+    "covered": 5,
+    "valid": 8,
+    "rate": 62.5
+  },
+  {
+    "file": "VideoWebPlayer/Data/Genre.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Data/GenreName.cs",
+    "covered": 2,
+    "valid": 4,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Data/MediaSourceUser.cs",
+    "covered": 2,
+    "valid": 4,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Data/MovieGenre.cs",
+    "covered": 2,
+    "valid": 4,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Data/TVShowEpisode.cs",
+    "covered": 10,
+    "valid": 18,
+    "rate": 55.56
+  },
+  {
+    "file": "VideoWebPlayer/Data/TVShowGenre.cs",
+    "covered": 2,
+    "valid": 4,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Data/UnlockedMediaEntry.cs",
+    "covered": 4,
+    "valid": 6,
+    "rate": 66.67
+  },
+  {
+    "file": "VideoWebPlayer/Extensions/JSRuntimeExtensions.cs",
+    "covered": 9,
+    "valid": 15,
+    "rate": 60.0
+  },
+  {
+    "file": "VideoWebPlayer/Extensions/LocalConfigurationExtensions.cs",
+    "covered": 26,
+    "valid": 37,
+    "rate": 70.27
+  },
+  {
+    "file": "VideoWebPlayer/Hubs/MediaUpdateHub.cs",
+    "covered": 12,
+    "valid": 21,
+    "rate": 57.14
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250810082431_AddIsAdminToApplicationUser.cs",
+    "covered": 14,
+    "valid": 22,
+    "rate": 63.64
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250810140938_UpdateMediaModels1.cs",
+    "covered": 54,
+    "valid": 99,
+    "rate": 54.55
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250810141338_UpdateMediaModels2.cs",
+    "covered": 52,
+    "valid": 109,
+    "rate": 47.71
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250812164844_UpdateMediaModels4.cs",
+    "covered": 70,
+    "valid": 94,
+    "rate": 74.47
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250812173712_UpdateMediaModels5.cs",
+    "covered": 122,
+    "valid": 196,
+    "rate": 62.24
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250813051648_UpdateMediaModels6.cs",
+    "covered": 14,
+    "valid": 22,
+    "rate": 63.64
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250814162930_UpdateMediaModels7.cs",
+    "covered": 77,
+    "valid": 124,
+    "rate": 62.1
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250814180536_UpdateMediaModels8.cs",
+    "covered": 31,
+    "valid": 52,
+    "rate": 59.62
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250815153324_UpdateMediaModels10.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250816071104_UpdateMediaModels12.cs",
+    "covered": 12,
+    "valid": 20,
+    "rate": 60.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250816072812_UpdateMediaModels13.cs",
+    "covered": 7,
+    "valid": 12,
+    "rate": 58.33
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817060241_UpdateMediaModels16.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817063844_UpdateMediaModels18.cs",
+    "covered": 74,
+    "valid": 110,
+    "rate": 67.27
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817074737_UpdateMediaModels19.cs",
+    "covered": 13,
+    "valid": 21,
+    "rate": 61.9
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817090813_UpdateMediaModels21.cs",
+    "covered": 2,
+    "valid": 4,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817132350_UpdateMediaModels22.cs",
+    "covered": 12,
+    "valid": 20,
+    "rate": 60.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250817135431_UpdateMediaModels23.cs",
+    "covered": 27,
+    "valid": 44,
+    "rate": 61.36
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20250818183736_UpdateMediaModels24.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260225191438_AddMediaCollectionClassifyable.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260305091241_AddMediaSourceIcon.cs",
+    "covered": 7,
+    "valid": 12,
+    "rate": 58.33
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260305103130_AddMediaSourceIconUpload.cs",
+    "covered": 30,
+    "valid": 43,
+    "rate": 69.77
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260307042726_RemoveMediaSourceTextIcon.cs",
+    "covered": 5,
+    "valid": 12,
+    "rate": 41.67
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260307073741_AddScanSettingsToSetup.cs",
+    "covered": 14,
+    "valid": 22,
+    "rate": 63.64
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260810051034_AddApplicationTitleToSetup.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260810144442_AddEpisodeBackgroundImageProperties.cs",
+    "covered": 28,
+    "valid": 45,
+    "rate": 62.22
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260810144513_AddPictureGeneratedBackgroundProperties.cs",
+    "covered": 17,
+    "valid": 28,
+    "rate": 60.71
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260810152703_RenameEpisodeBackgroundImageColumns.cs",
+    "covered": 27,
+    "valid": 54,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260820183537_AddManualMetadataEditFlag.cs",
+    "covered": 32,
+    "valid": 49,
+    "rate": 65.31
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260822103156_AddContinueWatchingListOrder.cs",
+    "covered": 17,
+    "valid": 25,
+    "rate": 68.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260827164650_AddContinueWatchingEndThresholdSeconds.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260830182331_MakePictureMediaItemIdNullable.cs",
+    "covered": 18,
+    "valid": 39,
+    "rate": 46.15
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260830193357_ResetActorsClassifiedAt.cs",
+    "covered": 6,
+    "valid": 8,
+    "rate": 75.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260830194227_UpdateMediaItemNavigations.cs",
+    "covered": 38,
+    "valid": 100,
+    "rate": 38.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260831050031_AddActorRoleAndOrder.cs",
+    "covered": 26,
+    "valid": 40,
+    "rate": 65.0
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260905220309_NormalizePlaylistEntryMediaTypes.cs",
+    "covered": 7,
+    "valid": 9,
+    "rate": 77.78
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260907043451_AddSortOrderToPlaylistEntries.cs",
+    "covered": 11,
+    "valid": 19,
+    "rate": 57.89
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260913154406_AddPlaylistIdToContinueWatchingEntry.cs",
+    "covered": 36,
+    "valid": 61,
+    "rate": 59.02
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260913160621_FixContinueWatchingEntryNullPlaylistUniqueness.cs",
+    "covered": 14,
+    "valid": 22,
+    "rate": 63.64
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260914210317_AddPlaylistCoverFields.cs",
+    "covered": 32,
+    "valid": 52,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260920024035_AddPlaylistIsPublic.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260920165219_AddPlaylistBackfillMarkers.cs",
+    "covered": 31,
+    "valid": 41,
+    "rate": 75.61
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260922180232_AddMediaSourceSourceType.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20260924103134_AddPairingBootstrapAndRefreshTokens.cs",
+    "covered": 53,
+    "valid": 69,
+    "rate": 76.81
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261004173814_AddSetupMdnsAdvertisementEnabled.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261005171612_AddSetupDiscoveryPublicBaseUrl.cs",
+    "covered": 7,
+    "valid": 12,
+    "rate": 58.33
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261021033436_AddMediaItemDuration.cs",
+    "covered": 16,
+    "valid": 27,
+    "rate": 59.26
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261021053951_AddProgramSlotStatus.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261021065049_AddSetupLiveStreamSettings.cs",
+    "covered": 19,
+    "valid": 30,
+    "rate": 63.33
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261021122743_AddMediaItemDurationProbeAttempts.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261022074936_AddMovieMediaItemIsTrailer.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261022190000_AddProgramRuleCursorStrandKey.cs",
+    "covered": 15,
+    "valid": 28,
+    "rate": 53.57
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261023050115_AddSetupTvSenderEnabled.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261025073905_AddSetupsSingleRowIndex.cs",
+    "covered": 12,
+    "valid": 18,
+    "rate": 66.67
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261025181945_AddAgeRatings.cs",
+    "covered": 42,
+    "valid": 68,
+    "rate": 61.76
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261026054645_AddMediaSourceHiddenInMenu.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261026154346_AddSetupLiveStreamStandbyMediaItem.cs",
+    "covered": 7,
+    "valid": 12,
+    "rate": 58.33
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261027051751_AddSetupProgramScheduleContentScope.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261027093212_AddProgramSlotIsClipFill.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261027130009_AddProgramScheduleAgeWindows.cs",
+    "covered": 32,
+    "valid": 49,
+    "rate": 65.31
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261028185914_AddProgramRuleValidity.cs",
+    "covered": 48,
+    "valid": 77,
+    "rate": 62.34
+  },
+  {
+    "file": "VideoWebPlayer/Migrations/20261108204836_AddSetupTvSenderOnAir.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Program.cs",
+    "covered": 18,
+    "valid": 28,
+    "rate": 64.29
+  },
+  {
+    "file": "VideoWebPlayer/Services/Authentication/IAuthService.cs",
+    "covered": 54,
+    "valid": 70,
+    "rate": 77.14
+  },
+  {
+    "file": "VideoWebPlayer/Services/Backups/ManualBackupJobService.cs",
+    "covered": 23,
+    "valid": 78,
+    "rate": 29.49
+  },
+  {
+    "file": "VideoWebPlayer/Services/Backups/RestoreInProgressMiddleware.cs",
+    "covered": 55,
+    "valid": 97,
+    "rate": 56.7
+  },
+  {
+    "file": "VideoWebPlayer/Services/Backups/VideoWebPlayerBackupData.cs",
+    "covered": 683,
+    "valid": 859,
+    "rate": 79.51
+  },
+  {
+    "file": "VideoWebPlayer/Services/Backups/VideoWebPlayerBackupFacade.cs",
+    "covered": 105,
+    "valid": 171,
+    "rate": 61.4
+  },
+  {
+    "file": "VideoWebPlayer/Services/ContinueWatchingWorker.cs",
+    "covered": 31,
+    "valid": 39,
+    "rate": 79.49
+  },
+  {
+    "file": "VideoWebPlayer/Services/DiscoveryBaseUrlResolver.cs",
+    "covered": 37,
+    "valid": 49,
+    "rate": 75.51
+  },
+  {
+    "file": "VideoWebPlayer/Services/EpisodeBackgroundImage/EpisodeBackgroundImageOptionsValidator.cs",
+    "covered": 9,
+    "valid": 15,
+    "rate": 60.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/ContinueWatchingConfirmationRequiredException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/DiscoveryUrlValidationException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/ManualSortOrderConfirmationRequiredException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/PlaylistAccessDeniedException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/PlaylistNameAlreadyExistsException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/PlaylistNotInManualSortModeException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/Exceptions/UploadedCoverReplacementConfirmationRequiredException.cs",
+    "covered": 3,
+    "valid": 9,
+    "rate": 33.33
+  },
+  {
+    "file": "VideoWebPlayer/Services/FavoritesService.cs",
+    "covered": 70,
+    "valid": 176,
+    "rate": 39.77
+  },
+  {
+    "file": "VideoWebPlayer/Services/GenreService.cs",
+    "covered": 9,
+    "valid": 18,
+    "rate": 50.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/HomeBackgroundImage/HomeBackgroundImageGenerator.cs",
+    "covered": 126,
+    "valid": 159,
+    "rate": 79.25
+  },
+  {
+    "file": "VideoWebPlayer/Services/IProgramScheduleService.cs",
+    "covered": 22,
+    "valid": 31,
+    "rate": 70.97
+  },
+  {
+    "file": "VideoWebPlayer/Services/InternalConnectionService.cs",
+    "covered": 5,
+    "valid": 20,
+    "rate": 25.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/LiveStreamWorker.cs",
+    "covered": 82,
+    "valid": 116,
+    "rate": 70.69
+  },
+  {
+    "file": "VideoWebPlayer/Services/MdnsAdvertiserWorker.cs",
+    "covered": 63,
+    "valid": 143,
+    "rate": 44.06
+  },
+  {
+    "file": "VideoWebPlayer/Services/MediaUpdateNotificationService.cs",
+    "covered": 37,
+    "valid": 63,
+    "rate": 58.73
+  },
+  {
+    "file": "VideoWebPlayer/Services/ProgramGuideEntryText.cs",
+    "covered": 26,
+    "valid": 40,
+    "rate": 65.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/RecentEntryService.cs",
+    "covered": 113,
+    "valid": 229,
+    "rate": 49.34
+  },
+  {
+    "file": "VideoWebPlayer/Services/SftpMediaSourceReader.cs",
+    "covered": 21,
+    "valid": 185,
+    "rate": 11.35
+  },
+  {
+    "file": "VideoWebPlayer/Services/SftpStreamWrapper.cs",
+    "covered": 0,
+    "valid": 28,
+    "rate": 0.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/StaticAssetVersioner.cs",
+    "covered": 21,
+    "valid": 27,
+    "rate": 77.78
+  },
+  {
+    "file": "VideoWebPlayer/Services/Updates/UpdateSettingsInitializer.cs",
+    "covered": 13,
+    "valid": 17,
+    "rate": 76.47
+  },
+  {
+    "file": "VideoWebPlayer/Services/Updates/VideoWebPlayerUpdateSourceFactory.cs",
+    "covered": 13,
+    "valid": 25,
+    "rate": 52.0
+  },
+  {
+    "file": "VideoWebPlayer/Services/WatchedStatusService.cs",
+    "covered": 71,
+    "valid": 90,
+    "rate": 78.89
+  },
+  {
+    "file": "VideoWebPlayer/Services/WhitelistIpMiddleware.cs",
+    "covered": 8,
+    "valid": 13,
+    "rate": 61.54
+  },
+  {
+    "file": "VideoWebPlayer/Utils/LocalNetworkHelper.cs",
+    "covered": 0,
+    "valid": 17,
+    "rate": 0.0
+  }
+]

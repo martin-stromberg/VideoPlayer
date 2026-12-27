@@ -22,3 +22,9 @@ Es gibt keine UI-Änderung; ein neues Layout-/Screenshotreview ist daher nicht e
 Nach Deaktivierung antwortet der Bestand teilweise weiter mit TTL 0. Das ist keine positive Veröffentlichung; vollständige Antwortstille wird nicht behauptet. Browser und Server liefen auf demselben Windows-Rechner über Ethernet-Multicast. Kein zweiter physischer Client, kein IPv6-Drahtnachweis und keine zusätzliche Container-/VPN-/VM-Zusage. Linux-Build/Test soll die echte PR-CI liefern; der grüne Backmerge-Lauf der Basis hatte seine Build-/Testjobs übersprungen und wird nicht als Nachweis verwendet.
 
 Zusätzlicher lokaler Pushversuch von Root war zunächst korrekt blockiert: Die Browser-venv unter dem ursprünglichen Repository-Root wurde vom Quellscanner erfasst. Nur die eigene venv wurde nach `artifacts/bin/issue-400-browser` verlegt; der Guard bleibt unverändert. Der Push wird aus einem sauberen eigenen Veröffentlichungs-Worktree erneut geprüft.
+
+## Eigener Veröffentlichungscheck durch Codex Root
+
+Auf dem bereinigten Branch im sauberen Veröffentlichungs-Worktree führte der normale Pre-Push-Hook selbst `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --configuration Release --filter "Category!=E2E" --collect:"XPlat Code Coverage"` aus. Ergebnis: Exit 0, 2799 gesamt, 2798 bestanden, 0 Fehler, 1 bestehender Windows-/Unix-Dateirechte-Skip, Dauer 2 m 9 s. Auch Stub-/Razor-/Enum-Hooks bestanden. Dies ist ein zusätzlicher eigener Lauf und ersetzt nicht den oben dokumentierten vollständigen Debug-Lauf mit E2E.
+
+[PR #422](https://github.com/martin-stromberg/VideoPlayer/pull/422) wurde als Entwurf gegen staging erstellt. Dessen tatsächliche Linux-Jobs sind noch auszuwerten; kein CI-Erfolg wird vorweggenommen.

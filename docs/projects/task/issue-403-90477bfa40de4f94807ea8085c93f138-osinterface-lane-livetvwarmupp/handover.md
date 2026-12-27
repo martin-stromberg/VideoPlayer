@@ -49,3 +49,14 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
 - Nicht auf Aussagen des älteren Issues zur noch vorhandenen Einzelmessung vertrauen: aktuellen Code prüfen.
 - Ein Snapshot darf das relevante Beobachtungsfenster nicht verkürzen und echte 404 verdecken.
 - Issue-Datei und sonstige fremde untracked Dateien nicht verändern oder ungefragt committen.
+
+## Umsetzung vergeben (2026-12-27)
+
+| Schritt | Bearbeiter | Branch | Status | Seit |
+|---------|------------|--------|--------|------|
+| 1: Race-Fix, Audit-Korrekturen und Regression | Codex Implementierung | `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp-schritt-1-race-fix` | aktiv | 2026-12-27 |
+
+- Planung abgeschlossen und unabhängig nachgeprüft: `plan-check.md`, Status Plan vollständig. Erste Runde nur formaler Scope-Status, korrigiert.
+- Umsetzung in eigenem Worktree; Hauptagent koordiniert. Kein anderer aktiver Bearbeiter für Schritt 1.
+- Planungsartefakte unter docs/features/ mit entsprechendem Aufgabenbranchnamen; technisch keine offenen Fragen. Frischer Prüflauf nach Umsetzung erforderlich.
+- Ursprungsrepo: `dotnet restore VideoPlayer.sln --ignore-failed-sources` Exit 0. Inventar-Worktree hatte zuvor ausschließlich einen NuGet.Config-Sandboxfehler, keine ausgeführten Tests.

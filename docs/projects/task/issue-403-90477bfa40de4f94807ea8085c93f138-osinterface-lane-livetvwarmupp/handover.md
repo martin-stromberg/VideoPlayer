@@ -1,5 +1,7 @@
 # Übergabe – OS-Interface-Collection-Race (Issue 403)
 
+**Abgeschlossen am 2026-12-27.** Erhaltungscommit: `1f1f39132eeaeb06136409c1d57ec75fc252abc8`. Dauerhafter [Archivindex](../../archiv/os-interface-403.md). Die folgenden Zwischenstände sind chronologisch dokumentiert; maßgeblich ist der Abschlussstand am Ende.
+
 ## Bearbeiter
 
 | Schritt | Bearbeiter | Branch | Status | Seit |

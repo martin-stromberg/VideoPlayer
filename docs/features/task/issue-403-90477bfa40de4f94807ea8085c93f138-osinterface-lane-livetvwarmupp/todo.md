@@ -13,7 +13,7 @@ Branch: `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetv
 | [x] | 5a | Offene Punkte prüfen und ggf. Planung wiederholen | `plan.md` (aktualisiert) |
 | [x] | 5b | Plan gegen Anforderung und Testbedarf prüfen (Unteragent) | `plan-check.md` |
 | [x] | 5c | Planungscommit | – |
-| [ ] | 6 | Implementierung (Unteragent) | Codeänderungen |
+| [x] | 6 | Implementierung (Unteragent) | Codeänderungen, `implementation.md` |
 | [ ] | 7 | Plan-Review (Unteragent, bedingt) | `review.md` |
 | [ ] | 8 | Usability-Review (Unteragent, bei UI-Änderungen) | `review-usability.md` |
 | [ ] | 9 | Code-Review (Unteragent) | `review-code.md` |
@@ -27,5 +27,4 @@ Branch: `task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetv
 | [ ] | – | Feature-Verzeichnis löschen | – |
 | [ ] | – | Commit durchführen | – |
 
-Stand: 2026-12-27. Übersetzung, Bestandsaufnahme und Umsetzungsplanung einschließlich technischer Entscheidungen (5/5a) abgeschlossen. Plan: `plan.md`, verbindlicher Einzelstellen-Anhang `plan-audit.md`, dauerhafte Tasks-Datei neben dem Featureverzeichnis. Keine offenen fachlichen Fragen. Nächster Schritt: unabhängige Planprüfung (5b). Inventar-Baseline vor Testausführung am Sandbox-Lesezugriff auf NuGet.Config abgebrochen; erfolgreicher Restore durch Koordination im Ursprungsrepo bekannt. Tatsächliche Testnachweise bleiben offen. Keine Implementierung und keine Commits in diesem isolierten detached Planungsworktree.
-
+Stand: 2026-12-27. Lifecycle 6 implementiert. Red/Green und kompilierende Schutzmutationen belegt; drei Browser-Fokusläufe je 61/61, abschließender Fix-/Browser-/Konventionslauf 45/45, Markdown-Suite 6/6, Debug-/Release-Build erfolgreich. Einzelheiten und Grenzen: `implementation.md`. Vollständige Hauptsuite, unabhängige Reviews und Dokumentationsprüfung bleiben offen. Keine Produkt-/Paketänderungen.

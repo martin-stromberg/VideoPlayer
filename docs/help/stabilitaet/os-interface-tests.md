@@ -371,3 +371,39 @@ grep -rnE 'IPlaywright|Process\.Start|ffprobe|ffmpeg|UdpClient|GetTempPath.*\.db
 Treffer ohne `OsInterface`-Markierung prüfen: Helper/Fixtures ohne eigene
 Testmethoden, Fakes und reine Temp-Datei-Nutzung ohne OS-Assertion sind
 Fehl-Positive und bleiben regulär.
+
+## Event-/Collection-Audit (Issue 403, 2026-12-27)
+
+Der statische Audit des Ausgangsstands `4311f53e` umfasst 446 effektiv
+`OsInterface`-markierte Methoden ohne `Flaky` in 98 Klassen, einschließlich
+Basisklassen und Fixtures. Er ist eine Quellcodeprüfung, kein Nachweis bestandener
+Browserläufe. Die Entscheidungen je Methode stehen im
+[Plan-Anhang](../../features/task/issue-403-90477bfa40de4f94807ea8085c93f138-osinterface-lane-livetvwarmupp/plan-audit.md).
+
+| Pfad | Befund und Korrektur |
+|---|---|
+| `LiveTvE2ETests` Warmup | Event-Listen konnten während Assertions mutieren; getrennte URL-/Statuslisten konnten auseinanderlaufen. Synchronisierter Puffer mit vollständigen Response-Paaren; finale 404-Prüfung nach Delay und sämtlichen Fehlerhinweis-Abfragen. |
+| `PlaylistDetailE2ETests` Bildspalte | Fehlerantworten werden bis nach allen Bild-/src-Assertions aufgenommen und erst nach geordnetem Handlerabschluss als Snapshot ausgewertet. |
+| `MediaSourceSwitchE2ETests`, `UnlockedSourceE2ETests` | Gefilterte Assertions lesen einen stabilen Snapshot, einschließlich zusätzlicher API-Diagnoseeinträge. |
+| `ProgramSettingsE2ETests`, `UpdatesPageE2ETests` | Gemeinsame Diagnosepuffer synchronisiert; alle vier Einstellungsprüfungen und der mobile Update-Test lesen Snapshots. Die übrigen sechs Update-Tests haben keinen eigenen Leser. |
+| `MediaSourceLocalDirectoryE2ETests`, `MediaSourceDeleteE2ETests` | Login-Diagnosen (auch beim Erfolg ausgewertet) und Fehlerdiagnosen verwenden einen Snapshot vor `TakeLast` bzw. `string.Join`. |
+| `MediaSourceHiddenInMenuE2ETests`, `BackupUploadE2ETests` | Auch Diagnosen nach unvollständiger Browserinitialisierung lesen einen Snapshot; Request-Zähler und Route-TCS bleiben erhalten. |
+| `MovieCollectionEditE2ETests`, `UnlockedMediaE2ETests` | Nur Schreiber, keine Leser der betreffenden Diagnose-Listen: bewusst unverändert. |
+| Andere Methoden und Fixtures | Kein vergleichbarer Collection-Lesepfad; vorhandene TCS-/ConcurrentQueue-Pfade und Nicht-Browser-OS-Tests bleiben unverändert. Kein weiterer Flaky-Kandidat statisch belegt. |
+| `TvSenderOnAirE2ETests` Off-Air | Bereits quarantänisiert; Bildpolling verlangt jetzt `complete && naturalWidth > 0`, weiterhin innerhalb von 30 Sekunden. |
+
+`SynchronizedEventBuffer<T>` synchronisiert Aufnahme und kopierende Snapshots.
+Bei begrenzten Response-Fenstern beendet `CompleteAsync` zunächst die Zulassung,
+meldet benannte Handler ab und wartet auf bereits zugelassene Aufnahmen. `finally`
+führt denselben Abschluss auch nach Assertion, Timeout oder Cancellation aus.
+Eine frühe Momentaufnahme ersetzt die finale Netzwerkprüfung nicht: Auch eine
+während der letzten DOM-Abfrage eingehende Standby-404 bleibt ein Fehler.
+
+Nur `LiveTv_Warmup_PlaysStandbyWithoutErrorHint` erhält neu methodisch `[Flaky]`.
+Grund ist das in Issue 403 berichtete wiederholte OS-/Browser-Fehlerbild; der
+Collection-Fix und die Markierung sind getrennte Maßnahmen. Lokale fokussierte
+Wiederholungen belegen keinen Re-Entry. Dafür bleiben der dokumentierte Fix und
+zehn aufeinanderfolgende erfolgreiche enthaltene Primärläufe der OS-Lane
+notwendig; recovered Retries zählen nicht als Primärerfolg. Die vorhandene
+Off-Air-Markierung bleibt bestehen. Weitere Markierungen, globale Retries oder
+abgeschwächte Netzwerk-Assertions werden daraus nicht abgeleitet.

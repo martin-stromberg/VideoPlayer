@@ -35,7 +35,7 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
     private IPage _page = null!;
     private string _serverUrl = null!;
     private bool _skipBrowser;
-    private readonly List<string> _consoleMessages = [];
+    private readonly SynchronizedEventBuffer<string> _consoleMessages = new();
 
     public UnlockedSourceE2ETests()
     {
@@ -79,16 +79,9 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
             _page = await _context.NewPageAsync();
             _page.SetDefaultTimeout(120_000);
 
-            _page.Console += (_, e) => _consoleMessages.Add($"[console] {e.Type}: {e.Text}");
-            _page.PageError += (_, e) => _consoleMessages.Add($"[page-error] {e}");
-            _page.Response += (_, e) =>
-            {
-                if (e.Status >= 400)
-                    _consoleMessages.Add($"[response] {e.Status} {e.Url}");
-
-                if (e.Url.Contains("api/items") || e.Url.Contains("api/sources") || e.Url.Contains("api/SourceGenres"))
-                    _consoleMessages.Add($"[api] {e.Status} {e.Url}");
-            };
+            _page.Console += OnConsole;
+            _page.PageError += OnPageError;
+            _page.Response += OnResponse;
         }
         catch (PlaywrightException)
         {
@@ -100,7 +93,15 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         if (_page is not null)
+        {
+            await _consoleMessages.CompleteAsync(() =>
+            {
+                _page.Console -= OnConsole;
+                _page.PageError -= OnPageError;
+                _page.Response -= OnResponse;
+            });
             await _page.CloseAsync();
+        }
         if (_context is not null)
             await _context.CloseAsync();
         if (_browser is not null)
@@ -147,7 +148,7 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
         await Expect(_page.Locator(".media-title-text").First).ToHaveTextAsync("Test TV Show");
 
         // Keine unerwarteten Fehler (Seitenfehler oder 4xx/5xx) während des Aufrufs.
-        var severeErrors = _consoleMessages
+        var severeErrors = _consoleMessages.Snapshot()
             .Where(m => m.StartsWith("[page-error]") ||
                         (m.StartsWith("[response]") && (m.Contains(" 4") || m.Contains(" 5"))))
             .ToList();
@@ -297,5 +298,20 @@ public sealed class UnlockedSourceE2ETests : IAsyncLifetime
         db.MovieMediaItems.Add(new MovieMediaItem { MovieId = movie.Id, MediaItemId = mediaItem.Id });
 
         await db.SaveChangesAsync();
+    }
+
+    private void OnConsole(object? sender, IConsoleMessage e)
+        => _consoleMessages.Capture(() => $"[console] {e.Type}: {e.Text}");
+
+    private void OnPageError(object? sender, string e)
+        => _consoleMessages.Add($"[page-error] {e}");
+
+    private void OnResponse(object? sender, IResponse e)
+    {
+        if (e.Status >= 400)
+            _consoleMessages.Add($"[response] {e.Status} {e.Url}");
+
+        if (e.Url.Contains("api/items") || e.Url.Contains("api/sources") || e.Url.Contains("api/SourceGenres"))
+            _consoleMessages.Add($"[api] {e.Status} {e.Url}");
     }
 }

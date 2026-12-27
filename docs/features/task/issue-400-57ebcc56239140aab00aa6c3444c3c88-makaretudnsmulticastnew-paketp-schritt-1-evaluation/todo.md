@@ -16,14 +16,19 @@ Basisbranch: origin/staging
 | [x] | 5c | Planungscommit | Git |
 | [x] | 6 | Implementierung | Entscheidung und Monitoring |
 | [x] | 7 | Plan-Review | review.md |
-| [ ] | 8 | Usability-Review | review-usability.md |
-| [ ] | 9 | Code-Review | review-code.md |
-| [ ] | 9b | Lizenzprüfung | license-check.md |
-| [ ] | 10 | Tests und reale End-to-End-Abnahme | test-results.md |
-| [ ] | – | Iteration oder Abschluss entscheiden | – |
-| [ ] | 11 | Folgeaufgaben dokumentieren falls nötig | continue.md |
-| [ ] | 12 | Dokumentation prüfen/aktualisieren | docs/help/ |
-| [ ] | 12b | README prüfen/aktualisieren | README.md |
-| [ ] | 12c | Release Notes aktualisieren | docs/RELEASE_NOTES.md |
-| [ ] | – | Feature-Verzeichnis löschen (nur bei erfüllten Gates) | – |
-| [ ] | – | Abschlusscommit durchführen | – |
+| [x] | 8 | Usability-Review | review-usability.md |
+| [x] | 9 | Code-Review | review-code.md |
+| [x] | 9b | Lizenzprüfung | license-check.md |
+| [x] | 10 | Tests und reale End-to-End-Abnahme | test-results.md |
+| [x] | – | Iteration oder Abschluss entscheiden | – |
+| [x] | 11 | Folgeaufgaben dokumentieren falls nötig | continue.md |
+| [x] | 12 | Dokumentation prüfen/aktualisieren | docs/help/ |
+| [x] | 12b | README prüfen/aktualisieren | README.md |
+| [x] | 12c | Release Notes aktualisieren | docs/RELEASE_NOTES.md |
+| [x] | – | Feature-Verzeichnis löschen (nur bei erfüllten Gates) | – |
+| [x] | – | Abschlusscommit durchführen | – |
+
+## Abschlusskoordination
+
+Unabhängige dritte Abnahme Erfüllt (df4abab2); tatsächliche Pflicht-CI für2dc9c967 erfolgreich. Schritte11/12/12b ohne neue Änderungen: keine offenen Korrekturaufgaben, keine Bedienungs-/Installationsänderung; Hilfe und README unverändert. Release Notes aktualisiert. Review-/Lizenz-/Testberichte vor Archivierung gesichert. Nach Featurearchivierung prüft Root den finalen Diff, Links und die echte Pflicht-CI erneut. Nutzungslimit der ursprünglichen Koordination wurde mit dokumentierter Übernahme und frischer unabhängiger Schlussprüfung aufgefangen; keine eigene Abnahme durch Implementierer.
+

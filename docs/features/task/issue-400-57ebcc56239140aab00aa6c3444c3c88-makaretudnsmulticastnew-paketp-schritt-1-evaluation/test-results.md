@@ -1,6 +1,6 @@
 # Abschließende Testkonsolidierung
 
-**Status:** Lokale Prüfungen erfolgreich; Linux-PR-CI noch ausstehend.
+**Status:** Keine Fehler; lokale Nachweise und Linux-Pflicht-CI erfolgreich.
 
 Die Testausführung erfolgte durch den unabhängigen Runtime-Agenten im eigenen Worktree `artifacts/400-runtime`. Nach dessen Nutzungslimit hat Codex Root die Ergebnisdateien selbst gelesen und die vorgesehenen kleinen Nachweise übernommen. Diese Konsolidierung ist keine selbst geschriebene Abnahme des Implementierers. Die unabhängige Abschlussprüfung erfolgt gesondert.
 
@@ -28,3 +28,8 @@ Zusätzlicher lokaler Pushversuch von Root war zunächst korrekt blockiert: Die 
 Auf dem bereinigten Branch im sauberen Veröffentlichungs-Worktree führte der normale Pre-Push-Hook selbst `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --configuration Release --filter "Category!=E2E" --collect:"XPlat Code Coverage"` aus. Ergebnis: Exit 0, 2799 gesamt, 2798 bestanden, 0 Fehler, 1 bestehender Windows-/Unix-Dateirechte-Skip, Dauer 2 m 9 s. Auch Stub-/Razor-/Enum-Hooks bestanden. Dies ist ein zusätzlicher eigener Lauf und ersetzt nicht den oben dokumentierten vollständigen Debug-Lauf mit E2E.
 
 [PR #422](https://github.com/martin-stromberg/VideoPlayer/pull/422) wurde als Entwurf gegen staging erstellt. Dessen tatsächliche Linux-Jobs sind noch auszuwerten; kein CI-Erfolg wird vorweggenommen.
+
+## Tatsächliche Linux-CI
+
+PR422, Lauf52065925243 für2dc9c967: detect-backmerge, no pending backmerge, static checks, build & test und ci gate jeweils SUCCESS, live von Root und unabhängigem Prüfer abgefragt. OS-interface-Lane ist laut tatsächlichem Workflow best-effort und lief zu diesem Zeitpunkt noch; kein Erfolg aus ihr behauptet. Nach rein dokumentarischer Archivierung wird die Pflicht-CI des endgültigen PR-Heads erneut geprüft.
+

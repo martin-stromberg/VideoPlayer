@@ -95,3 +95,16 @@ Noch keine Implementierungsschritte vergeben. Umsetzung und unabhängige Abnahme
   Benutzer-NuGet/Browser-Zugriff erfordert hier eskalierten Toollauf. Unveränderte
   Hooks nutzen Python aus `C:/Users/Martin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python`
   über den Prozess-PATH; keine Hookumgehung.
+
+### Hook-/Artefakt-Hinweis für den nächsten Worktree
+
+- Implementierungscommit: `9ec89cdfcfb85e606400021bf4f11da649a32ae6`.
+- Alle unveränderten Hooks bestanden. Zwei alte ignorierte Inventar-Baselinelogs
+  waren im neuen Worktree nicht enthalten und wurden unverändert aus dem
+  Ursprungsrepository kopiert (`inventory/test-results/baseline.log`,
+  `markdown-baseline.log` unter dem Featurepfad). Keine fremden Dateien verändert
+  oder committet. Solange die temporären Inventarlinks bestehen, braucht ein
+  weiterer Worktree dieselben Originalartefakte für den Markdown-Hook.
+- Hilfe verweist derzeit auf den vorhandenen Einzelstellen-Anhang. Bei späterer
+  Lifecycle-Bereinigung des Featureverzeichnisses diesen Link in der unabhängigen
+  Dokumentationsprüfung auf einen dann dauerhaft verfügbaren Audit richten.

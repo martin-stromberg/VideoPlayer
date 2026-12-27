@@ -170,3 +170,21 @@ Die Implementierung ersetzt keine frische Plan-/Code-/Lizenz-/Test-/Dokumentatio
 Vollständige Hauptsuite und erforderliche Schlussnachweise werden vom
 unabhängigen Lauf geprüft. Zehn erfolgreiche enthaltene OS-Primärläufe für
 Quarantäne-Re-Entry sind hier nicht nachgewiesen.
+
+## Commit-Hooks und portable Artefakte
+
+Alle unveränderten Hooks bestanden: Übersetzungen/XML-Dokumentation,
+Razor-Prüfungen, Stub-/Enum-Prüfung, SecretScan sowie MarkdownLinkCheck
+(290 Dateien, 307 lokale Links). Hooklogs: `commit.log`, `commit-retry.log`.
+Der erste Commitversuch wurde ausschließlich durch zwei bereits im Basiscommit
+verlinkte, aber ignorierte und deshalb im neuen Worktree fehlende Inventarlogs
+blockiert: `inventory/test-results/baseline.log` und `markdown-baseline.log`.
+Die unveränderten Originaldateien wurden aus dem Ursprungsrepository in den
+identischen lokalen relativen Pfad kopiert. Sie bleiben ignoriert; kein
+Fremdartefakt wurde verändert oder nachträglich als eigene Quelle committet.
+Ein neuer Worktree muss diese alten Laufartefakte ebenfalls übernehmen, solange
+die temporäre Inventardokumentation erhalten bleibt. Das ist eine Grenze der
+vorhandenen Planungsartefakte, kein durch den Race-Fix erzeugter Fehler.
+Der für unveränderte Hooks verwendete vorhandene Python-3.12.14-Interpreter
+liegt unter `C:/Users/Martin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python`;
+nur der Prozess-PATH wurde ergänzt. Hooks wurden nicht umgangen.

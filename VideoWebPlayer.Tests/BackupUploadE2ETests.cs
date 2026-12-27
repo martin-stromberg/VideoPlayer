@@ -30,7 +30,7 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
     private readonly string _backupDir;
     private readonly string _uploadDir;
     private readonly WebApplicationFactory<global::Program> _factory;
-    private readonly List<string> _consoleMessages = [];
+    private readonly SynchronizedEventBuffer<string> _consoleMessages = new();
     private IPlaywright _playwright = null!;
     private IBrowser _browser = null!;
     private IBrowserContext _context = null!;
@@ -89,13 +89,9 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
             _page = await _context.NewPageAsync();
             _page.SetDefaultTimeout(120_000);
 
-            _page.Console += (_, e) => _consoleMessages.Add($"[console] {e.Type}: {e.Text}");
-            _page.PageError += (_, e) => _consoleMessages.Add($"[page-error] {e}");
-            _page.Response += (_, e) =>
-            {
-                if (e.Status >= 400)
-                    _consoleMessages.Add($"[response] {e.Status} {e.Url}");
-            };
+            _page.Console += OnConsole;
+            _page.PageError += OnPageError;
+            _page.Response += OnResponse;
         }
         catch (PlaywrightException ex)
         {
@@ -108,7 +104,15 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         if (_page is not null)
+        {
+            await _consoleMessages.CompleteAsync(() =>
+            {
+                _page.Console -= OnConsole;
+                _page.PageError -= OnPageError;
+                _page.Response -= OnResponse;
+            });
             await _page.CloseAsync();
+        }
         if (_context is not null)
             await _context.CloseAsync();
         if (_browser is not null)
@@ -447,7 +451,7 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
     private void EnsureBrowserAvailable()
     {
         if (_skipBrowser)
-            Assert.Fail($"Playwright-/Browser-Infrastruktur ist nicht verfuegbar: {_browserInfrastructureError}\n{string.Join("\n", _consoleMessages)}");
+            Assert.Fail($"Playwright-/Browser-Infrastruktur ist nicht verfuegbar: {_browserInfrastructureError}\n{string.Join("\n", _consoleMessages.Snapshot())}");
     }
 
     private async Task LoginAsync(string email, string password)
@@ -521,5 +525,17 @@ public sealed class BackupUploadE2ETests : IAsyncLifetime
         var createResult = await userManager.CreateAsync(user, UserPassword);
         if (!createResult.Succeeded)
             throw new InvalidOperationException($"Testbenutzer konnte nicht erstellt werden: {string.Join(", ", createResult.Errors.Select(e => e.Description))}");
+    }
+
+    private void OnConsole(object? sender, IConsoleMessage e)
+        => _consoleMessages.Capture(() => $"[console] {e.Type}: {e.Text}");
+
+    private void OnPageError(object? sender, string e)
+        => _consoleMessages.Add($"[page-error] {e}");
+
+    private void OnResponse(object? sender, IResponse e)
+    {
+        if (e.Status >= 400)
+            _consoleMessages.Add($"[response] {e.Status} {e.Url}");
     }
 }

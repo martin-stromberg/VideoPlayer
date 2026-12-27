@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 2026-12-27 — OS-Schnittstellen-Tests: Event-Erfassung und Bildprüfung (Issue #403)
+
+- Browser-Tests erfassen Event-Daten synchronisiert und prüfen stabile Momentaufnahmen. Der Live-TV-Warmup wertet zusammengehörige Antwortdaten gemeinsam aus und erkennt Standby-404 weiterhin bis zum Ende seiner abschließenden Prüfungen; Diagnose- und Playlistbildprüfungen sind ebenfalls abgesichert.
+- Der bereits quarantänisierte On-/Off-Air-Test wartet auf das vollständig geladene Ersatzbild. Nur der Warmup-Test erhält zusätzlich die gezielte Flaky-Markierung; die Rückkehr aus der Quarantäne verlangt weiterhin zehn erfolgreiche enthaltene OS-Primärläufe. Der vollständige Collection-Audit bleibt unter `docs/help/stabilitaet/` dauerhaft nachvollziehbar. Keine Änderung der Produktoberfläche oder Bedienung.
+
 ## 2026-12-21 — Wöchentliche NuGet-Paketprüfung (Issue #419)
 
 - Reine Wartung ohne fachliche Änderung: Vollständige Prüfung aller direkten und transitiven NuGet-Abhängigkeiten (147 eindeutige Pakete, paketweise gegen die nuget.org-Registration abgeglichen); einziges umgesetztes Update ist `Serilog.Sinks.File` 7.0.0 → 8.0.0 — der Major-Sprung erklärt sich aus der Konsolidierung ins serilog-Monorepo, die Release Notes enthalten keine relevanten Breaking Changes, Lizenz (Apache-2.0) und Kompatibilität mit `Serilog.AspNetCore` 11.0.1 sind verifiziert. Logging-Verhalten, Konfiguration und UI bleiben unverändert.

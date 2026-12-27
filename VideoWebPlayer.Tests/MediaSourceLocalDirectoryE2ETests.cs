@@ -33,7 +33,7 @@ public sealed class MediaSourceLocalDirectoryE2ETests : IAsyncLifetime
     private IPage _page = null!;
     private string _serverUrl = null!;
     private bool _skipBrowser;
-    private readonly List<string> _consoleMessages = [];
+    private readonly SynchronizedEventBuffer<string> _consoleMessages = new();
 
     public MediaSourceLocalDirectoryE2ETests()
     {
@@ -77,13 +77,9 @@ public sealed class MediaSourceLocalDirectoryE2ETests : IAsyncLifetime
             _page = await _context.NewPageAsync();
             _page.SetDefaultTimeout(120_000);
 
-            _page.Console += (_, e) => _consoleMessages.Add($"[console] {e.Type}: {e.Text}");
-            _page.PageError += (_, e) => _consoleMessages.Add($"[page-error] {e}");
-            _page.Response += (_, e) =>
-            {
-                if (e.Status >= 400)
-                    _consoleMessages.Add($"[response] {e.Status} {e.Url}");
-            };
+            _page.Console += OnConsole;
+            _page.PageError += OnPageError;
+            _page.Response += OnResponse;
         }
         catch (PlaywrightException)
         {
@@ -95,7 +91,15 @@ public sealed class MediaSourceLocalDirectoryE2ETests : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         if (_page is not null)
+        {
+            await _consoleMessages.CompleteAsync(() =>
+            {
+                _page.Console -= OnConsole;
+                _page.PageError -= OnPageError;
+                _page.Response -= OnResponse;
+            });
             await _page.CloseAsync();
+        }
         if (_context is not null)
             await _context.CloseAsync();
         if (_browser is not null)
@@ -280,7 +284,7 @@ public sealed class MediaSourceLocalDirectoryE2ETests : IAsyncLifetime
 
         Assert.True(
             _page.Url.Contains("/admin/mediasources"),
-            $"After login URL: {_page.Url}, console: {string.Join(" | ", _consoleMessages.TakeLast(10))}");
+            $"After login URL: {_page.Url}, console: {string.Join(" | ", _consoleMessages.Snapshot().TakeLast(10))}");
 
         // Give Blazor Server enough time to switch from prerender to interactive.
         await _page.WaitForTimeoutAsync(3000);
@@ -308,5 +312,17 @@ public sealed class MediaSourceLocalDirectoryE2ETests : IAsyncLifetime
         }
 
         await userManager.AddClaimAsync(admin, new Claim("IsAdmin", "True"));
+    }
+
+    private void OnConsole(object? sender, IConsoleMessage e)
+        => _consoleMessages.Capture(() => $"[console] {e.Type}: {e.Text}");
+
+    private void OnPageError(object? sender, string e)
+        => _consoleMessages.Add($"[page-error] {e}");
+
+    private void OnResponse(object? sender, IResponse e)
+    {
+        if (e.Status >= 400)
+            _consoleMessages.Add($"[response] {e.Status} {e.Url}");
     }
 }

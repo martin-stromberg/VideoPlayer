@@ -55,6 +55,25 @@ jobs:
             - Empfohlene Nachfolgepakete
             - Mögliche Breaking Changes bei Updates
 
+            mDNS gezielt prüfen (Issue #400):
+
+            - Entscheidungsbasis: [mDNS-Paketentscheidung](https://github.com/martin-stromberg/VideoPlayer/blob/main/docs/projects/task/issue-400-57ebcc56239140aab00aa6c3444c3c88-makaretudnsmulticastnew-paketp/decision.md).
+            - Makaretu.Dns.Multicast.New 0.38.0 und transitive Abhängigkeiten auf neue
+              Releases, Advisories, Pflege-/Lizenzänderungen und relevante offene
+              Interface-, IPv6-, Query- und Unadvertise-/Goodbye-Fehler prüfen.
+            - Konkrete Trigger bewerten: reproduzierter Profil-/Umschalt-/Goodbye-
+              Fehler, Sicherheitsbefund ohne tragfähige Abhilfe, .NET-/Plattform-
+              Inkompatibilität, neuer verbindlicher Netz-/Plattformbedarf oder
+              gepflegter Ersatz mit belegter Server-, Profil-, Lifecycle- und
+              IPv4-/IPv6-Parität. Archivierung oder fehlender Fixpfad neu bewerten.
+            - Bei Trigger Befund, Dringlichkeit und Wiederbewertungs-/Migrationsplan
+              dokumentieren; kein Wechsel allein wegen Release-Alters und kein
+              IPv4-only Ersatz unter Verlust bestehender IPv6-Fähigkeit.
+            - Wöchentlich Prüftermin, geprüfte Versionen/Quellen, Triggerstatus und
+              nächsten Montag als Folgetermin festhalten. Erste Folgeprüfung nach
+              Entscheidung vom 2026-12-27: 2026-12-28, 05:00 UTC. Bei weiterhin
+              offenem Review-Issue die Folgeprüfung dort fortschreiben (Deduplizierung).
+
             Erstelle konkrete Update-Empfehlungen inklusive Risikobewertung.
 
             Setze die unbedenklichen Empfehlungen (niedriges bis mittleres Risiko)

@@ -16,8 +16,8 @@
 
 | Lauf | Exakter Befehl | Arbeitsverzeichnis | Exit-Code | Erfolgreich | Fehlgeschlagen | Übersprungen | Nachweis |
 |------|----------------|--------------------|-----------|-------------|----------------|--------------|----------|
-| Restore | `dotnet restore VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj` | W | 0 | nicht anwendbar | nicht anwendbar | nicht anwendbar | [Log](test-results/restore.log) |
-| Baseline | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-restore -c Debug --filter "FullyQualifiedName~Mdns|FullyQualifiedName~ProgramSettingsServiceTests" --logger "trx;LogFileName=mdns-baseline.trx" --results-directory "docs/features/task/issue-400-57ebcc56239140aab00aa6c3444c3c88-makaretudnsmulticastnew-paketp-schritt-1-evaluation/inventory/test-results"` | W | 0 | 65 | 0 | 0 | [Konsole](test-results/mdns-baseline.log), [TRX](test-results/mdns-baseline.trx) |
+| Restore | `dotnet restore VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj` | W | 0 | nicht anwendbar | nicht anwendbar | nicht anwendbar | Lokal ausgeführter Restore, Exit 0; Rohlog bleibt lokal |
+| Baseline | `dotnet test VideoWebPlayer.Tests/VideoWebPlayer.Tests.csproj --no-restore -c Debug --filter "FullyQualifiedName~Mdns|FullyQualifiedName~ProgramSettingsServiceTests" --logger "trx;LogFileName=mdns-baseline.trx" --results-directory "docs/features/task/issue-400-57ebcc56239140aab00aa6c3444c3c88-makaretudnsmulticastnew-paketp-schritt-1-evaluation/inventory/test-results"` | W | 0 | 65 | 0 | 0 | [TRX](test-results/mdns-baseline.trx); Konsolenrohlog bleibt lokal |
 
 Keine fehlgeschlagenen Testfälle nachgewiesen. Der Debug-Build erzeugte bestehende Compiler-Warnungen, aber keinen Buildfehler; exakte Meldungen stehen im unveränderten Log. Aussagen über andere Testfälle werden hieraus nicht abgeleitet.
 
@@ -53,3 +53,4 @@ Alle Testklassen stehen unter `VideoWebPlayer.Tests/`, außer explizit genannt. 
 - `Helpers/PairingTestDb.CreateAsync`: echte SQLite-InMemory-Datenbank über `UseSqlite`, keine EF-InMemory-Simulation; `EnsureCreatedAsync` für Testschema.
 - `ProgramSettingsE2ETests`: lokales Kestrel mit dynamischem Port, SQLite-Datei, Benutzeranlage, Login, gemeinsamer `ChromiumTestLauncher`; Browser-Infrastrukturfehler werden als Testfehler ausgewiesen.
 - `LegacyBackupArchiveBuilder.RemoveColumnsAsync`: vorhandenen Backup-Stream um mDNS-Spalte reduzieren; der Regressionstest stellt ihn wieder her und verlangt Standard `true`.
+
